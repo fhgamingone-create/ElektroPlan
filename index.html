@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ElektroPlan V11.3</title>
+<title>ElektroPlan V11.4</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f9;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <body>
 <div class="app">
 <aside class="sidebar">
-<h1>⚡ ElektroPlan <span class="ver">V11.3</span></h1>
+<h1>⚡ ElektroPlan <span class="ver">V11.4</span></h1>
 <div class="muted">aufgeräumte Version</div>
 <div class="sectionTitle">Projekt</div>
 <div id="treeProject"></div>
@@ -61,7 +61,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 
 <main class="main">
 <div class="topbar">
-  <div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 11.3</span></div>
+  <div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 11.4</span></div>
   <div style="display:flex;gap:8px"><button class="secondary" onclick="exportProject()" style="width:auto">Export</button><button class="secondary" onclick="document.getElementById('importFile').click()" style="width:auto">Import</button><button onclick="window.print()" style="width:auto">PDF/Drucken</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importProject(event)"></div>
 </div>
 
@@ -98,7 +98,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <div class="footer"><span>✅ Automatisch gespeichert</span><span id="footerStats"></span></div>
 
 <script>
-const KEY="elektroplan_v113";
+const KEY="elektroplan_v114";
 const DEFAULT_ROOMS=["Wohnzimmer","Esszimmer","Küche","Bad","Speise","Vorraum","WC","Schlafzimmer"];
 const ROOM_CODES={"Wohnzimmer":"WZ","Esszimmer":"EZ","Küche":"KÜ","Bad":"BA","Speise":"SP","Vorraum":"VR","WC":"WC","Schlafzimmer":"SZ"};
 let db=loadDB(), currentId=null, selected={type:"project",room:null,hoseId:null,doseId:null}, activeTab="Edit";
@@ -133,7 +133,7 @@ function selectAddDose(){let p=current();let h=selected.hoseId?p.hoses.find(x=>x
 function saveProjectForm(){let p=current();p.name=document.getElementById("projectName").value.trim()||"Neues Projekt";store()}
 function saveHoseForm(id){let p=current(),h=p.hoses.find(x=>x.id===id);h.name=hoseName.value.trim()||h.name;h.fxp=hoseFxp.value;h.cross=hoseCross.value;localStorage.setItem(KEY,JSON.stringify(db));choose("addDose",h.room,h.id)}
 function deleteHose(id){let p=current();if(p.doses.some(d=>d.hoseId===id))return alert("Schlauch enthält Dosen.");if(!confirm("Schlauch löschen?"))return;p.hoses=p.hoses.filter(h=>h.id!==id);choose("project")}
-function saveDoseForm(existingId=null){let p=current(),h=p.hoses.find(x=>x.id===doseHose.value);let devices=Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value);if(devices.includes("Doppel-Wechselschalter"))devices=devices.filter(x=>x!=="Wechselschalter");if(!devices.length)return alert("Bitte Gerät auswählen");let lg=resolveLightGroup();let lg2=resolveLightGroup2();let d={id:existingId||did(),room:h.room,hoseId:h.id,name:doseName.value.trim()||nextDoseName(h.room),type:doseType.value,devices,lightGroup:usesLight(devices)?lg:"",lightGroup2:devices.includes("Doppel-Wechselschalter")?(lg2||"Lichtkreis 2"):""};if(existingId){let i=p.doses.findIndex(x=>x.id===existingId);p.doses[i]=d}else p.doses.push(d);choose("hose",h.room,h.id)}
+function saveDoseForm(existingId=null){let p=current(),h=p.hoses.find(x=>x.id===doseHose.value);let devices=cleanDevices(Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value));if(!devices.length)return alert("Bitte Gerät auswählen");let lg=resolveLightGroup();let lg2=resolveLightGroup2();let d={id:existingId||did(),room:h.room,hoseId:h.id,name:doseName.value.trim()||nextDoseName(h.room),type:doseType.value,devices,lightGroup:usesLight(devices)?lg:"",lightGroup2:devices.includes("Doppel-Wechselschalter")?(lg2||"Lichtkreis 2"):""};if(existingId){let i=p.doses.findIndex(x=>x.id===existingId);p.doses[i]=d}else p.doses.push(d);choose("hose",h.room,h.id)}
 function deleteDose(id){let p=current();if(!confirm("Dose löschen?"))return;p.doses=p.doses.filter(d=>d.id!==id);choose("project")}
 function moveDose(id,dir){let p=current(),i=p.doses.findIndex(d=>d.id===id),j=i+dir;if(i<0||j<0||j>=p.doses.length)return;[p.doses[i],p.doses[j]]=[p.doses[j],p.doses[i]];store()}
 
@@ -230,6 +230,14 @@ function toggleDoubleSwitchGroups_old(){
   const box=document.getElementById("doubleSwitchGroups");
   if(box)box.classList.toggle("hidden", !checked);
 }
+
+function cleanDevices(devices){
+  devices = Array.from(new Set(devices || []));
+  if(devices.includes("Doppel-Wechselschalter")){
+    devices = devices.filter(x => x !== "Wechselschalter");
+  }
+  return devices;
+}
 function deviceChecks(dev=[]){
 let vals=["Steckdose","Steckdose 2","Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe","Netzwerkdose","Herdanschluss","Geschirrspüler"];
 let labels={"Steckdose 2":"zweite Steckdose","Doppel-Wechselschalter":"Doppel-Wechselschalter","Herdanschluss":"Herdanschluss 5×2,5","Geschirrspüler":"Geschirrspüler 3×2,5"};
@@ -237,7 +245,7 @@ return `<div class="checks" id="deviceChecks" onchange="toggleLightGroupVisibili
  vals.map(v=>`<label class="check"><input type="checkbox" value="${v}" ${dev.includes(v)?"checked":""}>${labels[v]||v}</label>`).join("")+
  `</div>`;
 }
-function has(d,x){return d.devices.includes(x)} function socketCount(d){return(has(d,"Steckdose")?1:0)+(has(d,"Steckdose 2")?1:0)} function hasSocket(d){return socketCount(d)>0} function hasNetwork(d){return has(d,"Netzwerkdose")||d.type==="Netzwerkdose"} function hasHerd(d){return has(d,"Herdanschluss")} function hasGeschirr(d){return has(d,"Geschirrspüler")}
+function has(d,x){return cleanDevices(d.devices).includes(x)} function socketCount(d){return(has(d,"Steckdose")?1:0)+(has(d,"Steckdose 2")?1:0)} function hasSocket(d){return socketCount(d)>0} function hasNetwork(d){return has(d,"Netzwerkdose")||d.type==="Netzwerkdose"} function hasHerd(d){return has(d,"Herdanschluss")} function hasGeschirr(d){return has(d,"Geschirrspüler")}
 function calcForDoses(doses){
   let res=doses.map(()=>new Set());
 
