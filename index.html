@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ElektroPlan V12.2</title>
+<title>ElektroPlan V12.3</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f9;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <body>
 <div class="app">
 <aside class="sidebar">
-<h1>⚡ ElektroPlan <span class="ver">V12.2</span></h1>
+<h1>⚡ ElektroPlan <span class="ver">V12.3</span></h1>
 <div class="muted">aufgeräumte Version</div>
 <div class="sectionTitle">Projekt</div>
 <div id="treeProject"></div>
@@ -61,7 +61,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 
 <main class="main">
 <div class="topbar">
-  <div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 12.2</span></div>
+  <div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 12.3</span></div>
   <div style="display:flex;gap:8px"><button class="secondary" onclick="exportProject()" style="width:auto">Export</button><button class="secondary" onclick="document.getElementById('importFile').click()" style="width:auto">Import</button><button onclick="window.print()" style="width:auto">PDF/Drucken</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importProject(event)"></div>
 </div>
 
@@ -98,7 +98,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <div class="footer"><span>✅ Automatisch gespeichert</span><span id="footerStats"></span></div>
 
 <script>
-const KEY="elektroplan_v122";
+const KEY="elektroplan_v123";
 const DEFAULT_ROOMS=["Wohnzimmer","Esszimmer","Küche","Bad","Speise","Vorraum","WC","Schlafzimmer"];
 const ROOM_CODES={"Wohnzimmer":"WZ","Esszimmer":"EZ","Küche":"KÜ","Bad":"BA","Speise":"SP","Vorraum":"VR","WC":"WC","Schlafzimmer":"SZ"};
 let db=loadDB(), currentId=null, selected={type:"project",room:null,hoseId:null,doseId:null}, activeTab="Edit";
@@ -249,15 +249,21 @@ function has(d,x){return cleanDevices(d.devices).includes(x)} function socketCou
 function lightEntriesForDose(d, idx, hoseId){
   let out=[];
   function add(group,type){ if(group)out.push({group,type,idx,hoseId,doseId:d.id,d}); }
+
+  // Wichtig: Doppel-Wechselschalter ist ein eigener Gerätetyp.
+  // Er darf nie zusätzlich als normaler Wechselschalter gerechnet werden.
+  if(has(d,"Doppel-Wechselschalter")){
+    add(d.lightGroup||"Lichtkreis 1","doppel1");
+    add(d.lightGroup2||"Lichtkreis 2","doppel2");
+    if(has(d,"Lampe"))add(d.lightGroup||"Lichtkreis 1","lampe");
+    return out;
+  }
+
   if(has(d,"Schalter"))add(d.lightGroup||"Lichtkreis 1","schalter");
   if(has(d,"Serienschalter"))add(d.lightGroup||"Lichtkreis 1","serie");
   if(has(d,"Wechselschalter"))add(d.lightGroup||"Lichtkreis 1","wechsel");
   if(has(d,"Kreuzschalter"))add(d.lightGroup||"Lichtkreis 1","kreuz");
   if(has(d,"Lampe"))add(d.lightGroup||"Lichtkreis 1","lampe");
-  if(has(d,"Doppel-Wechselschalter")){
-    add(d.lightGroup||"Lichtkreis 1","doppel1");
-    add(d.lightGroup2||"Lichtkreis 2","doppel2");
-  }
   return out;
 }
 
@@ -366,9 +372,8 @@ function calcForDoses(doses, hose, lightInfo){
           }
         }
 
-        // Der Lampendraht wird nur im Schlauch der letzten Stelle gerechnet.
-        // Dadurch bleibt z.B. der Schlafzimmer-Schlauch frei vom geschalteten Leiter,
-        // wenn die letzte Wechselstelle im Wohnzimmer liegt.
+        // Der Lampendraht wird nur an der letzten Schaltstelle gerechnet.
+        // Bei einer einzelnen Wippe ohne Gegenstelle/Lampe gibt es noch keinen L zur Lampe.
         if(hasCounterpart && isLast){
           for(let i=0;i<=idx;i++)res[i].add("L zur Lampe"+label);
         }
@@ -528,7 +533,7 @@ function renderKlemmen(){
   klemmenList.innerHTML=rows?`<table><tr><th>Klemme</th><th>Zuordnung</th><th>Raum</th><th>Dose</th><th>Funktion</th></tr>${rows}</table><h3>Gesamt: ${nr-1} Reihenklemmen</h3>`:"<div class='muted'>Keine geschalteten Leiter erkannt.</div>";
 }
 function renderMaterial(){let counts={},fxp={},wireCross={},net=0,total=0;current().doses.forEach(d=>d.devices.forEach(v=>counts[v]=(counts[v]||0)+1));calcAll().forEach(g=>{if(g.doses.length)fxp[g.hose.fxp]=(fxp[g.hose.fxp]||0)+1;g.calc.forEach(w=>{w.filter(x=>!x.includes("Netzwerk")).forEach(x=>{let q=x.includes("2,5")?"2,5":g.hose.cross;wireCross[q]=(wireCross[q]||0)+1;total++});if(w.some(x=>x.includes("Netzwerk")))net++})});materialList.innerHTML=`<h3>Geräte</h3>${Object.entries(counts).map(([k,v])=>`<div>${v} × ${esc(k)}</div>`).join("")||"Keine Geräte"}<h3>FXP</h3>${Object.entries(fxp).map(([k,v])=>`<div>${v} × FXP ${k}</div>`).join("")}<h3>Einzeldrähte</h3>${Object.entries(wireCross).map(([k,v])=>`<div>${v} × ${k} mm²</div>`).join("")}<div>Gesamt: ${total}</div>${net?`<div>${net} × Netzwerkkabel</div>`:""}`}
-function renderGuide(){let p=current();let msg="Projekt benennen und Raum auswählen.";if(selected.type==="project")msg="Weiter: Raum hinzufügen oder bestehenden Raum links auswählen.";if(selected.type==="room")msg="Weiter: Schlauch hinzufügen oder auswählen.";if(selected.type==="hose")msg="Schlauch speichern oder direkt Dose hinzufügen. Nach dem Speichern kommst du automatisch zur Dosenauswahl.";if(selected.type==="dose")msg="Dose bearbeiten. Beim V12.2: Lichtkreise werden schlauchübergreifend erkannt; L zur Lampe nur im Schlauch der letzten Schaltstelle.";guideBox.innerHTML=msg}
+function renderGuide(){let p=current();let msg="Projekt benennen und Raum auswählen.";if(selected.type==="project")msg="Weiter: Raum hinzufügen oder bestehenden Raum links auswählen.";if(selected.type==="room")msg="Weiter: Schlauch hinzufügen oder auswählen.";if(selected.type==="hose")msg="Schlauch speichern oder direkt Dose hinzufügen. Nach dem Speichern kommst du automatisch zur Dosenauswahl.";if(selected.type==="dose")msg="Dose bearbeiten. Beim V12.3: Doppel-Wechselschalter wird nicht mehr zusätzlich als normaler Wechselschalter gerechnet.";guideBox.innerHTML=msg}
 function renderAll(){let p=current();migrate(p);renderTree();renderEdit();renderCalc();renderKlemmen();renderMaterial();renderGuide();footerStats.textContent=`Räume: ${p.rooms.length} · Schläuche: ${p.hoses.length} · Dosen: ${p.doses.length}`}
 ensure();renderAll();show("Edit");
 </script>
