@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ElektroPlan V10.7</title>
+<title>ElektroPlan V10.8</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f9;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <body>
 <div class="app">
 <aside class="sidebar">
-<h1>⚡ ElektroPlan <span class="ver">V10.7</span></h1>
+<h1>⚡ ElektroPlan <span class="ver">V10.8</span></h1>
 <div class="sectionTitle">Projekt</div>
 <div id="treeProject"></div>
 <button onclick="newProject()">+ Projekt</button>
@@ -97,7 +97,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <div class="footer"><span>✅ Automatisch gespeichert</span><span id="footerStats"></span></div>
 
 <script>
-const KEY="elektroplan_v107";
+const KEY="elektroplan_v108";
 const DEFAULT_ROOMS=["Wohnzimmer","Esszimmer","Küche","Bad","Speise","Vorraum","WC","Schlafzimmer"];
 const ROOM_CODES={"Wohnzimmer":"WZ","Esszimmer":"EZ","Küche":"KÜ","Bad":"BA","Speise":"SP","Vorraum":"VR","WC":"WC","Schlafzimmer":"SZ"};
 let db=loadDB(), currentId=null, selected={type:"project",room:null,hoseId:null,doseId:null}, activeTab="Edit";
@@ -247,10 +247,10 @@ function calcForDoses(doses){let res=doses.map(()=>new Set());let socketEnd=-1;d
     const g1=d.lightGroup?` (${d.lightGroup})`:"";
     const g2=d.lightGroup2?` (${d.lightGroup2})`:"";
     for(let i=0;i<=idx;i++){
-      res[i].add("L Wippe 1"+g1);
+      res[i].add("L gemeinsam"+g1);
       res[i].add("K1 Wippe 1"+g1);
       res[i].add("K2 Wippe 1"+g1);
-      res[i].add("L Wippe 2"+g2);
+      res[i].add(""+g2);
       res[i].add("K1 Wippe 2"+g2);
       res[i].add("K2 Wippe 2"+g2);
     }
