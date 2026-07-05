@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ElektroPlan V14.2</title>
+<title>ElektroPlan V14.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#101828;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid #e5e7eb;padding:14px;overflow:auto}.main{padding:14px 18px 90px}h1{font-size:25px;margin:4px 0 14px}.ver{font-size:13px;background:#eef2f7;border-radius:999px;padding:4px 8px;margin-left:6px}h2{margin:8px 0 12px}.muted{color:#667085;font-size:13px}.title{font-weight:900;color:#475467;font-size:13px;margin:18px 0 8px;text-transform:uppercase}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 16px rgba(16,24,40,.05)}input,select,button{width:100%;font-size:15px;padding:11px;border-radius:12px;border:1px solid #cfd4dc;background:#fff}label{display:block;font-weight:800;margin:10px 0 6px}button{border:0;background:#007aff;color:white;font-weight:900;margin-top:8px;cursor:pointer}button.secondary{background:#e8edf3;color:#101828}button.danger{background:#ef4444}.top{display:flex;justify-content:space-between;gap:12px;background:#fff;border-bottom:1px solid #e5e7eb;margin:-14px -18px 14px;padding:12px 18px;position:sticky;top:0;z-index:5}.tabs{display:flex;gap:10px;border-bottom:1px solid #e5e7eb;margin-bottom:12px;overflow:auto}.tabs button{width:auto;background:transparent;color:#344054;border-radius:0;border-bottom:3px solid transparent;padding:13px 18px;margin:0}.tabs button.active{color:#007aff;border-bottom-color:#007aff}.hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:10px;font-weight:800}.check input{width:auto}.nav{border-radius:12px;padding:9px;margin:5px 0;cursor:pointer;border:1px solid transparent}.nav:hover,.nav.active{background:#eaf3ff;color:#0066e6;font-weight:900;border-color:#93c5fd}.nav small{display:block;color:#667085;font-weight:500}.i1{margin-left:12px}.i2{margin-left:28px}.proj{background:#e8f1ff;border-color:#c7d2fe}.room{background:#eafbf1;border-color:#bbf7d0}.hose{background:#fff4e5;border-color:#fed7aa}.dose{background:#f4ecff;border-color:#e9d5ff}.add{background:#f7f7f8;border-style:dashed;border-color:#cbd5e1}.badge{float:right;background:#f2f4f7;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;color:#475467;font-size:12px}.free{color:#16a34a;font-weight:900}.used{color:#dc2626;font-weight:900}.notice{background:#fff7ed;color:#9a3412;border-radius:12px;padding:11px;font-size:13px;line-height:1.4}.ok{background:#ecfdf3;color:#166534;border-radius:12px;padding:11px;font-size:13px}.item{border:1px solid #e5e7eb;background:#fbfcfe;border-radius:14px;padding:12px;margin:9px 0}.name{font-weight:900;font-size:17px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e5e7eb;padding:7px;text-align:left;vertical-align:top}.wire{display:flex;align-items:center;gap:8px;margin:6px 0}.dot{width:18px;height:18px;border-radius:50%;border:1px solid #333}.brown{background:#7b3f00}.blue{background:#0074d9}.black{background:#111}.grey{background:#999}.yg{background:linear-gradient(90deg,green 50%,yellow 50%)}.purple{background:#7e22ce}.footer{position:fixed;left:320px;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:9px 18px;display:flex;gap:28px;font-size:13px}.fab{display:none}
 
@@ -35,13 +35,13 @@
 </style></head>
 <body>
 <div class="app"><aside class="side">
-<h1>⚡ ElektroPlan <span class="ver">V14.2</span></h1>
+<h1>⚡ ElektroPlan <span class="ver">V14.3</span></h1>
 <div class="title">Projekt</div><div id="treeProject"></div><button onclick="newProject()">+ Projekt</button>
 <div class="title">Geführter Projektbaum</div><div id="tree"></div>
 <div class="title">Nächster Schritt</div><div id="guide" class="notice"></div>
 <div class="title">Farben</div><div class="muted">🟦 Projekt<br>🟩 Raum<br>🔵 Schlauch<br>🟪 Dose<br>⬜ Hinzufügen</div>
 </aside><main class="main">
-<div class="top"><div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 14.2</span></div><div style="display:flex;gap:8px"><button class="secondary" onclick="exportProject()" style="width:auto">Export</button><button class="secondary" onclick="importFile.click()" style="width:auto">Import</button><button onclick="window.print()" style="width:auto">PDF/Drucken</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importProject(event)"></div></div>
+<div class="top"><div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 14.3</span></div><div style="display:flex;gap:8px"><button class="secondary" onclick="exportProject()" style="width:auto">Export</button><button class="secondary" onclick="importFile.click()" style="width:auto">Import</button><button onclick="window.print()" style="width:auto">PDF/Drucken</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importProject(event)"></div></div>
 <div class="tabs"><button id="bEdit" onclick="show('Edit')">Eingabe</button><button id="bGroups" onclick="show('Groups')">Zuordnung</button><button id="bCalc" onclick="show('Calc')">Berechnung</button><button id="bKlemmen" onclick="show('Klemmen')">Klemmen</button><button id="bMaterial" onclick="show('Material')">Material</button></div>
 <section id="tabEdit"><div class="card"><h2 id="editTitle"></h2><div id="editHelp" class="ok"></div><div id="editContent"></div></div></section>
 <section id="tabGroups" class="hidden"><div class="card"><h2>Zuordnungen / Lichtkreise</h2><div class="notice">V13.2: Bei Wechsel-/Kreuzstrecken heißt der geschaltete Leiter immer L zur Lampe zurück und läuft im selben Schlauch bis zum Verteiler mit.</div><div id="groupsList"></div></div></section>
@@ -51,7 +51,7 @@
 </main></div><button class="fab" onclick="selectAddDose()">+</button><div class="footer"><span>✅ Automatisch gespeichert</span><span id="stats"></span></div>
 
 <script>
-const KEY="elektroplan_v142";
+const KEY="elektroplan_v143";
 const DEFAULT_ROOMS=["Wohnzimmer","Esszimmer","Küche","Bad","Speise","Vorraum","WC","Schlafzimmer"];
 const ROOM_CODES={"Wohnzimmer":"WZ","Esszimmer":"EZ","Küche":"KÜ","Bad":"BA","Speise":"SP","Vorraum":"VR","WC":"WC","Schlafzimmer":"SZ"};
 let db=loadDB(), currentId=null, selected={type:"project",room:null,hoseId:null,doseId:null};
@@ -60,13 +60,13 @@ function freshProject(name){let h={id:hid(),room:"Wohnzimmer",name:"Schlauch 1",
 function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{currentId:null,projects:[]}}catch{return{currentId:null,projects:[]}}}
 function store(){db.currentId=currentId;localStorage.setItem(KEY,JSON.stringify(db));renderAll()}function current(){return db.projects.find(p=>p.id===currentId)}
 function cleanDevices(devices){devices=Array.from(new Set(devices||[]));if(devices.includes("Doppel-Wechselschalter"))devices=devices.filter(x=>x!=="Wechselschalter");return devices}
-function migrate(p){if(!p.rooms)p.rooms=[...DEFAULT_ROOMS];if(!p.hoses)p.hoses=[];if(!p.doses)p.doses=[];if(!p.lightGroups)p.lightGroups=["Lichtkreis 1","Lichtkreis 2"];["Lichtkreis 1","Lichtkreis 2"].forEach(g=>{if(!p.lightGroups.includes(g))p.lightGroups.push(g)});if(!p.hoses.length)p.hoses.push({id:hid(),room:p.rooms[0]||"Wohnzimmer",name:"Schlauch 1",fxp:"20",cross:"1,5"});p.hoses.forEach(h=>{if(!h.id)h.id=hid();if(!h.fxp)h.fxp="20";if(!h.cross)h.cross="1,5"});p.doses.forEach(d=>{if(!d.id)d.id=did();if(!d.devices)d.devices=[];d.devices=cleanDevices(d.devices);if(!d.hoseId){let h=p.hoses.find(x=>x.room===d.room)||p.hoses[0];d.hoseId=h.id;d.room=h.room}})}
+function migrate(p){if(!p.rooms)p.rooms=[...DEFAULT_ROOMS];if(!p.hoses)p.hoses=[];if(!p.doses)p.doses=[];if(!p.lightGroups)p.lightGroups=["Lichtkreis 1","Lichtkreis 2"];["Lichtkreis 1","Lichtkreis 2"].forEach(g=>{if(!p.lightGroups.includes(g))p.lightGroups.push(g)});if(!p.hoses.length)p.hoses.push({id:hid(),room:p.rooms[0]||"Wohnzimmer",name:"Schlauch 1",fxp:"20",cross:"1,5"});p.hoses.forEach(h=>{if(!h.id)h.id=hid();if(!h.fxp)h.fxp="20";if(!h.cross)h.cross="1,5"});p.doses.forEach(d=>{if(!d.id)d.id=did();if(!d.devices)d.devices=[];d.devices=normalizeSocketDevices(d.devices);if(!d.hoseId){let h=p.hoses.find(x=>x.room===d.room)||p.hoses[0];d.hoseId=h.id;d.room=h.room}})}
 function ensure(){if(!db.projects.length)db.projects.push(freshProject("Neues Projekt"));currentId=db.currentId||db.projects[0].id;db.projects.forEach(migrate)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]))}
 function roomCode(r){return ROOM_CODES[r]||r.substring(0,2).toUpperCase()}function num(s){let m=String(s).match(/\d+/);return m?parseInt(m[0]):9999}
 function hosesInRoom(p,r){return p.hoses.filter(h=>h.room===r).sort((a,b)=>num(a.name)-num(b.name))}function dosesInHose(p,hid){return p.doses.filter(d=>d.hoseId===hid)}
 function nextDoseName(room){let p=current(),c=roomCode(room),max=0;p.doses.forEach(d=>{if(d.room===room&&d.name?.startsWith(c)){let n=parseInt(d.name.replace(c,""));if(!isNaN(n)&&n>max)max=n}});return c+String(max+1).padStart(2,"0")}
-function has(d,x){return cleanDevices(d.devices).includes(x)}function socketCount(d){return(has(d,"Steckdose")?1:0)+(has(d,"Steckdose 2")?1:0)}function hasSocket(d){return socketCount(d)>0}function hasNetwork(d){return has(d,"Netzwerkdose")||d.type==="Netzwerkdose"}function hasHerd(d){return has(d,"Herdanschluss")}function hasGeschirr(d){return has(d,"Geschirrspüler")}
+function has(d,x){return normalizeSocketDevices(d.devices).includes(x)}function socketCount(d){return socketUnits(d.devices)}function hasSocket(d){return socketCount(d)>0}function hasNetwork(d){return has(d,"Netzwerkdose")||d.type==="Netzwerkdose"}function hasHerd(d){return has(d,"Herdanschluss")}function hasGeschirr(d){return has(d,"Geschirrspüler")}
 function usesLight(dev){return cleanDevices(dev).some(v=>["Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe"].includes(v))}
 function show(t){["Edit","Groups","Calc","Klemmen","Material"].forEach(x=>{document.getElementById("tab"+x).classList.add("hidden");document.getElementById("b"+x).classList.remove("active")});document.getElementById("tab"+t).classList.remove("hidden");document.getElementById("b"+t).classList.add("active");renderAll()}
 function choose(type,room=null,hoseId=null,doseId=null){
@@ -88,13 +88,75 @@ function addRoom(){let p=current(),r=(newRoomName.value||"").trim();if(!r)return
 function selectAddDose(){let p=current();let h=selected.hoseId?p.hoses.find(x=>x.id===selected.hoseId):p.hoses[0];if(!h)h=addHose(p.rooms[0],false);choose("addDose",h.room,h.id)}
 function saveProjectForm(){let p=current();p.name=projectName.value.trim()||"Neues Projekt";store()}function saveHoseForm(id){let p=current(),h=p.hoses.find(x=>x.id===id);h.name=hoseName.value.trim()||h.name;h.fxp=hoseFxp.value;h.cross=hoseCross.value;localStorage.setItem(KEY,JSON.stringify(db));choose("addDose",h.room,h.id)}
 function deleteHose(id){let p=current();if(p.doses.some(d=>d.hoseId===id))return alert("Schlauch enthält Dosen.");if(!confirm("Schlauch löschen?"))return;p.hoses=p.hoses.filter(h=>h.id!==id);choose("project")}
-function saveDoseForm(id=null){let p=current(),h=p.hoses.find(x=>x.id===doseHose.value);let devices=cleanDevices(Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value));if(!devices.length)return alert("Bitte Gerät auswählen");let lg=resolveGroup(1),lg2=resolveGroup(2);let d={id:id||did(),room:h.room,hoseId:h.id,name:doseName.value.trim()||nextDoseName(h.room),type:doseType.value,devices,lightGroup:usesLight(devices)?lg:"",lightGroup2:devices.includes("Doppel-Wechselschalter")?(lg2||"Lichtkreis 2"):""};if(id){let i=p.doses.findIndex(x=>x.id===id);p.doses[i]=d}else p.doses.push(d);choose("hose",h.room,h.id)}
+function saveDoseForm(id=null){let p=current(),h=p.hoses.find(x=>x.id===doseHose.value);let devices=normalizeSocketDevices(Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value));if(!devices.length)return alert("Bitte Gerät auswählen");let lg=resolveGroup(1),lg2=resolveGroup(2);let dtype=autoDoseType(devices);let d={id:id||did(),room:h.room,hoseId:h.id,name:doseName.value.trim()||nextDoseName(h.room),type:dtype,devices,lightGroup:usesLight(devices)?lg:"",lightGroup2:devices.includes("Doppel-Wechselschalter")?(lg2||"Lichtkreis 2"):""};if(id){let i=p.doses.findIndex(x=>x.id===id);p.doses[i]=d}else p.doses.push(d);choose("hose",h.room,h.id)}
 function deleteDose(id){let p=current();if(!confirm("Dose löschen?"))return;p.doses=p.doses.filter(d=>d.id!==id);choose("project")}
 function firstFreeHoseNumber(room){let used=new Set(hosesInRoom(current(),room).map(h=>num(h.name)));for(let i=1;i<=20;i++)if(!used.has(i))return i;return 20}
 function hoseOptions(room,sel){let hs=hosesInRoom(current(),room);let out="";for(let i=1;i<=20;i++){let h=hs.find(x=>num(x.name)===i);out+=`<option value="${i}" ${i===sel?"selected":""}>${h?"🔴 Schlauch "+i+" vorhanden ("+dosesInHose(current(),h.id).length+" Dosen)":"🟢 Schlauch "+i+" frei"}</option>`}return out}
 function hoseChoiceChanged(room){let n=parseInt(hoseChoice.value),h=hosesInRoom(current(),room).find(x=>num(x.name)===n);if(h){hoseChoiceInfo.innerHTML=`<span class="used">✖ Schlauch ${n} vorhanden.</span>`;saveHoseBtn.classList.add("hidden");openExistingHoseBtn.classList.remove("hidden");hoseName.value=h.name;hoseFxp.value=h.fxp;hoseCross.value=h.cross}else{hoseChoiceInfo.innerHTML=`<span class="free">✓ Schlauch ${n} frei.</span>`;saveHoseBtn.classList.remove("hidden");openExistingHoseBtn.classList.add("hidden");hoseName.value="Schlauch "+n}}
 function openExistingHose(room){let n=parseInt(hoseChoice.value),h=hosesInRoom(current(),room).find(x=>num(x.name)===n);if(h)choose("hose",room,h.id)}function saveNewHose(room){let n=parseInt(hoseChoice?.value||firstFreeHoseNumber(room)),existing=hosesInRoom(current(),room).find(h=>num(h.name)===n);if(existing){choose("hose",room,existing.id);return}let h=addHose(room,false);h.name="Schlauch "+n;h.fxp=hoseFxp.value;h.cross=hoseCross.value;localStorage.setItem(KEY,JSON.stringify(db));choose("addDose",room,h.id)}
-function deviceChecks(dev=[]){dev=cleanDevices(dev);let vals=["Steckdose","Steckdose 2","Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe","Netzwerkdose","Herdanschluss","Geschirrspüler"];let labels={"Steckdose 2":"zweite Steckdose","Herdanschluss":"Herdanschluss 5×2,5","Geschirrspüler":"Geschirrspüler 3×2,5"};return `<div class="checks" id="deviceChecks" onchange="toggleGroupVisibility()">`+vals.map(v=>`<label class="check"><input type="checkbox" value="${v}" ${dev.includes(v)?"checked":""}>${labels[v]||v}</label>`).join("")+`</div>`}
+
+function socketUnits(dev){
+  dev=cleanDevices(dev||[]);
+  if(dev.includes("Steckdose 3-fach"))return 3;
+  if(dev.includes("Steckdose 2-fach"))return 2;
+  if(dev.includes("Steckdose 1-fach"))return 1;
+  // Rückwärtskompatibilität alte Projekte:
+  let n=0;
+  if(dev.includes("Steckdose"))n++;
+  if(dev.includes("Steckdose 2"))n++;
+  return n;
+}
+function switchUnits(dev){
+  dev=cleanDevices(dev||[]);
+  let n=0;
+  ["Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe","Netzwerkdose","Herdanschluss","Geschirrspüler"].forEach(v=>{if(dev.includes(v))n++});
+  return n;
+}
+function autoDoseType(dev){
+  let total=socketUnits(dev)+switchUnits(dev);
+  if(total<=1)return "1-fach Dose";
+  if(total===2)return "2-fach Dose";
+  return "3-fach Dose";
+}
+function normalizeSocketDevices(dev){
+  dev=cleanDevices(dev||[]);
+  // Alte Steckdosen-Logik in neue Geräte umwandeln.
+  if(dev.includes("Steckdose") || dev.includes("Steckdose 2")){
+    let n=0;
+    if(dev.includes("Steckdose"))n++;
+    if(dev.includes("Steckdose 2"))n++;
+    dev=dev.filter(x=>x!=="Steckdose" && x!=="Steckdose 2");
+    dev.push(n>=2?"Steckdose 2-fach":"Steckdose 1-fach");
+  }
+  // Nur eine Steckdosen-Variante gleichzeitig erlauben.
+  const socketVals=["Steckdose 1-fach","Steckdose 2-fach","Steckdose 3-fach"];
+  let chosen=socketVals.find(v=>dev.includes(v));
+  if(chosen)dev=dev.filter(x=>!socketVals.includes(x) || x===chosen);
+  return dev;
+}
+function socketChoiceChanged(el){
+  if(!el.checked)return;
+  document.querySelectorAll('#deviceChecks input[data-socket="1"]').forEach(x=>{if(x!==el)x.checked=false});
+  updateAutoDoseType();
+}
+function updateAutoDoseType(){
+  const sel=document.getElementById("doseType");
+  if(!sel)return;
+  let dev=Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value);
+  dev=normalizeSocketDevices(dev);
+  sel.value=autoDoseType(dev);
+  toggleGroupVisibility();
+}
+function deviceChecks(dev=[]){
+dev=normalizeSocketDevices(dev);
+let vals=["Steckdose 1-fach","Steckdose 2-fach","Steckdose 3-fach","Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe","Netzwerkdose","Herdanschluss","Geschirrspüler"];
+let labels={"Herdanschluss":"Herdanschluss 5×2,5","Geschirrspüler":"Geschirrspüler 3×2,5"};
+return `<div class="checks" id="deviceChecks" onchange="updateAutoDoseType()">`+vals.map(v=>{
+  const socket=v.startsWith("Steckdose");
+  const extra=socket?` data-socket="1" onchange="socketChoiceChanged(this)"`:"";
+  return `<label class="check"><input type="checkbox" value="${v}" ${extra} ${dev.includes(v)?"checked":""}>${labels[v]||v}</label>`;
+}).join("")+`</div>`;
+}
 function groupUsage(g,ignore=""){return current().doses.filter(d=>d.id!==ignore&&(d.lightGroup===g||d.lightGroup2===g)).length}function groupOptions(sel="",ignore=""){return (current().lightGroups||[]).map(g=>`<option value="${esc(g)}" ${g===sel?"selected":""}>${groupUsage(g,ignore)?"🔴 "+esc(g)+" belegt ("+groupUsage(g,ignore)+")":"🟢 "+esc(g)+" frei"}</option>`).join("")+`<option value="__new__">+ Neuer Name...</option>`}
 function groupField(d=null){let show=usesLight(d?.devices||[]),dbl=d?.devices?.includes("Doppel-Wechselschalter");return `<div id="groupBox" class="${show?'':'hidden'}"><div class="notice" style="margin-top:10px">Zuordnung nur für Schalter/Lampe.</div><div class="grid"><div><label>${dbl?"Wippe 1 / Zuordnung":"Zuordnung"}</label><select id="group1" onchange="toggleNewGroup(1)">${groupOptions(d?.lightGroup||"Lichtkreis 1",d?.id||"")}</select></div><div><label>Neuer Name</label><input id="newGroup1" placeholder="z. B. Balkon" class="hidden"></div></div><div id="group2box" class="${dbl?'':'hidden'}"><div class="grid"><div><label>Wippe 2 / Zuordnung</label><select id="group2" onchange="toggleNewGroup(2)">${groupOptions(d?.lightGroup2||"Lichtkreis 2",d?.id||"")}</select></div><div><label>Neuer Name Wippe 2</label><input id="newGroup2" placeholder="z. B. Terrasse" class="hidden"></div></div></div></div>`}
 function toggleNewGroup(n){let s=document.getElementById("group"+n),i=document.getElementById("newGroup"+n);if(s&&i)i.classList.toggle("hidden",s.value!=="__new__")}function resolveGroup(n){let s=document.getElementById("group"+n),i=document.getElementById("newGroup"+n);if(!s)return"";let g=s.value==="__new__"?(i.value||"").trim():s.value;if(g&&!current().lightGroups.includes(g))current().lightGroups.push(g);return g}
@@ -112,8 +174,9 @@ function wireColor(w){if(w==="PE"||w.includes("PE"))return"yg";if(w.includes("N 
 function deviceSymbols(d){
   let dev=cleanDevices(d.devices||[]);
   let out="";
-  if(dev.includes("Steckdose"))out+=`<span class="devSym devSocket">S</span>`;
-  if(dev.includes("Steckdose 2"))out+=`<span class="devSym devSocket">S2</span>`;
+  if(dev.includes("Steckdose 1-fach"))out+=`<span class="devSym devSocket">S1</span>`;
+  if(dev.includes("Steckdose 2-fach"))out+=`<span class="devSym devSocket">S2</span>`;
+  if(dev.includes("Steckdose 3-fach"))out+=`<span class="devSym devSocket">S3</span>`;
   if(dev.includes("Schalter"))out+=`<span class="devSym devSwitch">I</span>`;
   if(dev.includes("Wechselschalter"))out+=`<span class="devSym devSwitch">W</span>`;
   if(dev.includes("Doppel-Wechselschalter"))out+=`<span class="devSym devSwitch">DW</span>`;
@@ -143,7 +206,7 @@ function sortedCalcGroups(){
   });
 }
 function renderTree(){let p=current();projectSelect.innerHTML=db.projects.map(pr=>`<option value="${pr.id}" ${pr.id===p.id?"selected":""}>${esc(pr.name)}</option>`).join("");treeProject.innerHTML=`<div class="nav proj ${selected.type==="project"?"active":""}" onclick="choose('project')">📁 ${esc(p.name)}<span class="badge">${p.doses.length}</span></div>`;let htm="";p.rooms.forEach(r=>{htm+=`<div class="nav room ${selected.type==="room"&&selected.room===r?"active":""}" onclick="choose('room','${esc(r)}')"><span class="techIcon iconRoom">R</span>${esc(r)}<span class="badge">${p.doses.filter(d=>d.room===r).length}</span></div>`;hosesInRoom(p,r).forEach(h=>{htm+=`<div class="nav hose i1 ${selected.hoseId===h.id?"active":""}" onclick="choose('hose','${esc(r)}','${h.id}')"><span class="techIcon iconHose">S</span>${esc(h.name)}<small>FXP ${esc(h.fxp)} · ${esc(h.cross)} mm² · ${dosesInHose(p,h.id).length?dosesInHose(p,h.id).length+" Dosen":"leer"}</small></div>`;dosesInHose(p,h.id).forEach(d=>{htm+=`<div class="nav dose i2 ${selected.doseId===d.id?"active":""}" onclick="choose('dose','${esc(r)}','${h.id}','${d.id}')"><span class="techIcon iconDose">D</span>${esc(d.name)}<small>${esc(cleanDevices(d.devices).join(", "))}${d.lightGroup?" · "+esc(d.lightGroup):""}${d.lightGroup2?" / "+esc(d.lightGroup2):""}</small>${deviceSymbols(d)}</div>`});htm+=`<div class="nav add i2" onclick="choose('addDose','${esc(r)}','${h.id}')">➕ Dose hinzufügen</div>`});htm+=`<div class="nav add i1" onclick="choose('addHose','${esc(r)}')">➕ Schlauch hinzufügen</div>`});htm+=`<div class="nav add" onclick="choose('addRoom')">➕ Raum hinzufügen</div>`;tree.innerHTML=htm}
-function renderEdit(){let p=current(),c=editContent;if(selected.type==="project"){editTitle.textContent="Projekt";editHelp.innerHTML="Schritt 1: Projekt benennen, dann Raum anlegen oder auswählen.";c.innerHTML=`<label>Projektname</label><input id="projectName" value="${esc(p.name)}"><button onclick="saveProjectForm()">Projekt speichern</button><button class="secondary" onclick="choose('addRoom')">+ Raum hinzufügen</button><div class="muted" style="margin-top:12px">Lichtkreise: ${esc((p.lightGroups||[]).join(", "))}</div>`}else if(selected.type==="room"){editTitle.textContent="Raum: "+selected.room;editHelp.innerHTML="Schritt 2: Schlauch im Raum auswählen oder neu anlegen.";c.innerHTML=`<button onclick="choose('addHose','${esc(selected.room)}')">+ Schlauch hinzufügen</button>`}else if(selected.type==="addRoom"){editTitle.textContent="Raum hinzufügen";editHelp.innerHTML="Raum eingeben.";c.innerHTML=`<label>Raumname</label><input id="newRoomName" placeholder="z. B. Büro"><button onclick="addRoom()">Raum speichern</button>`}else if(selected.type==="addHose"){editTitle.textContent="Schlauch hinzufügen";editHelp.innerHTML="Schlauch wählen, FXP und Querschnitt auswählen.";c.innerHTML=hoseForm(null,selected.room)}else if(selected.type==="hose"){let h=p.hoses.find(x=>x.id===selected.hoseId);editTitle.textContent=h.room+" · "+h.name;editHelp.innerHTML="Nach Schlauch speichern kommst du automatisch zur Dosenauswahl.";c.innerHTML=hoseForm(h,h.room)+`<button onclick="choose('addDose','${esc(h.room)}','${h.id}')">+ Dose hinzufügen</button>`}else if(selected.type==="addDose"){let h=p.hoses.find(x=>x.id===selected.hoseId);editTitle.textContent="Dose hinzufügen";editHelp.innerHTML="Geräte anhaken und speichern.";c.innerHTML=doseForm(null,h)}else if(selected.type==="dose"){let d=p.doses.find(x=>x.id===selected.doseId),h=p.hoses.find(x=>x.id===d.hoseId);editTitle.textContent="Dose bearbeiten: "+d.name;editHelp.innerHTML="Doppel-Wechselschalter: Wippe 1 und Wippe 2 getrennt zuordnen.";c.innerHTML=doseForm(d,h)}}
+function renderEdit(){let p=current(),c=editContent;if(selected.type==="project"){editTitle.textContent="Projekt";editHelp.innerHTML="Schritt 1: Projekt benennen, dann Raum anlegen oder auswählen.";c.innerHTML=`<label>Projektname</label><input id="projectName" value="${esc(p.name)}"><button onclick="saveProjectForm()">Projekt speichern</button><button class="secondary" onclick="choose('addRoom')">+ Raum hinzufügen</button><div class="muted" style="margin-top:12px">Lichtkreise: ${esc((p.lightGroups||[]).join(", "))}</div>`}else if(selected.type==="room"){editTitle.textContent="Raum: "+selected.room;editHelp.innerHTML="Schritt 2: Schlauch im Raum auswählen oder neu anlegen.";c.innerHTML=`<button onclick="choose('addHose','${esc(selected.room)}')">+ Schlauch hinzufügen</button>`}else if(selected.type==="addRoom"){editTitle.textContent="Raum hinzufügen";editHelp.innerHTML="Raum eingeben.";c.innerHTML=`<label>Raumname</label><input id="newRoomName" placeholder="z. B. Büro"><button onclick="addRoom()">Raum speichern</button>`}else if(selected.type==="addHose"){editTitle.textContent="Schlauch hinzufügen";editHelp.innerHTML="Schlauch wählen, FXP und Querschnitt auswählen.";c.innerHTML=hoseForm(null,selected.room)}else if(selected.type==="hose"){let h=p.hoses.find(x=>x.id===selected.hoseId);editTitle.textContent=h.room+" · "+h.name;editHelp.innerHTML="Nach Schlauch speichern kommst du automatisch zur Dosenauswahl.";c.innerHTML=hoseForm(h,h.room)+`<button onclick="choose('addDose','${esc(h.room)}','${h.id}')">+ Dose hinzufügen</button>`}else if(selected.type==="addDose"){let h=p.hoses.find(x=>x.id===selected.hoseId);editTitle.textContent="Dose hinzufügen";editHelp.innerHTML="Geräte anhaken und speichern. Die Dosenart wird automatisch gesetzt.";c.innerHTML=doseForm(null,h);setTimeout(updateAutoDoseType,0)}else if(selected.type==="dose"){let d=p.doses.find(x=>x.id===selected.doseId),h=p.hoses.find(x=>x.id===d.hoseId);editTitle.textContent="Dose bearbeiten: "+d.name;editHelp.innerHTML="Doppel-Wechselschalter: Wippe 1 und Wippe 2 getrennt zuordnen.";c.innerHTML=doseForm(d,h);setTimeout(updateAutoDoseType,0)}}
 function hoseForm(h,room){let isNew=!h,sel=isNew?firstFreeHoseNumber(room):num(h.name),name=isNew?("Schlauch "+sel):h.name;return `${isNew?`<label>Schlauch auswählen</label><select id="hoseChoice" onchange="hoseChoiceChanged('${esc(room)}')">${hoseOptions(room,sel)}</select><div id="hoseChoiceInfo" class="ok" style="margin-top:8px"><span class="free">✓ Schlauch ${sel} ist frei.</span></div><button id="openExistingHoseBtn" class="secondary hidden" onclick="openExistingHose('${esc(room)}')">Vorhandenen Schlauch öffnen</button>`:""}<label>Name</label><input id="hoseName" value="${esc(name)}" ${isNew?"readonly":""}><div class="grid"><div><label>FXP</label><select id="hoseFxp"><option ${h?.fxp==="16"?"selected":""}>16</option><option ${!h||h.fxp==="20"?"selected":""}>20</option><option ${h?.fxp==="25"?"selected":""}>25</option><option ${h?.fxp==="32"?"selected":""}>32</option></select></div><div><label>Querschnitt</label><select id="hoseCross"><option ${!h||h.cross==="1,5"?"selected":""}>1,5</option><option ${h?.cross==="2,5"?"selected":""}>2,5</option></select></div></div><button id="saveHoseBtn" onclick="${isNew?`saveNewHose('${esc(room)}')`:`saveHoseForm('${h.id}')`}">Schlauch speichern</button>${h?`<button class="danger" onclick="deleteHose('${h.id}')">Schlauch löschen</button>`:""}`}
 function doseForm(d,h){let hoseOpts=current().hoses.map(x=>`<option value="${x.id}" ${x.id===(d?.hoseId||h.id)?"selected":""}>${esc(x.room)} · ${esc(x.name)} · FXP ${esc(x.fxp)} · ${esc(x.cross)} mm²</option>`).join("");return `<div class="grid"><div><label>Dosenname</label><input id="doseName" value="${esc(d?.name||nextDoseName(h.room))}"></div><div><label>Schlauch</label><select id="doseHose">${hoseOpts}</select></div></div><label>Dosenart</label><select id="doseType"><option>1-fach Dose</option><option>2-fach Dose</option><option>3-fach Dose</option><option>Lampenauslass</option><option>Netzwerkdose</option></select><label>Geräte</label>${deviceChecks(d?.devices||[])}${groupField(d)}<button onclick="saveDoseForm(${d?`'${d.id}'`:"null"})">Dose speichern</button>${d?`<button class="danger" onclick="deleteDose('${d.id}')">Dose löschen</button>`:""}`}
 function renderCalc(){
