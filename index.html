@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ElektroPlan V14.6</title>
+<title>ElektroPlan V14.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#101828;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid #e5e7eb;padding:14px;overflow:auto}.main{padding:14px 18px 90px}h1{font-size:25px;margin:4px 0 14px}.ver{font-size:13px;background:#eef2f7;border-radius:999px;padding:4px 8px;margin-left:6px}h2{margin:8px 0 12px}.muted{color:#667085;font-size:13px}.title{font-weight:900;color:#475467;font-size:13px;margin:18px 0 8px;text-transform:uppercase}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 16px rgba(16,24,40,.05)}input,select,button{width:100%;font-size:15px;padding:11px;border-radius:12px;border:1px solid #cfd4dc;background:#fff}label{display:block;font-weight:800;margin:10px 0 6px}button{border:0;background:#007aff;color:white;font-weight:900;margin-top:8px;cursor:pointer}button.secondary{background:#e8edf3;color:#101828}button.danger{background:#ef4444}.top{display:flex;justify-content:space-between;gap:12px;background:#fff;border-bottom:1px solid #e5e7eb;margin:-14px -18px 14px;padding:12px 18px;position:sticky;top:0;z-index:5}.tabs{display:flex;gap:10px;border-bottom:1px solid #e5e7eb;margin-bottom:12px;overflow:auto}.tabs button{width:auto;background:transparent;color:#344054;border-radius:0;border-bottom:3px solid transparent;padding:13px 18px;margin:0}.tabs button.active{color:#007aff;border-bottom-color:#007aff}.hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:10px;font-weight:800}.check input{width:auto}.nav{border-radius:12px;padding:9px;margin:5px 0;cursor:pointer;border:1px solid transparent}.nav:hover,.nav.active{background:#eaf3ff;color:#0066e6;font-weight:900;border-color:#93c5fd}.nav small{display:block;color:#667085;font-weight:500}.i1{margin-left:12px}.i2{margin-left:28px}.proj{background:#e8f1ff;border-color:#c7d2fe}.room{background:#eafbf1;border-color:#bbf7d0}.hose{background:#fff4e5;border-color:#fed7aa}.dose{background:#f4ecff;border-color:#e9d5ff}.add{background:#f7f7f8;border-style:dashed;border-color:#cbd5e1}.badge{float:right;background:#f2f4f7;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;color:#475467;font-size:12px}.free{color:#16a34a;font-weight:900}.used{color:#dc2626;font-weight:900}.notice{background:#fff7ed;color:#9a3412;border-radius:12px;padding:11px;font-size:13px;line-height:1.4}.ok{background:#ecfdf3;color:#166534;border-radius:12px;padding:11px;font-size:13px}.item{border:1px solid #e5e7eb;background:#fbfcfe;border-radius:14px;padding:12px;margin:9px 0}.name{font-weight:900;font-size:17px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e5e7eb;padding:7px;text-align:left;vertical-align:top}.wire{display:flex;align-items:center;gap:8px;margin:6px 0}.dot{width:18px;height:18px;border-radius:50%;border:1px solid #333}.brown{background:#7b3f00}.blue{background:#0074d9}.black{background:#111}.grey{background:#999}.yg{background:linear-gradient(90deg,green 50%,yellow 50%)}.purple{background:#7e22ce}.orange{background:#f59e0b}.footer{position:fixed;left:320px;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:9px 18px;display:flex;gap:28px;font-size:13px}.fab{display:none}
 
@@ -59,23 +59,23 @@
 </style></head>
 <body>
 <div class="app"><aside class="side">
-<h1>⚡ ElektroPlan <span class="ver">V14.6</span></h1>
+<h1>⚡ ElektroPlan <span class="ver">V14.7</span></h1>
 <div class="title">Projekt</div><div id="treeProject"></div><button onclick="newProject()">+ Projekt</button>
 <div class="title">Geführter Projektbaum</div><div id="tree"></div>
 <div class="title">Nächster Schritt</div><div id="guide" class="notice"></div>
 <div class="title">Farben</div><div class="muted">🟦 Projekt<br>🟩 Raum<br>🔵 Schlauch<br>🟪 Dose<br>⬜ Hinzufügen</div>
 </aside><main class="main">
-<div class="top"><div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 14.6</span></div><div style="display:flex;gap:8px"><button class="secondary" onclick="exportProject()" style="width:auto">Export</button><button class="secondary" onclick="importFile.click()" style="width:auto">Import</button><button onclick="window.print()" style="width:auto" title="Farben werden in der PDF-Ausgabe erzwungen">PDF/Drucken</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importProject(event)"></div></div>
+<div class="top"><div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 14.7</span></div><div style="display:flex;gap:8px"><button class="secondary" onclick="exportProject()" style="width:auto">Export</button><button class="secondary" onclick="importFile.click()" style="width:auto">Import</button><button onclick="window.print()" style="width:auto" title="Farben werden in der PDF-Ausgabe erzwungen">PDF/Drucken</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importProject(event)"></div></div>
 <div class="tabs"><button id="bEdit" onclick="show('Edit')">Eingabe</button><button id="bGroups" onclick="show('Groups')">Zuordnung</button><button id="bCalc" onclick="show('Calc')">Berechnung</button><button id="bKlemmen" onclick="show('Klemmen')">Klemmen</button><button id="bMaterial" onclick="show('Material')">Material</button></div>
 <section id="tabEdit"><div class="card"><h2 id="editTitle"></h2><div id="editHelp" class="ok"></div><div id="editContent"></div></div></section>
 <section id="tabGroups" class="hidden"><div class="card"><h2>Zuordnungen / Lichtkreise</h2><div class="notice">V14.4: Rollladenmotor ergänzt. Braun/Schwarz werden als AUF/AB geführt und in der Klemmenliste berücksichtigt.</div><div id="groupsList"></div></div></section>
 <section id="tabCalc" class="hidden"><div class="card"><h2>Abschnittsberechnung je Schlauch</h2><div class="notice">V14.2: Die Berechnung ist nach Räumen sortiert. Alle Schläuche eines Raumes stehen untereinander, farbig getrennt und unabhängig von der Eingabereihenfolge.</div><div id="calcList"></div></div></section>
-<section id="tabKlemmen" class="hidden"><div class="card"><h2>Reihenklemmen</h2><div class="notice">L direkt auf Automat, N direkt am 1P+N-Automaten, PE auf PE-Schiene. Klemmen nur für geschaltete Leiter.</div><div id="klemmenList"></div></div></section>
+<section id="tabKlemmen" class="hidden"><div class="card"><h2>Reihenklemmen</h2><div class="notice">L direkt auf Automat, N direkt am 1P+N-Automaten, PE auf PE-Schiene. K1/K2 nur dann als Reihenklemme, wenn sie im ersten Abschnitt tatsächlich bis zum Verteiler geführt werden.</div><div id="klemmenList"></div></div></section>
 <section id="tabMaterial" class="hidden"><div class="card"><h2>Material</h2><div id="materialList"></div></div><div class="card noPrint"><button class="secondary" onclick="clearProject()">Aktuelles Projekt leeren</button><button class="danger" onclick="deleteProject()">Aktuelles Projekt löschen</button><button class="danger" onclick="resetAll()">Alle lokalen Daten löschen</button></div></section>
 </main></div><button class="fab" onclick="selectAddDose()">+</button><div class="footer"><span>✅ Automatisch gespeichert</span><span id="stats"></span></div>
 
 <script>
-const KEY="elektroplan_v146";
+const KEY="elektroplan_v147";
 const DEFAULT_ROOMS=["Wohnzimmer","Esszimmer","Küche","Bad","Speise","Vorraum","WC","Schlafzimmer"];
 const ROOM_CODES={"Wohnzimmer":"WZ","Esszimmer":"EZ","Küche":"KÜ","Bad":"BA","Speise":"SP","Vorraum":"VR","WC":"WC","Schlafzimmer":"SZ"};
 let db=loadDB(), currentId=null, selected={type:"project",room:null,hoseId:null,doseId:null};
@@ -251,12 +251,58 @@ function renderCalc(){
   calcList.innerHTML=htmlOut||"<div class='muted'>Noch keine Dosen.</div>";
 }
 function renderGroups(){let groups={};function add(name,d,type){if(!name)return;if(!groups[name])groups[name]={switches:[],lamps:[]};if(type==="lamp")groups[name].lamps.push(d);else groups[name].switches.push(d)}current().doses.forEach(d=>{if(has(d,"Lampe"))add(d.lightGroup||"Lichtkreis 1",d,"lamp");if(has(d,"Schalter")||has(d,"Wechselschalter")||has(d,"Kreuzschalter")||has(d,"Serienschalter"))add(d.lightGroup||"Lichtkreis 1",d,"switch");if(has(d,"Doppel-Wechselschalter")){add(d.lightGroup||"Lichtkreis 1",d,"switch");add(d.lightGroup2||"Lichtkreis 2",d,"switch")}});groupsList.innerHTML=Object.keys(groups).length?Object.entries(groups).map(([name,g])=>`<div class="item"><div class="name">💡 ${esc(name)}</div><div class="muted">Schalter: ${g.switches.map(d=>esc(d.name)+" ("+esc(d.room)+")").join(", ")||"keine"}</div><div class="muted">Leuchten: ${g.lamps.map(d=>esc(d.name)+" ("+esc(d.room)+")").join(", ")||"keine eingetragen"}</div></div>`).join(""):"<div class='muted'>Noch keine Zuordnungen vorhanden.</div>"}
-function renderKlemmen(){let rows="",nr=1,groups={};function add(name,d,type){if(!name)return;if(!groups[name])groups[name]={switches:[],series:[]};if(type==="series")groups[name].series.push(d);else groups[name].switches.push(d)}current().doses.forEach(d=>{if(has(d,"Serienschalter"))add(d.lightGroup||"Lichtkreis 1",d,"series");if(has(d,"Schalter")||has(d,"Wechselschalter")||has(d,"Kreuzschalter"))add(d.lightGroup||"Lichtkreis 1",d,"switch");if(has(d,"Doppel-Wechselschalter")){add(d.lightGroup||"Lichtkreis 1",d,"switch");add(d.lightGroup2||"Lichtkreis 2",d,"switch")}});Object.entries(groups).forEach(([name,g])=>{if(g.series.length){g.series.forEach(d=>{rows+=`<tr><td>X${nr++}</td><td>${esc(name)}</td><td>${esc(d.room)}</td><td>${esc(d.name)}</td><td>L1 zur Lampe</td></tr><tr><td>X${nr++}</td><td>${esc(name)}</td><td>${esc(d.room)}</td><td>${esc(d.name)}</td><td>L2 zur Lampe</td></tr>`})}else if(g.switches.length){let d=g.switches[g.switches.length-1];rows+=`<tr><td>X${nr++}</td><td>${esc(name)}</td><td>${esc(d.room)}</td><td>${esc(d.name)}</td><td>L zur Lampe</td></tr>`}});current().doses.forEach(d=>{
-  if(hasRolladen(d)){
-    rows+=`<tr><td>X${nr++}</td><td>Rollladen</td><td>${esc(d.room)}</td><td>${esc(d.name)}</td><td>Braun AUF</td></tr>`;
-    rows+=`<tr><td>X${nr++}</td><td>Rollladen</td><td>${esc(d.room)}</td><td>${esc(d.name)}</td><td>Schwarz AB</td></tr>`;
-  }
-});klemmenList.innerHTML=rows?`<table><tr><th>Klemme</th><th>Zuordnung</th><th>Raum</th><th>Dose</th><th>Funktion</th></tr>${rows}</table><h3>Gesamt: ${nr-1} Reihenklemmen</h3>`:"<div class='muted'>Keine geschalteten Leiter erkannt.</div>"}
+function renderKlemmen(){
+  let rows="",nr=1;
+  let p=current();
+  let calc=calcAll();
+
+  // Reihenklemmen werden nur für Leiter erzeugt,
+  // die tatsächlich im ersten Abschnitt eines Schlauchs (Verteiler -> erste Dose) vorkommen.
+  calc.forEach(g=>{
+    if(!g.doses.length || !g.calc.length)return;
+
+    const firstSection=g.calc[0];
+    const firstDose=g.doses[0];
+
+    firstSection.forEach(w=>{
+      // L, N und PE werden nicht als Reihenklemme gezählt.
+      if(w==="L Steckdose" || w==="N Steckdose" || w==="PE")return;
+      if(w.startsWith("L Licht") && !w.includes("zur Lampe"))return;
+      if(w.startsWith("N "))return;
+      if(w.includes("Netzwerkkabel"))return;
+
+      // K1/K2 nur dann, wenn sie wirklich bis zum Verteiler geführt werden,
+      // also im ersten Schlauchabschnitt vorhanden sind.
+      const isCorresponding=w.includes("K1") || w.includes("K2");
+      const isLampReturn=w.includes("L zur Lampe zurück");
+      const isRolladen=w.includes("Braun Rollladen AUF") || w.includes("Schwarz Rollladen AB");
+
+      if(!(isCorresponding || isLampReturn || isRolladen))return;
+
+      let assignment="";
+      const m=w.match(/\(([^)]+)\)/);
+      if(m)assignment=m[1];
+      else if(isRolladen)assignment="Rollladen";
+      else assignment=firstDose.room+" Licht";
+
+      rows+=`<tr>
+        <td>X${nr++}</td>
+        <td>${esc(assignment)}</td>
+        <td>${esc(firstDose.room)}</td>
+        <td>${esc(firstDose.name)}</td>
+        <td>${esc(w)}</td>
+      </tr>`;
+    });
+  });
+
+  klemmenList.innerHTML=rows
+    ? `<table>
+        <tr><th>Klemme</th><th>Zuordnung</th><th>Raum</th><th>Dose</th><th>Funktion</th></tr>
+        ${rows}
+       </table>
+       <h3>Gesamt: ${nr-1} Reihenklemmen</h3>`
+    : "<div class='muted'>Keine Leiter erkannt, die tatsächlich bis zum Verteiler geführt werden.</div>";
+}
 function renderMaterial(){let counts={},fxp={},wireCross={},net=0,total=0;current().doses.forEach(d=>cleanDevices(d.devices).forEach(v=>counts[v]=(counts[v]||0)+1));calcAll().forEach(g=>{if(g.doses.length)fxp[g.hose.fxp]=(fxp[g.hose.fxp]||0)+1;g.calc.forEach(w=>{w.filter(x=>!x.includes("Netzwerk")).forEach(x=>{let q=x.includes("2,5")?"2,5":g.hose.cross;wireCross[q]=(wireCross[q]||0)+1;total++});if(w.some(x=>x.includes("Netzwerk")))net++})});materialList.innerHTML=`<h3>Geräte</h3>${Object.entries(counts).map(([k,v])=>`<div>${v} × ${esc(k)}</div>`).join("")||"Keine Geräte"}<h3>FXP</h3>${Object.entries(fxp).map(([k,v])=>`<div>${v} × FXP ${k}</div>`).join("")}<h3>Einzeldrähte</h3>${Object.entries(wireCross).map(([k,v])=>`<div>${v} × ${k} mm²</div>`).join("")}<div>Gesamt: ${total}</div>${net?`<div>${net} × Netzwerkkabel</div>`:""}`}
 function renderGuide(){let msg="Projekt benennen und Raum auswählen.";if(selected.type==="project")msg="Weiter: Raum hinzufügen oder bestehenden Raum links auswählen.";if(selected.type==="room")msg="Weiter: Schlauch hinzufügen oder auswählen.";if(selected.type==="hose")msg="Schlauch speichern oder Dose hinzufügen.";if(selected.type==="dose")msg="Dose bearbeiten und speichern.";guide.innerHTML=msg}
 function renderAll(){let p=current();migrate(p);renderTree();renderEdit();renderCalc();renderGroups();renderKlemmen();renderMaterial();renderGuide();stats.textContent=`Räume: ${p.rooms.length} · Schläuche: ${p.hoses.length} · Dosen: ${p.doses.length}`}
