@@ -1,316 +1,4141 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ElektroPlan V14.8</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#101828;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid #e5e7eb;padding:14px;overflow:auto}.main{padding:14px 18px 90px}h1{font-size:25px;margin:4px 0 14px}.ver{font-size:13px;background:#eef2f7;border-radius:999px;padding:4px 8px;margin-left:6px}h2{margin:8px 0 12px}.muted{color:#667085;font-size:13px}.title{font-weight:900;color:#475467;font-size:13px;margin:18px 0 8px;text-transform:uppercase}.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 16px rgba(16,24,40,.05)}input,select,button{width:100%;font-size:15px;padding:11px;border-radius:12px;border:1px solid #cfd4dc;background:#fff}label{display:block;font-weight:800;margin:10px 0 6px}button{border:0;background:#007aff;color:white;font-weight:900;margin-top:8px;cursor:pointer}button.secondary{background:#e8edf3;color:#101828}button.danger{background:#ef4444}.top{display:flex;justify-content:space-between;gap:12px;background:#fff;border-bottom:1px solid #e5e7eb;margin:-14px -18px 14px;padding:12px 18px;position:sticky;top:0;z-index:5}.tabs{display:flex;gap:10px;border-bottom:1px solid #e5e7eb;margin-bottom:12px;overflow:auto}.tabs button{width:auto;background:transparent;color:#344054;border-radius:0;border-bottom:3px solid transparent;padding:13px 18px;margin:0}.tabs button.active{color:#007aff;border-bottom-color:#007aff}.hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:10px;font-weight:800}.check input{width:auto}.nav{border-radius:12px;padding:9px;margin:5px 0;cursor:pointer;border:1px solid transparent}.nav:hover,.nav.active{background:#eaf3ff;color:#0066e6;font-weight:900;border-color:#93c5fd}.nav small{display:block;color:#667085;font-weight:500}.i1{margin-left:12px}.i2{margin-left:28px}.proj{background:#e8f1ff;border-color:#c7d2fe}.room{background:#eafbf1;border-color:#bbf7d0}.hose{background:#fff4e5;border-color:#fed7aa}.dose{background:#f4ecff;border-color:#e9d5ff}.add{background:#f7f7f8;border-style:dashed;border-color:#cbd5e1}.badge{float:right;background:#f2f4f7;border:1px solid #e5e7eb;border-radius:999px;padding:2px 8px;color:#475467;font-size:12px}.free{color:#16a34a;font-weight:900}.used{color:#dc2626;font-weight:900}.notice{background:#fff7ed;color:#9a3412;border-radius:12px;padding:11px;font-size:13px;line-height:1.4}.ok{background:#ecfdf3;color:#166534;border-radius:12px;padding:11px;font-size:13px}.item{border:1px solid #e5e7eb;background:#fbfcfe;border-radius:14px;padding:12px;margin:9px 0}.name{font-weight:900;font-size:17px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e5e7eb;padding:7px;text-align:left;vertical-align:top}.wire{display:flex;align-items:center;gap:8px;margin:6px 0}.dot{width:18px;height:18px;border-radius:50%;border:1px solid #333}.brown{background:#7b3f00}.blue{background:#0074d9}.black{background:#111}.grey{background:#999}.yg{background:linear-gradient(90deg,green 50%,yellow 50%)}.purple{background:#7e22ce}.orange{background:#f59e0b}.footer{position:fixed;left:320px;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:9px 18px;display:flex;gap:28px;font-size:13px}.fab{display:none}
-
-/* V14 Oberfläche */
-.techIcon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;margin-right:6px;font-size:13px;font-weight:900}
-.iconRoom{background:#dcfce7;color:#166534}
-.iconHose{background:#dbeafe;color:#1d4ed8}
-.iconDose{background:#ede9fe;color:#6d28d9}
-.nav.room{border-left:5px solid #22c55e}
-.nav.hose{border-left:5px solid #3b82f6}
-.nav.dose{border-left:5px solid #8b5cf6}
-.nav.add{border-left:5px solid #cbd5e1}
-.calcHoseTitle{display:flex;align-items:center;gap:8px;margin-top:14px;padding:9px 12px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-weight:900}
-.calcHoseTitle small{font-weight:600;color:#475467}
-.calcRoom{box-shadow:0 2px 10px rgba(16,24,40,.05)}
-.item{border-left:4px solid #dbeafe}
-
-
-/* V14.2 Bedienung */
-.nav.active{outline:3px solid #007aff;box-shadow:0 0 0 4px rgba(0,122,255,.12)}
-.deviceSymbols{display:inline-flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.devSym{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#fff;border:1px solid #d0d5dd;font-size:12px;font-weight:900}
-.devSocket{color:#7b3f00}.devSwitch{color:#111}.devCross{color:#dc2626}.devLamp{color:#ca8a04}.devNet{color:#2563eb}.devPower{color:#16a34a}.devBlind{color:#0f766e}
-.calcRoom{border-radius:16px;padding:10px 14px;margin:18px 0 10px;font-size:20px;font-weight:900;border:1px solid #e5e7eb;box-shadow:0 2px 10px rgba(16,24,40,.05)}
-.calcRoom small{display:block;font-size:13px;font-weight:600;color:#475467;margin-top:2px}
-.roomColor0{background:#e8f1ff}.roomColor1{background:#eafbf1}.roomColor2{background:#fff4e5}.roomColor3{background:#f4ecff}.roomColor4{background:#fff1f2}.roomColor5{background:#ecfeff}.roomColor6{background:#fefce8}.roomColor7{background:#f0fdf4}
-
-@media(max-width:760px){body{font-size:17px}.app{display:block}.side{display:block;border-right:0;border-bottom:1px solid #e5e7eb;max-height:330px}.main{padding:10px 10px 96px}.top{margin:-10px -10px 10px;padding:10px;display:block}.top select{width:100%!important;margin-top:8px}.top div[style*="display:flex"]{margin-top:8px}.tabs{gap:4px;position:sticky;top:0;background:#f4f6f9;z-index:4;padding-top:6px}.tabs button{font-size:14px;padding:12px 10px}.grid{grid-template-columns:1fr}.footer{left:0;overflow:auto;font-size:12px}.checks{grid-template-columns:1fr}.card{border-radius:18px;padding:14px;margin:10px 0}input,select,button{font-size:17px;min-height:52px}table{display:block;overflow-x:auto;white-space:nowrap}.fab{display:flex;position:fixed;right:18px;bottom:54px;width:58px;height:58px;border-radius:999px;font-size:32px;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.25);z-index:10}}@media print{
-  html,body,*{
-    -webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
-    color-adjust:exact!important;
-  }
-  .side,.top,.tabs,.footer,.fab,.noPrint{display:none!important}
-  .app{display:block}
-  .main{padding:0}
-  .card{box-shadow:none;border:0}
-  .item,.calcRoom,.calcHoseTitle{break-inside:avoid;page-break-inside:avoid}
-  .dot{
-    -webkit-print-color-adjust:exact!important;
-    print-color-adjust:exact!important;
-    color-adjust:exact!important;
-    border:1px solid #333!important;
-  }
-  .dot.brown{background:#7b3f00!important}
-  .dot.blue{background:#0074d9!important}
-  .dot.black{background:#111!important}
-  .dot.grey{background:#999!important}
-  .dot.purple{background:#7e22ce!important}
-  .dot.orange{background:#f59e0b!important}
-  .dot.yg{background:linear-gradient(90deg,#008000 0 50%,#ffff00 50% 100%)!important}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein einfacher Verteiler- und Schaltschrankplaner für GitHub Pages.">
+  <title>Schaltschrank-Planer</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fc;
+  --text: #152033;
+  --muted: #667085;
+  --line: #d7dee8;
+  --accent: #2463eb;
+  --accent-strong: #1748b8;
+  --danger: #b42318;
+  --warning: #8a5700;
+  --warning-bg: #fff5d6;
+  --shadow: 0 14px 34px rgba(34, 51, 84, .10);
+  --radius: 16px;
 }
-</style></head>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+.file-button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  padding: .78rem 1rem;
+  transition: transform .15s ease, background .15s ease;
+}
+
+button:hover,
+.file-button:hover {
+  background: var(--accent-strong);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+button.secondary:hover {
+  background: var(--surface-soft);
+}
+
+button.danger {
+  background: #fff1f0;
+  color: var(--danger);
+  border: 1px solid #ffd5d2;
+}
+
+button.danger:hover {
+  background: #ffe4e1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--text);
+  padding: .72rem .78rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(36, 99, 235, .14);
+  border-color: var(--accent);
+}
+
+label {
+  display: block;
+  color: #344054;
+  font-size: .86rem;
+  font-weight: 700;
+  margin: .85rem 0 .35rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem clamp(1rem, 3vw, 3rem);
+  background: #101828;
+  color: white;
+}
+
+.app-header h1,
+.overview h2,
+.panel h2,
+.section-heading h2 {
+  margin: 0;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: #dbe7ff;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+  padding: .25rem .6rem;
+}
+
+.subtitle {
+  color: #cfd7e6;
+  margin: .35rem 0 0;
+}
+
+.eyebrow {
+  margin: 0 0 .35rem;
+  color: #8fb2ff;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+  gap: 1.25rem;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+}
+
+.panel.compact {
+  box-shadow: none;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+
+.full-width,
+.file-button {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.file-button input {
+  display: none;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.45;
+  margin: .8rem 0 0;
+}
+
+.workspace {
+  min-width: 0;
+}
+
+.overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.overview .eyebrow {
+  color: var(--accent);
+}
+
+.metrics {
+  display: flex;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+
+.metric {
+  min-width: 95px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .65rem .8rem;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.metric strong {
+  font-size: 1.15rem;
+}
+
+.warning {
+  border: 1px solid #f2c94c;
+  border-radius: 12px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding: .85rem 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.cabinet {
+  position: relative;
+  overflow: hidden;
+  border: 12px solid #d8dde6;
+  border-top-color: #e8ebf0;
+  border-bottom-color: #b5bdc9;
+  border-radius: 18px;
+  background: #e7ebf0;
+  box-shadow: 0 20px 50px rgba(34, 51, 84, .18), inset 0 0 0 2px #9da7b6;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cabinet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, rgba(255,255,255,.45), transparent 30%);
+}
+
+.rail-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 105px;
+  align-items: stretch;
+  gap: .75rem;
+  background: #f7f8fa;
+  border: 1px solid #b8c0cc;
+  border-radius: 12px;
+  margin-bottom: .8rem;
+  padding: .75rem;
+}
+
+.rail-row:last-child {
+  margin-bottom: 0;
+}
+
+.row-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.row-label strong {
+  font-size: 1rem;
+}
+
+.row-label span,
+.row-status span {
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.row-status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+}
+
+.row-status strong {
+  font-size: .95rem;
+}
+
+.rail-grid {
+  position: relative;
+  display: grid;
+  min-height: 88px;
+  border: 2px solid #687386;
+  border-radius: 8px;
+  background-color: #eef1f5;
+  background-image:
+    linear-gradient(to right, rgba(61, 73, 92, .18) 1px, transparent 1px),
+    linear-gradient(to bottom, transparent 36px, #8993a2 36px, #8993a2 48px, transparent 48px);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.rail-grid.drag-over {
+  outline: 4px solid rgba(36, 99, 235, .25);
+  outline-offset: 2px;
+}
+
+.device {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  margin: 5px 2px;
+  border: 1px solid #2f4e88;
+  border-radius: 7px;
+  background: linear-gradient(#ffffff, #dbe7fa);
+  color: #14213a;
+  box-shadow: 0 2px 5px rgba(16, 24, 40, .22);
+  cursor: grab;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  padding: .45rem .45rem 1.7rem;
+}
+
+.device[data-kind="fi"] {
+  background: linear-gradient(#fffdf5, #f2e2aa);
+  border-color: #8a6a00;
+}
+
+.device[data-kind="ls"] {
+  background: linear-gradient(#ffffff, #dbe7fa);
+}
+
+.device[data-kind="surge"] {
+  background: linear-gradient(#fff9f2, #ffd7ae);
+  border-color: #a84f00;
+}
+
+.device[data-kind="reserve"] {
+  background: repeating-linear-gradient(135deg, #fafafa, #fafafa 8px, #e8ebef 8px, #e8ebef 16px);
+  border-style: dashed;
+  color: #596273;
+}
+
+.device:active {
+  cursor: grabbing;
+}
+
+.device.swap-target {
+  outline: 4px solid rgba(36, 99, 235, .4);
+  outline-offset: -3px;
+  transform: translateY(-2px);
+}
+
+.device-title {
+  display: block;
+  overflow: hidden;
+  font-size: .78rem;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-meta {
+  display: block;
+  overflow: hidden;
+  margin-top: .25rem;
+  color: #475467;
+  font-size: .66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-actions {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  display: flex;
+  gap: 3px;
+}
+
+.device-actions button {
+  flex: 1;
+  border-radius: 4px;
+  background: rgba(255,255,255,.82);
+  color: #344054;
+  font-size: .62rem;
+  padding: .2rem;
+}
+
+.device-actions button:hover {
+  background: white;
+}
+
+.empty-rail {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  color: var(--muted);
+  font-size: .8rem;
+  pointer-events: none;
+}
+
+.material-list {
+  margin-top: 1rem;
+}
+
+.material-total {
+  min-width: 112px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  padding: .65rem .85rem;
+  text-align: right;
+}
+
+.material-total span {
+  display: block;
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+.material-total strong {
+  font-size: 1.2rem;
+}
+
+.material-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: .85rem;
+}
+
+.material-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface-soft);
+}
+
+.material-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  padding: .75rem .85rem;
+}
+
+.material-group-heading h3 {
+  margin: 0;
+  font-size: .95rem;
+}
+
+.material-group-heading strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 26px;
+  border-radius: 999px;
+  background: #e8efff;
+  color: var(--accent-strong);
+  font-size: .8rem;
+  padding: .15rem .5rem;
+}
+
+.material-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.material-item {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding: .68rem .85rem;
+}
+
+.material-item + .material-item {
+  border-top: 1px solid var(--line);
+}
+
+.material-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(21, 32, 51, .25);
+  border-radius: 50%;
+  background: #98a2b3;
+}
+
+.material-dot.standard-terminal {
+  background: #79be6b;
+}
+
+.material-dot.neutral-terminal {
+  background: #5aa7e8;
+}
+
+.material-dot.breaker {
+  background: #7ea5ef;
+}
+
+.material-dot.other {
+  background: #c5ccd7;
+}
+
+.material-item-text {
+  min-width: 0;
+}
+
+.material-item-text strong,
+.material-item-text small {
+  display: block;
+}
+
+.material-item-text strong {
+  overflow: hidden;
+  font-size: .85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.material-item-text small {
+  color: var(--muted);
+  font-size: .7rem;
+  margin-top: .12rem;
+}
+
+.material-count {
+  min-width: 34px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 850;
+  text-align: right;
+}
+
+.material-empty {
+  color: var(--muted);
+  font-size: .8rem;
+  padding: .9rem;
+  text-align: center;
+}
+
+.circuit-list {
+  margin-top: 1rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading .eyebrow {
+  color: var(--accent);
+}
+
+.section-heading input {
+  max-width: 300px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: .75rem .55rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: .73rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+td:last-child {
+  white-space: nowrap;
+}
+
+.table-action {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--text);
+  font-size: .72rem;
+  padding: .35rem .5rem;
+}
+
+.table-action:hover {
+  background: var(--surface-soft);
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.empty-state strong,
+.empty-state span {
+  display: block;
+}
+
+dialog {
+  width: min(560px, calc(100vw - 2rem));
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 25px 70px rgba(16, 24, 40, .32);
+  padding: 0;
+}
+
+dialog::backdrop {
+  background: rgba(16, 24, 40, .6);
+}
+
+dialog form {
+  padding: 1.25rem;
+}
+
+.dialog-heading,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dialog-heading h2 {
+  margin: 0;
+}
+
+.edit-device-position {
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.edit-device-position strong {
+  color: var(--accent);
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.icon-button:hover {
+  background: var(--surface-soft);
+}
+
+@media (max-width: 1050px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar .panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-header,
+  .overview,
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    justify-content: stretch;
+  }
+
+  .header-actions button {
+    flex: 1;
+  }
+
+  .sidebar {
+    display: flex;
+  }
+
+  .rail-row {
+    grid-template-columns: 1fr;
+  }
+
+  .row-status {
+    text-align: left;
+  }
+
+  .rail-grid {
+    min-width: 650px;
+  }
+
+  .cabinet {
+    overflow-x: auto;
+  }
+
+  .material-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .material-total {
+    text-align: left;
+  }
+}
+
+/* Tablet / iPad Bedienmodus ---------------------------------------------- */
+.tablet-toolbar,
+.tablet-backdrop,
+.tablet-drawer-heading,
+.tablet-sort-tip {
+  display: none;
+}
+
+body.tablet-ui {
+  padding-bottom: 82px;
+}
+
+body.tablet-ui .app-header {
+  padding: .9rem 1rem;
+}
+
+body.tablet-ui .app-shell {
+  display: block;
+  max-width: none;
+  padding: .75rem;
+}
+
+body.tablet-ui .workspace {
+  width: 100%;
+  min-width: 0;
+}
+
+body.tablet-ui .tablet-toolbar {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: max(10px, env(safe-area-inset-left));
+  z-index: 160;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  border: 1px solid rgba(16, 24, 40, .15);
+  border-radius: 16px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 16px 42px rgba(16,24,40,.24);
+  padding: 7px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+body.tablet-ui .tablet-toolbar button {
+  min-height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: white;
+  color: var(--text);
+  font-size: .82rem;
+  padding: .45rem .3rem;
+}
+
+body.tablet-ui .tablet-toolbar button.is-active,
+body.tablet-ui.tablet-sort-mode #tabletSortBtn {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+body.tablet-ui .tablet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 170;
+  display: block;
+  background: rgba(16,24,40,.46);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+
+body.tablet-ui.tablet-drawer-open .tablet-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.tablet-ui .sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 180;
+  display: block;
+  width: min(580px, 92vw);
+  max-width: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  box-shadow: 18px 0 50px rgba(16,24,40,.26);
+  padding: max(14px, env(safe-area-inset-top)) 14px max(90px, env(safe-area-inset-bottom));
+  transform: translateX(-105%);
+  transition: transform .22s ease;
+}
+
+body.tablet-ui.tablet-drawer-open .sidebar {
+  transform: translateX(0);
+}
+
+body.tablet-ui.tablet-drawer-open {
+  overflow: hidden;
+}
+
+body.tablet-ui .tablet-drawer-heading {
+  position: sticky;
+  top: -1px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(238,242,247,.96);
+  padding: .35rem .15rem .8rem;
+  margin-bottom: .75rem;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+body.tablet-ui .tablet-drawer-heading strong {
+  font-size: 1.15rem;
+}
+
+body.tablet-ui #tabletDrawerClose {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 1.55rem;
+  padding: 0;
+}
+
+body.tablet-ui .sidebar .panel {
+  display: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+body.tablet-ui .sidebar[data-tablet-panel="cabinet"] .tablet-panel-cabinet,
+body.tablet-ui .sidebar[data-tablet-panel="device"] .tablet-panel-device,
+body.tablet-ui .sidebar[data-tablet-panel="project"] .tablet-panel-project {
+  display: block;
+}
+
+body.tablet-ui button,
+body.tablet-ui .file-button,
+body.tablet-ui input,
+body.tablet-ui select,
+body.tablet-ui textarea {
+  min-height: 50px;
+  font-size: 16px;
+}
+
+body.tablet-ui .panel {
+  padding: 1rem;
+}
+
+body.tablet-ui .overview {
+  align-items: center;
+  margin-bottom: .75rem;
+}
+
+body.tablet-ui .metrics {
+  gap: .45rem;
+}
+
+body.tablet-ui .metric {
+  min-width: 94px;
+}
+
+body.tablet-ui .cabinet {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  border-width: 7px;
+  padding: .65rem;
+}
+
+body.tablet-ui .rail-row {
+  grid-template-columns: 82px max-content 104px;
+  width: max-content;
+  min-width: 100%;
+  gap: .55rem;
+  padding: .6rem;
+}
+
+body.tablet-ui .row-label,
+body.tablet-ui .row-status {
+  position: sticky;
+  z-index: 30;
+  background: #f7f8fa;
+}
+
+body.tablet-ui .row-label {
+  left: 0;
+  padding-right: .25rem;
+}
+
+body.tablet-ui .row-status {
+  right: 0;
+  padding-left: .4rem;
+}
+
+body.tablet-ui .rail-grid {
+  min-height: 108px;
+  overflow: visible;
+  touch-action: pan-x pan-y;
+}
+
+body.tablet-ui .device {
+  touch-action: pan-x pan-y;
+  cursor: pointer;
+  padding-top: .5rem;
+}
+
+body.tablet-ui.tablet-sort-mode .device {
+  touch-action: none;
+  cursor: grab;
+}
+
+body.tablet-ui.tablet-sort-mode .cabinet {
+  outline: 4px solid rgba(36,99,235,.16);
+  outline-offset: 3px;
+}
+
+body.tablet-ui .device:not(.is-narrow) .device-actions [data-action="delete"] {
+  display: none;
+}
+
+body.tablet-ui .device:not(.is-narrow) .device-actions button {
+  min-height: 34px;
+  font-size: .72rem;
+}
+
+body.tablet-ui .device.is-narrow {
+  min-width: 18px;
+}
+
+body.tablet-ui dialog {
+  width: min(780px, calc(100vw - 42px));
+  max-width: none;
+  max-height: calc(100dvh - 42px);
+}
+
+body.tablet-ui dialog form {
+  max-height: calc(100dvh - 42px);
+  overflow-y: auto;
+}
+
+body.tablet-ui .color-swatch-button {
+  min-height: 40px;
+}
+
+body.tablet-ui .tablet-sort-tip {
+  position: sticky;
+  left: 12px;
+  z-index: 45;
+  width: max-content;
+  border-radius: 999px;
+  background: #1748b8;
+  color: white;
+  font-size: .78rem;
+  font-weight: 800;
+  margin: 0 0 .45rem;
+  padding: .44rem .75rem;
+  pointer-events: none;
+}
+
+body.tablet-ui.tablet-sort-mode .tablet-sort-tip {
+  display: block;
+}
+
+@media (orientation: portrait) {
+  body.tablet-ui .app-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  body.tablet-ui .header-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@page {
+  size: A4 landscape;
+  margin: 7mm;
+}
+
+@media print {
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-header,
+  .sidebar,
+  .overview,
+  #warningBox,
+  .device-actions,
+  .table-action,
+  #searchInput,
+  .tablet-toolbar,
+  .tablet-backdrop,
+  .tablet-drawer-heading,
+  .tablet-sort-tip {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .workspace {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cabinet {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 9px;
+    overflow: visible;
+    border-width: 9px;
+    border-radius: 14px;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .material-list {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 10mm;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .material-list .section-heading {
+    align-items: center;
+    margin-bottom: 7mm;
+    padding-bottom: 4mm;
+    border-bottom: 2px solid #344054;
+  }
+
+  .material-list .section-heading .eyebrow {
+    color: #344054;
+  }
+
+  .material-list .section-heading h2 {
+    font-size: 22pt;
+  }
+
+  .material-list .material-total {
+    min-width: 42mm;
+    border-color: #98a2b3;
+    background: white;
+    padding: 3mm 4mm;
+  }
+
+  .material-list .material-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5mm;
+  }
+
+  .material-list .material-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: white;
+  }
+
+  .material-list .material-group-heading,
+  .material-list .material-item {
+    padding: 3mm 4mm;
+  }
+
+  .material-list {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .circuit-list {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8mm 6mm;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .circuit-list .section-heading {
+    align-items: center;
+    margin-bottom: 5mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #344054;
+  }
+
+  .circuit-list .section-heading .eyebrow {
+    color: #344054;
+  }
+
+  .circuit-list .section-heading h2 {
+    font-size: 19pt;
+  }
+
+  .circuit-list .table-wrap {
+    overflow: visible;
+  }
+
+  .circuit-list table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 8.5pt;
+  }
+
+  .circuit-list th,
+  .circuit-list td {
+    padding: 2.2mm 2mm;
+    overflow-wrap: anywhere;
+  }
+
+  .circuit-list th:nth-child(1),
+  .circuit-list td:nth-child(1) { width: 7%; }
+  .circuit-list th:nth-child(2),
+  .circuit-list td:nth-child(2) { width: 17%; }
+  .circuit-list th:nth-child(3),
+  .circuit-list td:nth-child(3) { width: 22%; }
+  .circuit-list th:nth-child(4),
+  .circuit-list td:nth-child(4) { width: 9%; }
+  .circuit-list th:nth-child(5),
+  .circuit-list td:nth-child(5) { width: 18%; }
+  .circuit-list th:nth-child(6),
+  .circuit-list td:nth-child(6) { width: 27%; }
+  .circuit-list th:nth-child(7),
+  .circuit-list td:nth-child(7) { display: none; }
+
+  .circuit-list thead {
+    display: table-header-group;
+  }
+
+  .circuit-list tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .rail-row {
+    grid-template-columns: 76px minmax(0, 1fr) 102px;
+    gap: 7px;
+    margin-bottom: 7px;
+    padding: 7px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .rail-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .rail-grid {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  body.tablet-ui .rail-row {
+    width: auto !important;
+    min-width: 0 !important;
+    grid-template-columns: 76px minmax(0, 1fr) 102px;
+  }
+
+  body.tablet-ui .rail-grid {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.tablet-ui .row-label,
+  body.tablet-ui .row-status {
+    position: static;
+  }
+
+  .device {
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .device.is-narrow {
+    min-width: 0;
+  }
+}
+
+.width-input-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px;
+  gap: .45rem;
+}
+
+.device[data-kind="terminal"] {
+  background: linear-gradient(#f7fff6, #bfe5b8);
+  border-color: #397a31;
+}
+
+.device[data-kind="shelly"] {
+  background: linear-gradient(#eefaff, #a7dff2);
+  border-color: #18708e;
+}
+
+.device.is-narrow {
+  cursor: pointer;
+  padding: .25rem 0;
+}
+
+.device.is-narrow .device-title {
+  font-size: .58rem;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.device.is-narrow .device-meta,
+.device.is-narrow .device-actions {
+  display: none;
+}
+
+/* Fortlaufende Klemmennummer oben platzieren. Die Brücke liegt mittig und
+   bleibt dadurch klar von der Nummer getrennt. */
+.device.is-narrow[data-kind="terminal"] .device-title {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  left: 1px;
+  z-index: 10;
+  display: block;
+  overflow: visible;
+  color: currentColor;
+  font-size: .54rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.device.is-dragging {
+  opacity: .45;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: .9;
+  transform: rotate(1deg);
+  box-shadow: 0 14px 34px rgba(16, 24, 40, .3);
+}
+
+body.device-drag-active,
+body.device-drag-active * {
+  cursor: grabbing !important;
+}
+
+
+.dialog-actions-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .65rem;
+}
+
+.dialog-delete {
+  margin-right: auto;
+}
+
+@media (max-width: 560px) {
+  .dialog-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions-right {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-delete {
+    width: 100%;
+  }
+}
+
+
+/* Klemmenbeschriftung bleibt in jedem Zustand schwarz. */
+.device[data-kind="terminal"],
+.device[data-kind="terminal"] .device-title,
+.device[data-kind="terminal"] .device-meta {
+  color: #000 !important;
+}
+
+/* Belegte Klemmen: Sobald Stromkreis, Funktion, Anschluss oder Notiz vorhanden ist. */
+.device[data-kind="terminal"].is-assigned {
+  background: linear-gradient(#fff7f7, #f2aaa5);
+  border-color: #a8271d;
+  color: #000;
+}
+
+.device[data-kind="terminal"].is-assigned.swap-target {
+  outline-color: rgba(168, 39, 29, .42);
+}
+
+/* N-/Neutralleiter-Klemmen: helles Blau, Beschriftung immer schwarz. */
+.device[data-kind="terminal"].is-neutral {
+  background: linear-gradient(#f5faff, #a9cef6);
+  border-color: #4f87c4;
+  color: #000;
+}
+
+.device[data-kind="terminal"].is-neutral.swap-target {
+  outline-color: rgba(21, 95, 168, .42);
+}
+
+/* Brücken liegen mittig durch die Klemmen. Die Klemmennummer sitzt oben
+   und überlappt dadurch nicht mit der Brückendarstellung. */
+.device[data-kind="terminal"].has-bridge::before {
+  display: none;
+}
+
+.terminal-bridge {
+  position: absolute;
+  z-index: 9;
+  top: 50%;
+  height: 4px;
+  min-width: 4px;
+  border-radius: 999px;
+  background: #d97706;
+  box-shadow: 0 0 0 1px rgba(120, 53, 15, .28);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.terminal-bridge::before,
+.terminal-bridge::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  border: 1px solid #92400e;
+  transform: translateY(-50%);
+}
+
+.terminal-bridge::before { left: -4px; }
+.terminal-bridge::after { right: -4px; }
+
+
+/* Shelly-Zuordnung: Ein Shelly bekommt eine frei wählbare Farbe. Zugeordnete
+   Klemmen übernehmen dieselbe Farbwelt, damit Stromkreisgruppen sofort sichtbar sind. */
+.assignment-editor {
+  margin-top: 1rem;
+  border: 1px solid #b8c7e6;
+  border-radius: 12px;
+  background: #f7f9ff;
+  padding: .9rem;
+}
+
+.assignment-editor-heading strong,
+.assignment-editor-heading small {
+  display: block;
+}
+
+.assignment-editor-heading small,
+.assignment-hint {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.color-picker-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: .65rem;
+  align-items: center;
+}
+
+.color-picker-row input[type="color"] {
+  width: 58px;
+  min-height: 44px;
+  padding: 3px;
+  cursor: pointer;
+}
+
+.color-value {
+  color: #344054;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.assignment-preview {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 34px;
+  margin-top: .65rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  padding: .45rem .6rem;
+  color: #475467;
+  font-size: .8rem;
+}
+
+.assignment-preview-swatch {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border: 1px solid rgba(16, 24, 40, .25);
+  border-radius: 5px;
+  background: #a7dff2;
+}
+
+.device.has-assignment-color {
+  background-image: none;
+}
+
+.device.has-assignment-color .device-meta {
+  color: inherit;
+  opacity: .8;
+}
+
+/* Shelly-Zuordnungsfarbe und elektrischer Klemmenstatus:
+   - freie zugeordnete Klemme: grüner Statusbalken unten
+   - belegte zugeordnete Klemme: Shelly-Farbe durchgehend, kein roter Balken
+   - N-/Neutralleiter: gut sichtbarer blauer Statusbalken unten */
+.device[data-kind="terminal"].has-assignment-color {
+  box-shadow: inset 0 -12px 0 #397a31, 0 2px 5px rgba(16, 24, 40, .22);
+}
+.device[data-kind="terminal"].has-assignment-color.is-assigned {
+  box-shadow: 0 2px 5px rgba(16, 24, 40, .22);
+}
+.device[data-kind="terminal"].has-assignment-color.is-neutral {
+  box-shadow: 0 2px 5px rgba(16, 24, 40, .22);
+}
+
+/* Freie / nicht belegte Klemmen werden bewusst grau und schraffiert dargestellt.
+   So bleibt sofort erkennbar, dass sie noch Reserve sind.
+   Wenn eine Shelly-Zuordnung vorhanden ist, zeigt ein farbiger Streifen oben die Zuordnung an. */
+.device[data-kind="terminal"].is-free {
+  background: repeating-linear-gradient(135deg, #f4f6f8 0 8px, #e1e6ec 8px 16px) !important;
+  color: #000 !important;
+  border-color: #9aa5b3;
+  box-shadow: inset 0 -12px 0 #397a31, 0 2px 5px rgba(16, 24, 40, .22);
+}
+.device[data-kind="terminal"].is-free .device-meta,
+.device[data-kind="terminal"].is-free .device-title {
+  color: #000 !important;
+}
+.device[data-kind="terminal"].is-free.has-assignment-color {
+  border-color: var(--assignment-color, #7c8798);
+  box-shadow: inset 0 12px 0 var(--assignment-color, #7c8798), inset 0 -12px 0 #397a31, 0 2px 5px rgba(16, 24, 40, .22);
+}
+.device[data-kind="terminal"].is-free.is-neutral {
+  box-shadow: inset 0 12px 0 var(--assignment-color, #7c8798), 0 2px 5px rgba(16, 24, 40, .22);
+}
+
+/* N-Klemmen bekommen unten einen deutlich sichtbaren Neutralleiter-Bereich.
+   Die Zuordnungsfarbe des Shelly bleibt darüber vollständig erhalten. */
+.device[data-kind="terminal"].is-neutral::after {
+  content: "N";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  left: 1px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  border-radius: 0 0 5px 5px;
+  background: #a9cef6;
+  color: #000;
+  font-size: .68rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .02em;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+.terminal-connections-editor {
+  margin-top: 1rem;
+  padding: .9rem;
+  border: 1px solid #bfd2ea;
+  border-radius: 12px;
+  background: #f7fbff;
+}
+.terminal-connection-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: .65rem;
+  align-items: end;
+  margin-top: .6rem;
+}
+.terminal-connection-row label { margin-top: 0; }
+.terminal-connection-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 42px;
+  border-radius: 9px;
+  border: 1px solid #8da6c2;
+  background: white;
+  color: #101828;
+  font-weight: 900;
+}
+.terminal-connections-table { display: grid; gap: .18rem; min-width: 190px; }
+.terminal-connections-table span { display: block; line-height: 1.25; }
+.terminal-connections-table strong { display: inline-block; min-width: 1.3rem; }
+@media (max-width: 760px) {
+  .terminal-connection-row { grid-template-columns: 38px minmax(0, 1fr); }
+  .terminal-connection-number { width: 38px; height: 46px; }
+}
+
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: .38rem;
+  margin-top: .55rem;
+}
+
+.color-swatch-button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 28px;
+  border: 2px solid rgba(16, 24, 40, .16);
+  border-radius: 7px;
+  padding: 0;
+  background: var(--swatch-color);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+.color-swatch-button:hover {
+  background: var(--swatch-color);
+  transform: translateY(-1px);
+}
+
+.color-swatch-button.is-selected {
+  border-color: #101828;
+  outline: 2px solid white;
+  box-shadow: 0 0 0 3px #101828, inset 0 0 0 1px rgba(255,255,255,.4);
+}
+
+.color-swatch-button.is-selected::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--swatch-check, #102038);
+  font-size: .82rem;
+  font-weight: 900;
+  text-shadow: 0 1px 2px rgba(255,255,255,.65);
+}
+
+.color-palette-hint {
+  margin: .45rem 0 0;
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+@media (max-width: 560px) {
+  .color-palette {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .48rem;
+  }
+
+  .color-swatch-button {
+    min-height: 38px;
+  }
+
+  .device[data-kind="terminal"].has-assignment-color {
+    box-shadow: inset 0 -14px 0 #397a31, 0 2px 5px rgba(16, 24, 40, .22);
+  }
+
+  .device[data-kind="terminal"].has-assignment-color.is-assigned {
+    box-shadow: 0 2px 5px rgba(16, 24, 40, .22);
+  }
+
+  .device[data-kind="terminal"].has-assignment-color.is-neutral {
+    box-shadow: 0 2px 5px rgba(16, 24, 40, .22);
+  }
+
+  .device[data-kind="terminal"].is-neutral::after {
+    height: 21px;
+    font-size: .78rem;
+  }
+}
+
+.bridge-editor {
+  margin-top: 1rem;
+  border: 1px solid #f1c27d;
+  border-radius: 12px;
+  background: #fffaf0;
+  padding: .9rem;
+}
+
+.bridge-editor-heading strong,
+.bridge-editor-heading small {
+  display: block;
+}
+
+.bridge-editor-heading small,
+.bridge-hint {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.bridge-editor-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .55rem;
+  align-items: end;
+}
+
+.bridge-editor-controls button {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bridge-list {
+  display: grid;
+  gap: .45rem;
+  margin-top: .75rem;
+}
+
+.bridge-list-empty {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.bridge-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  border: 1px solid #f1d29e;
+  border-radius: 9px;
+  background: white;
+  padding: .55rem .65rem;
+}
+
+.bridge-list-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .82rem;
+}
+
+.bridge-list-item button {
+  flex: 0 0 auto;
+  border: 1px solid #ffd5d2;
+  background: #fff1f0;
+  color: var(--danger);
+  padding: .38rem .55rem;
+  font-size: .75rem;
+}
+
+.bridge-hint {
+  margin: .65rem 0 0;
+}
+
+.material-dot.bridge {
+  background: #d97706;
+}
+
+@media (max-width: 560px) {
+  .bridge-editor-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .bridge-list-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bridge-list-item button {
+    width: 100%;
+  }
+}
+
+/* Smartphone-Optimierung */
+@media (max-width: 760px) {
+  body {
+    font-size: 15px;
+    overscroll-behavior-x: none;
+  }
+
+  button,
+  .file-button,
+  input,
+  select,
+  textarea {
+    min-height: 48px;
+  }
+
+  .app-header {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .app-header h1 {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .title-line {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .35rem;
+  }
+
+  .subtitle {
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+
+  .header-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .header-actions button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell {
+    gap: .75rem;
+    padding: .65rem;
+  }
+
+  .sidebar {
+    gap: .75rem;
+  }
+
+  .panel {
+    border-radius: 12px;
+    padding: .9rem;
+  }
+
+  .two-columns,
+  .width-input-group {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .overview {
+    gap: .65rem;
+    margin-bottom: .65rem;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .4rem;
+  }
+
+  .metric {
+    min-width: 0;
+    padding: .55rem .45rem;
+  }
+
+  .metric strong {
+    font-size: .95rem;
+  }
+
+  .cabinet {
+    border-width: 6px;
+    border-radius: 12px;
+    padding: .45rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .cabinet::after {
+    content: "Seitlich wischen, um den ganzen Verteiler zu sehen";
+    position: sticky;
+    left: .4rem;
+    display: inline-block;
+    z-index: 3;
+    border-radius: 999px;
+    background: rgba(16, 24, 40, .82);
+    color: white;
+    font-size: .7rem;
+    font-weight: 700;
+    margin: 0 0 .4rem;
+    padding: .35rem .6rem;
+    pointer-events: none;
+  }
+
+  .rail-row {
+    grid-template-columns: 72px minmax(650px, 1fr) 88px;
+    gap: .45rem;
+    min-width: 830px;
+    margin-bottom: .55rem;
+    padding: .5rem;
+  }
+
+  .rail-grid {
+    min-height: 82px;
+    min-width: 650px;
+    touch-action: pan-y;
+  }
+
+  .row-label strong,
+  .row-status strong {
+    font-size: .88rem;
+  }
+
+  .device {
+    touch-action: none;
+  }
+
+  .device-actions button {
+    min-height: 26px;
+    padding: .25rem .15rem;
+  }
+
+  .section-heading input {
+    max-width: none;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  dialog {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  dialog form {
+    height: 100%;
+    overflow-y: auto;
+    padding: 1rem;
+  }
+
+  .dialog-heading {
+    position: sticky;
+    top: -1rem;
+    z-index: 2;
+    background: white;
+    border-bottom: 1px solid var(--line);
+    margin: -1rem -1rem .25rem;
+    padding: .85rem 1rem;
+  }
+
+  .icon-button {
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .dialog-actions {
+    position: sticky;
+    bottom: -1rem;
+    z-index: 2;
+    background: white;
+    border-top: 1px solid var(--line);
+    margin: 1rem -1rem -1rem;
+    padding: .85rem 1rem 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions button:last-child {
+    grid-column: auto;
+  }
+}
+
+</style>
+</head>
 <body>
-<div class="app"><aside class="side">
-<h1>⚡ ElektroPlan <span class="ver">V14.8</span></h1>
-<div class="title">Projekt</div><div id="treeProject"></div><button onclick="newProject()">+ Projekt</button>
-<div class="title">Geführter Projektbaum</div><div id="tree"></div>
-<div class="title">Nächster Schritt</div><div id="guide" class="notice"></div>
-<div class="title">Farben</div><div class="muted">🟦 Projekt<br>🟩 Raum<br>🔵 Schlauch<br>🟪 Dose<br>⬜ Hinzufügen</div>
-</aside><main class="main">
-<div class="top"><div><b>Projekt:</b> <select id="projectSelect" onchange="openProject(this.value)" style="width:220px;display:inline-block"></select> <span class="muted">Version 14.8</span></div><div style="display:flex;gap:8px"><button class="secondary" onclick="exportProject()" style="width:auto">Export</button><button class="secondary" onclick="importFile.click()" style="width:auto">Import</button><button onclick="window.print()" style="width:auto" title="Farben werden in der PDF-Ausgabe erzwungen">PDF/Drucken</button><input id="importFile" class="hidden" type="file" accept=".json" onchange="importProject(event)"></div></div>
-<div class="tabs"><button id="bEdit" onclick="show('Edit')">Eingabe</button><button id="bGroups" onclick="show('Groups')">Zuordnung</button><button id="bCalc" onclick="show('Calc')">Berechnung</button><button id="bKlemmen" onclick="show('Klemmen')">Klemmen</button><button id="bMaterial" onclick="show('Material')">Material</button></div>
-<section id="tabEdit"><div class="card"><h2 id="editTitle"></h2><div id="editHelp" class="ok"></div><div id="editContent"></div></div></section>
-<section id="tabGroups" class="hidden"><div class="card"><h2>Zuordnungen / Lichtkreise</h2><div class="notice">V14.4: Rollladenmotor ergänzt. Braun/Schwarz werden als AUF/AB geführt und in der Klemmenliste berücksichtigt.</div><div id="groupsList"></div></div></section>
-<section id="tabCalc" class="hidden"><div class="card"><h2>Abschnittsberechnung je Schlauch</h2><div class="notice">V14.2: Die Berechnung ist nach Räumen sortiert. Alle Schläuche eines Raumes stehen untereinander, farbig getrennt und unabhängig von der Eingabereihenfolge.</div><div id="calcList"></div></div></section>
-<section id="tabKlemmen" class="hidden"><div class="card"><h2>Reihenklemmen</h2><div class="notice">L direkt auf Automat, N direkt am 1P+N-Automaten, PE auf PE-Schiene. K1/K2 nur dann als Reihenklemme, wenn sie im ersten Abschnitt tatsächlich bis zum Verteiler geführt werden.</div><div id="klemmenList"></div></div></section>
-<section id="tabMaterial" class="hidden"><div class="card"><h2>Material</h2><div id="materialList"></div></div><div class="card noPrint"><button class="secondary" onclick="clearProject()">Aktuelles Projekt leeren</button><button class="danger" onclick="deleteProject()">Aktuelles Projekt löschen</button><button class="danger" onclick="resetAll()">Alle lokalen Daten löschen</button></div></section>
-</main></div><button class="fab" onclick="selectAddDose()">+</button><div class="footer"><span>✅ Automatisch gespeichert</span><span id="stats"></span></div>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">GitHub-Pages-Prototyp</p>
+      <div class="title-line">
+        <h1>Schaltschrank-Planer</h1>
+        <span id="appVersion" class="version-badge">Version 2.11.0</span>
+      </div>
+      <p class="subtitle">Verteiler auswählen, Geräte einplanen und Stromkreise dokumentieren.</p>
+    </div>
+    <div class="header-actions">
+      <button id="saveBtn" class="secondary">Speichern</button>
+      <button id="printBtn" class="secondary">Verteiler als PDF</button>
+      <button id="exportBtn">JSON exportieren</button>
+    </div>
+  </header>
 
-<script>
-const KEY="elektroplan_v147";
-const DEFAULT_ROOMS=["Wohnzimmer","Esszimmer","Küche","Bad","Speise","Vorraum","WC","Schlafzimmer"];
-const ROOM_CODES={"Wohnzimmer":"WZ","Esszimmer":"EZ","Küche":"KÜ","Bad":"BA","Speise":"SP","Vorraum":"VR","WC":"WC","Schlafzimmer":"SZ"};
-let db=loadDB(), currentId=null, selected={type:"project",room:null,hoseId:null,doseId:null};
-function uid(){return"p"+Date.now()+"_"+Math.floor(Math.random()*9999)}function hid(){return"h"+Date.now()+"_"+Math.floor(Math.random()*9999)}function did(){return"d"+Date.now()+"_"+Math.floor(Math.random()*9999)}
-function freshProject(name){let h={id:hid(),room:"Wohnzimmer",name:"Schlauch 1",fxp:"20",cross:"1,5"};return{id:uid(),name:name||"Neues Projekt",rooms:[...DEFAULT_ROOMS],hoses:[h],doses:[],lightGroups:["Lichtkreis 1","Lichtkreis 2"]}}
-function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{currentId:null,projects:[]}}catch{return{currentId:null,projects:[]}}}
-function store(){db.currentId=currentId;localStorage.setItem(KEY,JSON.stringify(db));renderAll()}function current(){return db.projects.find(p=>p.id===currentId)}
-function cleanDevices(devices){devices=Array.from(new Set(devices||[]));if(devices.includes("Doppel-Wechselschalter"))devices=devices.filter(x=>x!=="Wechselschalter");return devices}
-function migrate(p){if(!p.rooms)p.rooms=[...DEFAULT_ROOMS];if(!p.hoses)p.hoses=[];if(!p.doses)p.doses=[];if(!p.lightGroups)p.lightGroups=["Lichtkreis 1","Lichtkreis 2"];["Lichtkreis 1","Lichtkreis 2"].forEach(g=>{if(!p.lightGroups.includes(g))p.lightGroups.push(g)});if(!p.hoses.length)p.hoses.push({id:hid(),room:p.rooms[0]||"Wohnzimmer",name:"Schlauch 1",fxp:"20",cross:"1,5"});p.hoses.forEach(h=>{if(!h.id)h.id=hid();if(!h.fxp)h.fxp="20";if(!h.cross)h.cross="1,5"});p.doses.forEach(d=>{if(!d.id)d.id=did();if(!d.devices)d.devices=[];d.devices=normalizeSocketDevices(d.devices);if(!d.hoseId){let h=p.hoses.find(x=>x.room===d.room)||p.hoses[0];d.hoseId=h.id;d.room=h.room}})}
-function ensure(){if(!db.projects.length)db.projects.push(freshProject("Neues Projekt"));currentId=db.currentId||db.projects[0].id;db.projects.forEach(migrate)}
-function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]))}
-function roomCode(r){return ROOM_CODES[r]||r.substring(0,2).toUpperCase()}function num(s){let m=String(s).match(/\d+/);return m?parseInt(m[0]):9999}
-function hosesInRoom(p,r){return p.hoses.filter(h=>h.room===r).sort((a,b)=>num(a.name)-num(b.name))}function dosesInHose(p,hid){return p.doses.filter(d=>d.hoseId===hid)}
-function nextDoseName(room){let p=current(),c=roomCode(room),max=0;p.doses.forEach(d=>{if(d.room===room&&d.name?.startsWith(c)){let n=parseInt(d.name.replace(c,""));if(!isNaN(n)&&n>max)max=n}});return c+String(max+1).padStart(2,"0")}
-function has(d,x){return normalizeSocketDevices(d.devices).includes(x)}function socketCount(d){return socketUnits(d.devices)}function hasSocket(d){return socketCount(d)>0}function hasNetwork(d){return has(d,"Netzwerkdose")||d.type==="Netzwerkdose"}function hasHerd(d){return has(d,"Herdanschluss")}function hasGeschirr(d){return has(d,"Geschirrspüler")}function hasRolladen(d){return has(d,"Rollladenmotor")}
-function usesLight(dev){return cleanDevices(dev).some(v=>["Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe"].includes(v))}
-function show(t){["Edit","Groups","Calc","Klemmen","Material"].forEach(x=>{document.getElementById("tab"+x).classList.add("hidden");document.getElementById("b"+x).classList.remove("active")});document.getElementById("tab"+t).classList.remove("hidden");document.getElementById("b"+t).classList.add("active");renderAll()}
-function choose(type,room=null,hoseId=null,doseId=null){
-selected={type,room,hoseId,doseId};
-show("Edit");
-setTimeout(()=>{
- const main=document.querySelector(".main");
- if(main) main.scrollTo?.({top:0,behavior:"smooth"});
- window.scrollTo({top:0,behavior:"smooth"});
- let el=document.getElementById("editTitle");
- if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
-},40);
-}function openProject(id){currentId=id;selected={type:"project",room:null,hoseId:null,doseId:null};store()}
-function newProject(){let p=freshProject("Neues Projekt");db.projects.push(p);currentId=p.id;choose("project")}function deleteProject(){if(!confirm("Projekt löschen?"))return;db.projects=db.projects.filter(p=>p.id!==currentId);if(!db.projects.length)db.projects.push(freshProject("Neues Projekt"));currentId=db.projects[0].id;choose("project")}
-function clearProject(){let p=current();if(!confirm("Alle Dosen und Schläuche leeren?"))return;p.doses=[];p.hoses=[{id:hid(),room:p.rooms[0]||"Wohnzimmer",name:"Schlauch 1",fxp:"20",cross:"1,5"}];choose("project")}function resetAll(){if(!confirm("Alle lokalen Daten löschen?"))return;localStorage.removeItem(KEY);db={currentId:null,projects:[]};ensure();choose("project")}
-function exportProject(){let p=current();let blob=new Blob([JSON.stringify(p,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(p.name||"elektroplan")+".json";a.click();URL.revokeObjectURL(a.href)}
-function importProject(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let p=JSON.parse(r.result);p.id=uid();migrate(p);db.projects.push(p);currentId=p.id;choose("project")};r.readAsText(f)}
-function addRoom(){let p=current(),r=(newRoomName.value||"").trim();if(!r)return alert("Raumname fehlt");if(!p.rooms.includes(r))p.rooms.push(r);let h=hosesInRoom(p,r)[0]||addHose(r,false);choose("hose",r,h.id)}function addHose(room,render=true){let p=current();let h={id:hid(),room,name:"Schlauch "+firstFreeHoseNumber(room),fxp:"20",cross:"1,5"};p.hoses.push(h);if(render)choose("hose",room,h.id);return h}
-function selectAddDose(){let p=current();let h=selected.hoseId?p.hoses.find(x=>x.id===selected.hoseId):p.hoses[0];if(!h)h=addHose(p.rooms[0],false);choose("addDose",h.room,h.id)}
-function saveProjectForm(){let p=current();p.name=projectName.value.trim()||"Neues Projekt";store()}function saveHoseForm(id){let p=current(),h=p.hoses.find(x=>x.id===id);h.name=hoseName.value.trim()||h.name;h.fxp=hoseFxp.value;h.cross=hoseCross.value;localStorage.setItem(KEY,JSON.stringify(db));choose("addDose",h.room,h.id)}
-function deleteHose(id){let p=current();if(p.doses.some(d=>d.hoseId===id))return alert("Schlauch enthält Dosen.");if(!confirm("Schlauch löschen?"))return;p.hoses=p.hoses.filter(h=>h.id!==id);choose("project")}
-function saveDoseForm(id=null){let p=current(),h=p.hoses.find(x=>x.id===doseHose.value);let devices=normalizeSocketDevices(Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value));if(!devices.length)return alert("Bitte Gerät auswählen");let lg=resolveGroup(1),lg2=resolveGroup(2);let dtype=autoDoseType(devices);let d={id:id||did(),room:h.room,hoseId:h.id,name:doseName.value.trim()||nextDoseName(h.room),type:dtype,devices,blindMotor:devices.includes("Jalousieschalter")?(document.getElementById("blindMotor")?.value||""):"",lightGroup:usesLight(devices)?lg:"",lightGroup2:devices.includes("Doppel-Wechselschalter")?(lg2||"Lichtkreis 2"):""};if(d.blindMotor&&p.doses.some(x=>x.id!==d.id&&x.blindMotor===d.blindMotor&&has(x,"Jalousieschalter")))return alert("Dieser Motor ist bereits einem Jalousieschalter zugeordnet.");if(id){let i=p.doses.findIndex(x=>x.id===id);p.doses[i]=d}else p.doses.push(d);choose("hose",h.room,h.id)}
-function deleteDose(id){let p=current();if(!confirm("Dose löschen?"))return;p.doses=p.doses.filter(d=>d.id!==id);choose("project")}
-function firstFreeHoseNumber(room){let used=new Set(hosesInRoom(current(),room).map(h=>num(h.name)));for(let i=1;i<=20;i++)if(!used.has(i))return i;return 20}
-function hoseOptions(room,sel){let hs=hosesInRoom(current(),room);let out="";for(let i=1;i<=20;i++){let h=hs.find(x=>num(x.name)===i);out+=`<option value="${i}" ${i===sel?"selected":""}>${h?"🔴 Schlauch "+i+" vorhanden ("+dosesInHose(current(),h.id).length+" Dosen)":"🟢 Schlauch "+i+" frei"}</option>`}return out}
-function hoseChoiceChanged(room){let n=parseInt(hoseChoice.value),h=hosesInRoom(current(),room).find(x=>num(x.name)===n);if(h){hoseChoiceInfo.innerHTML=`<span class="used">✖ Schlauch ${n} vorhanden.</span>`;saveHoseBtn.classList.add("hidden");openExistingHoseBtn.classList.remove("hidden");hoseName.value=h.name;hoseFxp.value=h.fxp;hoseCross.value=h.cross}else{hoseChoiceInfo.innerHTML=`<span class="free">✓ Schlauch ${n} frei.</span>`;saveHoseBtn.classList.remove("hidden");openExistingHoseBtn.classList.add("hidden");hoseName.value="Schlauch "+n}}
-function openExistingHose(room){let n=parseInt(hoseChoice.value),h=hosesInRoom(current(),room).find(x=>num(x.name)===n);if(h)choose("hose",room,h.id)}function saveNewHose(room){let n=parseInt(hoseChoice?.value||firstFreeHoseNumber(room)),existing=hosesInRoom(current(),room).find(h=>num(h.name)===n);if(existing){choose("hose",room,existing.id);return}let h=addHose(room,false);h.name="Schlauch "+n;h.fxp=hoseFxp.value;h.cross=hoseCross.value;localStorage.setItem(KEY,JSON.stringify(db));choose("addDose",room,h.id)}
+  <main class="app-shell">
+    <aside class="sidebar" data-tablet-panel="device">
+      <div class="tablet-drawer-heading"><strong id="tabletDrawerTitle">Gerät hinzufügen</strong><button id="tabletDrawerClose" type="button" aria-label="Tablet-Menü schließen">×</button></div>
+      <section class="panel tablet-panel-cabinet">
+        <h2>1. Verteiler</h2>
 
-function socketUnits(dev){
-  dev=cleanDevices(dev||[]);
-  if(dev.includes("Steckdose 3-fach"))return 3;
-  if(dev.includes("Steckdose 2-fach"))return 2;
-  if(dev.includes("Steckdose 1-fach"))return 1;
-  // Rückwärtskompatibilität alte Projekte:
-  let n=0;
-  if(dev.includes("Steckdose"))n++;
-  if(dev.includes("Steckdose 2"))n++;
-  return n;
-}
-function switchUnits(dev){
-  dev=cleanDevices(dev||[]);
-  let n=0;
-  ["Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe","Rollladenmotor","Netzwerkdose","Herdanschluss","Geschirrspüler","Jalousieschalter"].forEach(v=>{if(dev.includes(v))n++});
-  return n;
-}
-function autoDoseType(dev){
-  let total=socketUnits(dev)+switchUnits(dev);
-  if(total<=1)return "1-fach Dose";
-  if(total===2)return "2-fach Dose";
-  return "3-fach Dose";
-}
-function normalizeSocketDevices(dev){
-  dev=cleanDevices(dev||[]);
-  // Alte Steckdosen-Logik in neue Geräte umwandeln.
-  if(dev.includes("Steckdose") || dev.includes("Steckdose 2")){
-    let n=0;
-    if(dev.includes("Steckdose"))n++;
-    if(dev.includes("Steckdose 2"))n++;
-    dev=dev.filter(x=>x!=="Steckdose" && x!=="Steckdose 2");
-    dev.push(n>=2?"Steckdose 2-fach":"Steckdose 1-fach");
-  }
-  // Nur eine Steckdosen-Variante gleichzeitig erlauben.
-  const socketVals=["Steckdose 1-fach","Steckdose 2-fach","Steckdose 3-fach"];
-  let chosen=socketVals.find(v=>dev.includes(v));
-  if(chosen)dev=dev.filter(x=>!socketVals.includes(x) || x===chosen);
-  return dev;
-}
-function socketChoiceChanged(el){
-  if(!el.checked)return;
-  document.querySelectorAll('#deviceChecks input[data-socket="1"]').forEach(x=>{if(x!==el)x.checked=false});
-  updateAutoDoseType();
-}
-function updateAutoDoseType(){
-  const sel=document.getElementById("doseType");
-  if(!sel)return;
-  let dev=Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value);
-  dev=normalizeSocketDevices(dev);
-  sel.value=autoDoseType(dev);
-  toggleGroupVisibility();
-  document.getElementById("blindBox")?.classList.toggle("hidden",!dev.includes("Jalousieschalter"));
-}
-function deviceChecks(dev=[]){
-dev=normalizeSocketDevices(dev);
-let vals=["Steckdose 1-fach","Steckdose 2-fach","Steckdose 3-fach","Schalter","Serienschalter","Wechselschalter","Doppel-Wechselschalter","Kreuzschalter","Lampe","Rollladenmotor","Jalousieschalter","Netzwerkdose","Herdanschluss","Geschirrspüler"];
-let labels={"Herdanschluss":"Herdanschluss 5×2,5","Geschirrspüler":"Geschirrspüler 3×2,5"};
-return `<div class="checks" id="deviceChecks" onchange="updateAutoDoseType()">`+vals.map(v=>{
-  const socket=v.startsWith("Steckdose");
-  const extra=socket?` data-socket="1" onchange="socketChoiceChanged(this)"`:"";
-  return `<label class="check"><input type="checkbox" value="${v}" ${extra} ${dev.includes(v)?"checked":""}>${labels[v]||v}</label>`;
-}).join("")+`</div>`;
-}
-function groupUsage(g,ignore=""){return current().doses.filter(d=>d.id!==ignore&&(d.lightGroup===g||d.lightGroup2===g)).length}function groupOptions(sel="",ignore=""){return (current().lightGroups||[]).map(g=>`<option value="${esc(g)}" ${g===sel?"selected":""}>${groupUsage(g,ignore)?"🔴 "+esc(g)+" belegt ("+groupUsage(g,ignore)+")":"🟢 "+esc(g)+" frei"}</option>`).join("")+`<option value="__new__">+ Neuer Name...</option>`}
-function groupField(d=null){let show=usesLight(d?.devices||[]),dbl=d?.devices?.includes("Doppel-Wechselschalter");return `<div id="groupBox" class="${show?'':'hidden'}"><div class="notice" style="margin-top:10px">Zuordnung nur für Schalter/Lampe.</div><div class="grid"><div><label>${dbl?"Wippe 1 / Zuordnung":"Zuordnung"}</label><select id="group1" onchange="toggleNewGroup(1)">${groupOptions(d?.lightGroup||"Lichtkreis 1",d?.id||"")}</select></div><div><label>Neuer Name</label><input id="newGroup1" placeholder="z. B. Balkon" class="hidden"></div></div><div id="group2box" class="${dbl?'':'hidden'}"><div class="grid"><div><label>Wippe 2 / Zuordnung</label><select id="group2" onchange="toggleNewGroup(2)">${groupOptions(d?.lightGroup2||"Lichtkreis 2",d?.id||"")}</select></div><div><label>Neuer Name Wippe 2</label><input id="newGroup2" placeholder="z. B. Terrasse" class="hidden"></div></div></div></div>`}
-function toggleNewGroup(n){let s=document.getElementById("group"+n),i=document.getElementById("newGroup"+n);if(s&&i)i.classList.toggle("hidden",s.value!=="__new__")}function resolveGroup(n){let s=document.getElementById("group"+n),i=document.getElementById("newGroup"+n);if(!s)return"";let g=s.value==="__new__"?(i.value||"").trim():s.value;if(g&&!current().lightGroups.includes(g))current().lightGroups.push(g);return g}
-function toggleGroupVisibility(){let checked=cleanDevices(Array.from(document.querySelectorAll("#deviceChecks input:checked")).map(x=>x.value)),show=usesLight(checked),dbl=checked.includes("Doppel-Wechselschalter");groupBox?.classList.toggle("hidden",!show);group2box?.classList.toggle("hidden",!dbl);if(dbl&&group2&&group2.value==="Lichtkreis 1")group2.value="Lichtkreis 2"}
+        <label for="cabinetPreset">Bauform</label>
+        <select id="cabinetPreset">
+          <option value="2x12">2-reihig · 24 TE</option>
+          <option value="3x12">3-reihig · 36 TE</option>
+          <option value="4x12">4-reihig · 48 TE</option>
+          <option value="5x12" selected>5-reihig · 60 TE</option>
+          <option value="custom">Benutzerdefiniert</option>
+        </select>
 
-function lightEntries(d,idx,hoseId,order){let dev=cleanDevices(d.devices),out=[];let add=(g,t)=>{if(g)out.push({group:g,type:t,idx,hoseId,order,doseId:d.id,d})};if(dev.includes("Doppel-Wechselschalter")){add(d.lightGroup||"Lichtkreis 1","doppel1");add(d.lightGroup2||"Lichtkreis 2","doppel2")}else{if(dev.includes("Schalter"))add(d.lightGroup||"Lichtkreis 1","schalter");if(dev.includes("Serienschalter"))add(d.lightGroup||"Lichtkreis 1","serie");if(dev.includes("Wechselschalter"))add(d.lightGroup||"Lichtkreis 1","wechsel");if(dev.includes("Kreuzschalter"))add(d.lightGroup||"Lichtkreis 1","kreuz")}if(dev.includes("Lampe"))add(d.lightGroup||"Lichtkreis 1","lampe");return out}
-function buildCircuitInfo(p){let info={},order=0,omap={};p.hoses.forEach(h=>dosesInHose(p,h.id).forEach(d=>omap[d.id]=order++));p.hoses.forEach(h=>dosesInHose(p,h.id).forEach((d,idx)=>lightEntries(d,idx,h.id,omap[d.id]).forEach(e=>{if(!info[e.group])info[e.group]={entries:[],switches:[],lamps:[]};info[e.group].entries.push(e);if(e.type==="lampe")info[e.group].lamps.push(e);if(["schalter","serie","wechsel","kreuz","doppel1","doppel2"].includes(e.type))info[e.group].switches.push(e)})));Object.values(info).forEach(g=>{g.entries.sort((a,b)=>a.order-b.order);g.switches.sort((a,b)=>a.order-b.order);g.lamps.sort((a,b)=>a.order-b.order)});return{info,omap}}
-function calcForDoses(doses,hose,info,omap){let res=doses.map(()=>new Set());let socketEnd=-1;doses.forEach((d,i)=>{if(hasSocket(d))socketEnd=i});for(let i=0;i<=socketEnd;i++){res[i].add("L Steckdose");res[i].add("N Steckdose");res[i].add("PE")}doses.forEach((d,idx)=>{if(hasNetwork(d))for(let i=0;i<=idx;i++)res[i].add("Netzwerkkabel Cat / Datenleitung");if(hasHerd(d))for(let i=0;i<=idx;i++){res[i].add("Herd L1 2,5");res[i].add("Herd L2 2,5");res[i].add("Herd L3 2,5");res[i].add("Herd N 2,5");res[i].add("Herd PE 2,5")}if(hasGeschirr(d))for(let i=0;i<=idx;i++){res[i].add("Geschirrspüler L 2,5");res[i].add("Geschirrspüler N 2,5");res[i].add("Geschirrspüler PE 2,5")}if(hasRolladen(d)){let sw=current().doses.find(x=>has(x,"Jalousieschalter")&&x.blindMotor===d.id), same=sw&&sw.hoseId===hose.id, si=same?doses.findIndex(x=>x.id===sw.id):-1, tag=` (${d.room} · ${d.name})`;for(let i=0;i<=idx;i++){res[i].add("N Rollladen"+tag);res[i].add("PE")}if(!same)for(let i=0;i<=idx;i++){res[i].add("Braun Rollladen AUF"+tag);res[i].add("Schwarz Rollladen AB"+tag)}}if(has(d,"Jalousieschalter")){let m=current().doses.find(x=>x.id===d.blindMotor&&hasRolladen(x)), tag=m?` (${m.room} · ${m.name})`:` (${d.room} · ${d.name}, offen)`, mi=m&&m.hoseId===hose.id?doses.findIndex(x=>x.id===m.id):-1;for(let i=0;i<=idx;i++)res[i].add("L Dauer Jalousie"+` (${d.name})`);for(let i=mi>=0?Math.min(mi,idx)+1:0;i<=(mi>=0?Math.max(mi,idx):idx);i++){res[i].add("L AUF Jalousie"+tag);res[i].add("L AB Jalousie"+tag)}}})
-doses.forEach((d,idx)=>{lightEntries(d,idx,hose.id,omap[d.id]??idx).forEach(e=>{let g=info[e.group]||{switches:[],lamps:[]},label=` (${e.group})`,chain=g.switches.filter(x=>["wechsel","kreuz","doppel1","doppel2"].includes(x.type)),first=chain[0],last=chain[chain.length-1],isFirst=first&&first.doseId===d.id&&first.type===e.type,isLast=last&&last.doseId===d.id&&last.type===e.type,hasRealEnd=chain.length>=2||g.lamps.length>0;if(e.type==="lampe"){for(let i=0;i<=idx;i++){res[i].add("L zur Lampe"+label);res[i].add("N Licht"+label);res[i].add("PE")}return}if(e.type==="schalter"){for(let i=0;i<=idx;i++){res[i].add("L Licht"+label);if(g.lamps.length)res[i].add("L zur Lampe zurück"+label)}return}if(e.type==="serie"){for(let i=0;i<=idx;i++){res[i].add("L Licht"+label);if(g.lamps.length){res[i].add("L1 zur Lampe zurück"+label);res[i].add("L2 zur Lampe zurück"+label)}}return}if(["wechsel","kreuz","doppel1","doppel2"].includes(e.type)){if(isFirst){for(let i=0;i<=idx;i++){if(e.type==="doppel1"){res[i].add("L Licht gebrückt");res[i].add("K1 Wippe 1"+label);res[i].add("K2 Wippe 1"+label)}else if(e.type==="doppel2"){res[i].add("K1 Wippe 2"+label);res[i].add("K2 Wippe 2"+label)}else{res[i].add("L Licht"+label);res[i].add("K1"+label);res[i].add("K2"+label)}}}else{let pos=chain.findIndex(x=>x.doseId===d.id&&x.type===e.type),prev=pos>0?chain[pos-1]:null,from=(prev&&prev.hoseId===hose.id)?prev.idx+1:idx;for(let i=from;i<=idx;i++){res[i].add("K1"+label);res[i].add("K2"+label)}}if(hasRealEnd&&isLast){for(let i=0;i<=idx;i++)res[i].add("L zur Lampe zurück"+label)}let pos=chain.findIndex(x=>x.doseId===d.id&&x.type===e.type),next=pos>=0?chain[pos+1]:null;}})});return res.map(s=>Array.from(s))}
-function calcAll(){let p=current(),out=[],built=buildCircuitInfo(p);p.hoses.forEach(h=>{let ds=dosesInHose(p,h.id);out.push({hose:h,doses:ds,calc:calcForDoses(ds,h,built.info,built.omap)})});return out}
+        <div class="two-columns">
+          <div>
+            <label for="rowCount">Reihen</label>
+            <input id="rowCount" type="number" min="1" max="20" step="1" value="5">
+          </div>
+          <div>
+            <label for="tePerRow">TE je Reihe</label>
+            <input id="tePerRow" type="number" min="1" max="36" step="0.5" value="12">
+          </div>
+        </div>
 
-function eCount(w){return w.filter(x=>!x.includes("Netzwerk")).length}function suggest(w,h){let net=w.some(x=>x.includes("Netzwerk")),has25=w.some(x=>x.includes("2,5"));let q=has25?"2,5":(h.cross||"1,5");let base=`${eCount(w)} Einzeldrähte ${q} mm² im FXP ${h.fxp}`;return net?base+" + 1× Netzwerkkabel":base}
-function wireColor(w){if(w==="PE"||w.includes("PE"))return"yg";if(w.includes("N "))return"blue";if(w.includes("L Dauer Jalousie"))return"brown";if(w.includes("Braun Rollladen"))return"brown";if(w.includes("Schwarz Rollladen"))return"black";if(w.includes("N Rollladen"))return"blue";if(w.includes("Steckdose"))return"brown";if(w.includes("K1")||w.includes("K2"))return"orange";if(w.includes("Netzwerk"))return"purple";return"black"}function wireHTML(w){return `<div class="wire"><span class="dot ${wireColor(w)}"></span>${esc(w)}</div>`}
+        <label for="cabinetName">Bezeichnung</label>
+        <input id="cabinetName" type="text" value="Unterverteilung" maxlength="80">
 
-function deviceSymbols(d){
-  let dev=cleanDevices(d.devices||[]);
-  let out="";
-  if(dev.includes("Steckdose 1-fach"))out+=`<span class="devSym devSocket">S1</span>`;
-  if(dev.includes("Steckdose 2-fach"))out+=`<span class="devSym devSocket">S2</span>`;
-  if(dev.includes("Steckdose 3-fach"))out+=`<span class="devSym devSocket">S3</span>`;
-  if(dev.includes("Schalter"))out+=`<span class="devSym devSwitch">I</span>`;
-  if(dev.includes("Wechselschalter"))out+=`<span class="devSym devSwitch">W</span>`;
-  if(dev.includes("Doppel-Wechselschalter"))out+=`<span class="devSym devSwitch">DW</span>`;
-  if(dev.includes("Kreuzschalter"))out+=`<span class="devSym devCross">K</span>`;
-  if(dev.includes("Serienschalter"))out+=`<span class="devSym devSwitch">SE</span>`;
-  if(dev.includes("Lampe"))out+=`<span class="devSym devLamp">L</span>`;
-  if(dev.includes("Jalousieschalter"))out+=`<span class="devSym devBlind">J</span>`;
-  if(dev.includes("Rollladenmotor"))out+=`<span class="devSym devBlind">R</span>`;
-  if(dev.includes("Netzwerkdose"))out+=`<span class="devSym devNet">LAN</span>`;
-  if(dev.includes("Herdanschluss"))out+=`<span class="devSym devPower">H</span>`;
-  if(dev.includes("Geschirrspüler"))out+=`<span class="devSym devPower">GS</span>`;
-  return out?`<span class="deviceSymbols">${out}</span>`:"";
+        <button id="applyCabinetBtn" class="full-width">Verteiler übernehmen</button>
+      </section>
+
+      <section class="panel tablet-panel-device">
+        <h2>2. Gerät hinzufügen</h2>
+
+        <label for="deviceType">Gerät</label>
+        <select id="deviceType">
+          <option value="fi" data-label="FI / RCD" data-width="4">FI / RCD · 4 TE</option>
+          <option value="c13-1n" data-kind="ls" data-label="Automat C13 1+N" data-width="1.5">Automat C13 1+N · 1,5 TE</option>
+          <option value="c16-1n" data-kind="ls" data-label="Automat C16 1+N" data-width="1.5">Automat C16 1+N · 1,5 TE</option>
+          <option value="c13" data-kind="ls" data-label="Automat C13" data-width="1">Automat C13 · 1 TE</option>
+          <option value="c16" data-kind="ls" data-label="Automat C16" data-width="1">Automat C16 · 1 TE</option>
+          <option value="c16-3p" data-kind="ls" data-label="Automat C16 3-polig" data-width="3">Automat C16 3-polig · 3 TE</option>
+          <option value="phoenix-pt25-twin" data-kind="terminal" data-label="Phoenix PT 2,5-TWIN Klemme" data-width="0.28">Phoenix PT 2,5-TWIN Klemme · 0,28 TE</option>
+          <option value="shelly" data-kind="shelly" data-label="Shelly" data-width="1">Shelly · 1 TE</option>
+          <option value="main" data-label="Hauptschalter" data-width="4">Hauptschalter · 4 TE</option>
+          <option value="surge" data-label="Überspannungsschutz" data-width="4">Überspannungsschutz · 4 TE</option>
+          <option value="contactor" data-label="Schütz" data-width="2">Schütz · 2 TE</option>
+          <option value="reserve" data-label="Reserve" data-width="1">Reserve · 1 TE</option>
+          <option value="custom" data-label="Eigenes Gerät" data-width="1">Eigenes Gerät</option>
+        </select>
+
+        <div class="two-columns">
+          <div>
+            <label for="deviceLabel">Bezeichnung</label>
+            <input id="deviceLabel" type="text" value="FI / RCD" maxlength="80">
+          </div>
+          <div>
+            <label for="deviceWidth">Breite in TE</label>
+            <input id="deviceWidth" type="number" min="0.01" max="24" step="0.01" value="4">
+          </div>
+        </div>
+
+        <div class="two-columns">
+          <div>
+            <label for="targetRow">Zielreihe</label>
+            <select id="targetRow"></select>
+          </div>
+          <div>
+            <label for="circuitNumber">Stromkreis</label>
+            <input id="circuitNumber" type="text" placeholder="z. B. F1, Q1" maxlength="30">
+          </div>
+        </div>
+
+        <label for="deviceFunction">Aufgabe / Funktion</label>
+        <input id="deviceFunction" type="text" placeholder="z. B. Fehlerstromschutz Bad" maxlength="120">
+
+        <label for="connectedLoad">Was ist angeschlossen?</label>
+        <input id="connectedLoad" type="text" placeholder="z. B. Steckdosen Küche" maxlength="120">
+
+        <label for="deviceNote">Notiz</label>
+        <textarea id="deviceNote" rows="2" placeholder="Kabel, Phase, Besonderheiten …" maxlength="300"></textarea>
+
+        <button id="addDeviceBtn" class="full-width">Gerät einplanen</button>
+        <p class="hint">Alle Breiten werden in TE eingegeben. Beispiel: 5 mm entsprechen rund 0,28 TE. Bitte immer das Datenblatt des konkreten Geräts prüfen.</p>
+      </section>
+
+      <section class="panel compact tablet-panel-project">
+        <h2>Projektdatei</h2>
+        <label class="file-button">
+          JSON importieren
+          <input id="importInput" type="file" accept="application/json">
+        </label>
+        <button id="clearBtn" class="danger full-width">Plan leeren</button>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <section class="overview">
+        <div>
+          <p class="eyebrow">Aktueller Plan</p>
+          <h2 id="planTitle">Unterverteilung</h2>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <span>Gesamt</span>
+            <strong id="totalTe">60 TE</strong>
+          </div>
+          <div class="metric">
+            <span>Belegt</span>
+            <strong id="usedTe">0 TE</strong>
+          </div>
+          <div class="metric">
+            <span>Frei</span>
+            <strong id="freeTe">60 TE</strong>
+          </div>
+        </div>
+      </section>
+
+      <div id="warningBox" class="warning hidden" role="status"></div>
+
+      <div class="tablet-sort-tip">Verschiebemodus aktiv · Kachel auf Kachel ziehen zum Tauschen</div>
+      <section id="cabinet" class="cabinet" aria-label="Verteileransicht"></section>
+
+      <section class="panel material-list" aria-labelledby="materialListTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Auswertung</p>
+            <h2 id="materialListTitle">Stückliste</h2>
+          </div>
+          <div class="material-total">
+            <span>Geräte gesamt</span>
+            <strong id="materialTotal">0</strong>
+          </div>
+        </div>
+        <div id="materialListContent" class="material-groups"></div>
+      </section>
+
+      <section class="panel circuit-list">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Dokumentation</p>
+            <h2>Stromkreis- und Geräteliste</h2>
+          </div>
+          <input id="searchInput" type="search" placeholder="Suchen …" aria-label="Geräte durchsuchen">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reihe</th>
+                <th>Stromkreis</th>
+                <th>Gerät</th>
+                <th>Breite</th>
+                <th>Funktion</th>
+                <th>Angeschlossen</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="deviceTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="tabletBackdrop" class="tablet-backdrop" aria-hidden="true"></div>
+  <nav class="tablet-toolbar" aria-label="Tablet Bedienung">
+    <button id="tabletPlanBtn" type="button" class="is-active">Plan</button>
+    <button id="tabletDeviceBtn" type="button">+ Gerät</button>
+    <button id="tabletCabinetBtn" type="button">Verteiler</button>
+    <button id="tabletProjectBtn" type="button">Datei</button>
+    <button id="tabletSortBtn" type="button">Verschieben</button>
+  </nav>
+
+  <dialog id="editDialog">
+    <form id="editForm">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="editDialogTitle">Gerät bearbeiten</h2>
+          <div id="editDevicePosition" class="edit-device-position" hidden></div>
+        </div>
+        <button id="closeEditBtn" type="button" class="icon-button" aria-label="Dialog schließen">×</button>
+      </div>
+      <input id="editId" type="hidden">
+
+      <label for="editLabel">Bezeichnung</label>
+      <input id="editLabel" type="text" maxlength="80" required>
+
+      <div class="two-columns">
+        <div>
+          <label for="editWidth">Breite in TE</label>
+          <input id="editWidth" type="number" min="0.01" max="24" step="0.01" required>
+        </div>
+        <div>
+          <label for="editRow">Reihe</label>
+          <select id="editRow"></select>
+        </div>
+      </div>
+
+      <label for="editCircuit">Stromkreis</label>
+      <input id="editCircuit" type="text" maxlength="30">
+
+      <label for="editFunction">Aufgabe / Funktion</label>
+      <input id="editFunction" type="text" maxlength="120">
+
+      <div id="genericConnectedSection">
+        <label for="editConnected">Was ist angeschlossen?</label>
+        <input id="editConnected" type="text" maxlength="120">
+      </div>
+
+      <section id="terminalConnectionsSection" class="terminal-connections-editor" hidden>
+        <div class="assignment-editor-heading">
+          <strong>Klemmenanschlüsse</strong>
+          <small>Drei Anschlussstellen der Klemme getrennt dokumentieren.</small>
+        </div>
+        <div class="terminal-connection-row">
+          <span class="terminal-connection-number">1</span>
+          <div><label for="editTerminalConnection1">Anschluss 1</label><input id="editTerminalConnection1" type="text" maxlength="160" placeholder="z. B. L vom Automat"></div>
+        </div>
+        <div class="terminal-connection-row">
+          <span class="terminal-connection-number">2</span>
+          <div><label for="editTerminalConnection2">Anschluss 2</label><input id="editTerminalConnection2" type="text" maxlength="160" placeholder="z. B. L zum Shelly"></div>
+        </div>
+        <div class="terminal-connection-row">
+          <span class="terminal-connection-number">3</span>
+          <div><label for="editTerminalConnection3">Anschluss 3</label><input id="editTerminalConnection3" type="text" maxlength="160" placeholder="z. B. L zum Schalter"></div>
+        </div>
+      </section>
+
+      <label for="editNote">Notiz</label>
+      <textarea id="editNote" rows="3" maxlength="300"></textarea>
+
+      <section id="shellyColorSection" class="assignment-editor" hidden>
+        <div class="assignment-editor-heading">
+          <strong>Shelly-Zuordnungsfarbe</strong>
+          <small>Diese Farbe wird auch für alle diesem Shelly zugeordneten Klemmen verwendet.</small>
+        </div>
+        <label>Vorgefertigte Farben</label>
+        <div id="shellyColorPalette" class="color-palette" aria-label="Vorgefertigte Shelly-Farben"></div>
+        <p class="color-palette-hint">30 Farben zur schnellen Auswahl. Die aktuell gewählte Farbe ist markiert.</p>
+        <label for="editShellyColor">Eigene Farbe</label>
+        <div class="color-picker-row">
+          <input id="editShellyColor" type="color" value="#a7dff2">
+          <span id="editShellyColorValue" class="color-value">#A7DFF2</span>
+        </div>
+      </section>
+
+      <section id="terminalShellySection" class="assignment-editor" hidden>
+        <div class="assignment-editor-heading">
+          <strong>Shelly-Zuordnung</strong>
+          <small>Die Klemme übernimmt die Zuordnungsfarbe des ausgewählten Shellys.</small>
+        </div>
+        <label for="editShellyAssignment">Zugehöriger Shelly</label>
+        <select id="editShellyAssignment"></select>
+        <div id="terminalShellyPreview" class="assignment-preview">
+          <span id="terminalShellySwatch" class="assignment-preview-swatch"></span>
+          <span id="terminalShellyPreviewText">Keine Shelly-Zuordnung</span>
+        </div>
+      </section>
+
+      <section id="bridgeSection" class="bridge-editor" hidden>
+        <div class="bridge-editor-heading">
+          <div>
+            <strong>Klemmenbrücken</strong>
+            <small>Zwei Klemmen derselben Reihe elektrisch verbinden.</small>
+          </div>
+        </div>
+        <label for="bridgeTarget">Mit Klemme verbinden</label>
+        <div class="bridge-editor-controls">
+          <select id="bridgeTarget"></select>
+          <button id="addBridgeBtn" type="button" class="secondary">Brücke setzen</button>
+        </div>
+        <div id="bridgeList" class="bridge-list"></div>
+        <p class="bridge-hint">Brücken werden sofort gespeichert und im Verteiler orange markiert.</p>
+      </section>
+
+      <div class="dialog-actions">
+        <button id="deleteEditBtn" type="button" class="danger dialog-delete">Gerät löschen</button>
+        <div class="dialog-actions-right">
+          <button id="cancelEditBtn" type="button" class="secondary">Abbrechen</button>
+          <button id="saveEditBtn" type="submit">Änderungen speichern</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+const APP_VERSION = "2.11.0";
+const STORAGE_KEY = "schaltschrank-planer-v8";
+const LEGACY_STORAGE_KEYS = [
+  "schaltschrank-planer-v7",
+  "schaltschrank-planer-v6",
+  "schaltschrank-planer-v5",
+  "schaltschrank-planer-v4",
+  "schaltschrank-planer-v3",
+  "schaltschrank-planer-v2",
+  "schaltschrank-planer-v1"
+];
+const MM_PER_TE = 18;
+const GRID_UNITS_PER_TE = 100;
+const PHOENIX_PT25_TWIN_TE = 0.28;
+const DEFAULT_SHELLY_COLOR = "#a7dff2";
+
+const state = {
+  cabinet: {
+    name: "Unterverteilung",
+    rows: 5,
+    tePerRow: 12
+  },
+  devices: [],
+  bridges: []
+};
+
+let pointerDrag = null;
+let suppressDeviceClickUntil = 0;
+let editPlacementSnapshot = null;
+
+const els = {
+  cabinetPreset: document.querySelector("#cabinetPreset"),
+  rowCount: document.querySelector("#rowCount"),
+  tePerRow: document.querySelector("#tePerRow"),
+  cabinetName: document.querySelector("#cabinetName"),
+  applyCabinetBtn: document.querySelector("#applyCabinetBtn"),
+  deviceType: document.querySelector("#deviceType"),
+  deviceLabel: document.querySelector("#deviceLabel"),
+  deviceWidth: document.querySelector("#deviceWidth"),
+  targetRow: document.querySelector("#targetRow"),
+  circuitNumber: document.querySelector("#circuitNumber"),
+  deviceFunction: document.querySelector("#deviceFunction"),
+  connectedLoad: document.querySelector("#connectedLoad"),
+  deviceNote: document.querySelector("#deviceNote"),
+  addDeviceBtn: document.querySelector("#addDeviceBtn"),
+  cabinet: document.querySelector("#cabinet"),
+  planTitle: document.querySelector("#planTitle"),
+  totalTe: document.querySelector("#totalTe"),
+  usedTe: document.querySelector("#usedTe"),
+  freeTe: document.querySelector("#freeTe"),
+  warningBox: document.querySelector("#warningBox"),
+  materialTotal: document.querySelector("#materialTotal"),
+  materialListContent: document.querySelector("#materialListContent"),
+  deviceTableBody: document.querySelector("#deviceTableBody"),
+  searchInput: document.querySelector("#searchInput"),
+  saveBtn: document.querySelector("#saveBtn"),
+  printBtn: document.querySelector("#printBtn"),
+  exportBtn: document.querySelector("#exportBtn"),
+  importInput: document.querySelector("#importInput"),
+  clearBtn: document.querySelector("#clearBtn"),
+  appVersion: document.querySelector("#appVersion"),
+  editDialog: document.querySelector("#editDialog"),
+  editDialogTitle: document.querySelector("#editDialogTitle"),
+  editDevicePosition: document.querySelector("#editDevicePosition"),
+  editForm: document.querySelector("#editForm"),
+  editId: document.querySelector("#editId"),
+  editLabel: document.querySelector("#editLabel"),
+  editWidth: document.querySelector("#editWidth"),
+  editRow: document.querySelector("#editRow"),
+  editCircuit: document.querySelector("#editCircuit"),
+  editFunction: document.querySelector("#editFunction"),
+  genericConnectedSection: document.querySelector("#genericConnectedSection"),
+  editConnected: document.querySelector("#editConnected"),
+  terminalConnectionsSection: document.querySelector("#terminalConnectionsSection"),
+  editTerminalConnection1: document.querySelector("#editTerminalConnection1"),
+  editTerminalConnection2: document.querySelector("#editTerminalConnection2"),
+  editTerminalConnection3: document.querySelector("#editTerminalConnection3"),
+  editNote: document.querySelector("#editNote"),
+  shellyColorSection: document.querySelector("#shellyColorSection"),
+  editShellyColor: document.querySelector("#editShellyColor"),
+  editShellyColorValue: document.querySelector("#editShellyColorValue"),
+  shellyColorPalette: document.querySelector("#shellyColorPalette"),
+  terminalShellySection: document.querySelector("#terminalShellySection"),
+  editShellyAssignment: document.querySelector("#editShellyAssignment"),
+  terminalShellyPreview: document.querySelector("#terminalShellyPreview"),
+  terminalShellySwatch: document.querySelector("#terminalShellySwatch"),
+  terminalShellyPreviewText: document.querySelector("#terminalShellyPreviewText"),
+  bridgeSection: document.querySelector("#bridgeSection"),
+  bridgeTarget: document.querySelector("#bridgeTarget"),
+  addBridgeBtn: document.querySelector("#addBridgeBtn"),
+  bridgeList: document.querySelector("#bridgeList"),
+  deleteEditBtn: document.querySelector("#deleteEditBtn"),
+  closeEditBtn: document.querySelector("#closeEditBtn"),
+  cancelEditBtn: document.querySelector("#cancelEditBtn"),
+  saveEditBtn: document.querySelector("#saveEditBtn"),
+  tabletBackdrop: document.querySelector("#tabletBackdrop"),
+  tabletPlanBtn: document.querySelector("#tabletPlanBtn"),
+  tabletDeviceBtn: document.querySelector("#tabletDeviceBtn"),
+  tabletCabinetBtn: document.querySelector("#tabletCabinetBtn"),
+  tabletProjectBtn: document.querySelector("#tabletProjectBtn"),
+  tabletSortBtn: document.querySelector("#tabletSortBtn"),
+  tabletDrawerClose: document.querySelector("#tabletDrawerClose"),
+  tabletDrawerTitle: document.querySelector("#tabletDrawerTitle"),
+  sidebar: document.querySelector(".sidebar")
+};
+
+function roundTe(value) {
+  return Math.round(Number(value) * 100) / 100;
 }
-function roomIndex(room){
-  let p=current();
-  let i=(p.rooms||[]).indexOf(room);
-  return i>=0?i:999;
+
+function normalizeCabinetTe(value) {
+  return Math.round(Number(value) * 2) / 2;
 }
-function roomColorClass(room){
-  return "roomColor"+(roomIndex(room)%8);
-}
-function sortedCalcGroups(){
-  return calcAll().slice().sort((a,b)=>{
-    let ri=roomIndex(a.hose.room)-roomIndex(b.hose.room);
-    if(ri!==0)return ri;
-    let hn=num(a.hose.name)-num(b.hose.name);
-    if(hn!==0)return hn;
-    return String(a.hose.name).localeCompare(String(b.hose.name));
+
+function formatNumber(value, maximumFractionDigits = 2) {
+  return Number(value).toLocaleString("de-DE", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits
   });
 }
-function renderTree(){let p=current();projectSelect.innerHTML=db.projects.map(pr=>`<option value="${pr.id}" ${pr.id===p.id?"selected":""}>${esc(pr.name)}</option>`).join("");treeProject.innerHTML=`<div class="nav proj ${selected.type==="project"?"active":""}" onclick="choose('project')">📁 ${esc(p.name)}<span class="badge">${p.doses.length}</span></div>`;let htm="";p.rooms.forEach(r=>{htm+=`<div class="nav room ${selected.type==="room"&&selected.room===r?"active":""}" onclick="choose('room','${esc(r)}')"><span class="techIcon iconRoom">R</span>${esc(r)}<span class="badge">${p.doses.filter(d=>d.room===r).length}</span></div>`;hosesInRoom(p,r).forEach(h=>{htm+=`<div class="nav hose i1 ${selected.hoseId===h.id?"active":""}" onclick="choose('hose','${esc(r)}','${h.id}')"><span class="techIcon iconHose">S</span>${esc(h.name)}<small>FXP ${esc(h.fxp)} · ${esc(h.cross)} mm² · ${dosesInHose(p,h.id).length?dosesInHose(p,h.id).length+" Dosen":"leer"}</small></div>`;dosesInHose(p,h.id).forEach(d=>{htm+=`<div class="nav dose i2 ${selected.doseId===d.id?"active":""}" onclick="choose('dose','${esc(r)}','${h.id}','${d.id}')"><span class="techIcon iconDose">D</span>${esc(d.name)}<small>${esc(cleanDevices(d.devices).join(", "))}${d.lightGroup?" · "+esc(d.lightGroup):""}${d.lightGroup2?" / "+esc(d.lightGroup2):""}</small>${deviceSymbols(d)}</div>`});htm+=`<div class="nav add i2" onclick="choose('addDose','${esc(r)}','${h.id}')">➕ Dose hinzufügen</div>`});htm+=`<div class="nav add i1" onclick="choose('addHose','${esc(r)}')">➕ Schlauch hinzufügen</div>`});htm+=`<div class="nav add" onclick="choose('addRoom')">➕ Raum hinzufügen</div>`;tree.innerHTML=htm}
-function renderEdit(){let p=current(),c=editContent;if(selected.type==="project"){editTitle.textContent="Projekt";editHelp.innerHTML="Schritt 1: Projekt benennen, dann Raum anlegen oder auswählen.";c.innerHTML=`<label>Projektname</label><input id="projectName" value="${esc(p.name)}"><button onclick="saveProjectForm()">Projekt speichern</button><button class="secondary" onclick="choose('addRoom')">+ Raum hinzufügen</button><div class="muted" style="margin-top:12px">Lichtkreise: ${esc((p.lightGroups||[]).join(", "))}</div>`}else if(selected.type==="room"){editTitle.textContent="Raum: "+selected.room;editHelp.innerHTML="Schritt 2: Schlauch im Raum auswählen oder neu anlegen.";c.innerHTML=`<button onclick="choose('addHose','${esc(selected.room)}')">+ Schlauch hinzufügen</button>`}else if(selected.type==="addRoom"){editTitle.textContent="Raum hinzufügen";editHelp.innerHTML="Raum eingeben.";c.innerHTML=`<label>Raumname</label><input id="newRoomName" placeholder="z. B. Büro"><button onclick="addRoom()">Raum speichern</button>`}else if(selected.type==="addHose"){editTitle.textContent="Schlauch hinzufügen";editHelp.innerHTML="Schlauch wählen, FXP und Querschnitt auswählen.";c.innerHTML=hoseForm(null,selected.room)}else if(selected.type==="hose"){let h=p.hoses.find(x=>x.id===selected.hoseId);editTitle.textContent=h.room+" · "+h.name;editHelp.innerHTML="Nach Schlauch speichern kommst du automatisch zur Dosenauswahl.";c.innerHTML=hoseForm(h,h.room)+`<button onclick="choose('addDose','${esc(h.room)}','${h.id}')">+ Dose hinzufügen</button>`}else if(selected.type==="addDose"){let h=p.hoses.find(x=>x.id===selected.hoseId);editTitle.textContent="Dose hinzufügen";editHelp.innerHTML="Geräte anhaken und speichern. Die Dosenart wird automatisch gesetzt.";c.innerHTML=doseForm(null,h);setTimeout(updateAutoDoseType,0)}else if(selected.type==="dose"){let d=p.doses.find(x=>x.id===selected.doseId),h=p.hoses.find(x=>x.id===d.hoseId);editTitle.textContent="Dose bearbeiten: "+d.name;editHelp.innerHTML="Doppel-Wechselschalter: Wippe 1 und Wippe 2 getrennt zuordnen.";c.innerHTML=doseForm(d,h);setTimeout(updateAutoDoseType,0)}}
-function hoseForm(h,room){let isNew=!h,sel=isNew?firstFreeHoseNumber(room):num(h.name),name=isNew?("Schlauch "+sel):h.name;return `${isNew?`<label>Schlauch auswählen</label><select id="hoseChoice" onchange="hoseChoiceChanged('${esc(room)}')">${hoseOptions(room,sel)}</select><div id="hoseChoiceInfo" class="ok" style="margin-top:8px"><span class="free">✓ Schlauch ${sel} ist frei.</span></div><button id="openExistingHoseBtn" class="secondary hidden" onclick="openExistingHose('${esc(room)}')">Vorhandenen Schlauch öffnen</button>`:""}<label>Name</label><input id="hoseName" value="${esc(name)}" ${isNew?"readonly":""}><div class="grid"><div><label>FXP</label><select id="hoseFxp"><option ${h?.fxp==="16"?"selected":""}>16</option><option ${!h||h.fxp==="20"?"selected":""}>20</option><option ${h?.fxp==="25"?"selected":""}>25</option><option ${h?.fxp==="32"?"selected":""}>32</option></select></div><div><label>Querschnitt</label><select id="hoseCross"><option ${!h||h.cross==="1,5"?"selected":""}>1,5</option><option ${h?.cross==="2,5"?"selected":""}>2,5</option></select></div></div><button id="saveHoseBtn" onclick="${isNew?`saveNewHose('${esc(room)}')`:`saveHoseForm('${h.id}')`}">Schlauch speichern</button>${h?`<button class="danger" onclick="deleteHose('${h.id}')">Schlauch löschen</button>`:""}`}
-function blindField(d){return `<div id="blindBox" class="${has(d||{},"Jalousieschalter")?"":"hidden"}"><label>Zugehöriger Rollladenmotor</label><select id="blindMotor"><option value="">Noch nicht zugeordnet</option>${current().doses.filter(x=>hasRolladen(x)).map(x=>`<option value="${esc(x.id)}" ${d?.blindMotor===x.id?"selected":""}>${esc(x.room)} · ${esc(x.name)}</option>`).join("")}</select></div>`}
-function doseForm(d,h){let hoseOpts=current().hoses.map(x=>`<option value="${x.id}" ${x.id===(d?.hoseId||h.id)?"selected":""}>${esc(x.room)} · ${esc(x.name)} · FXP ${esc(x.fxp)} · ${esc(x.cross)} mm²</option>`).join("");return `<div class="grid"><div><label>Dosenname</label><input id="doseName" value="${esc(d?.name||nextDoseName(h.room))}"></div><div><label>Schlauch</label><select id="doseHose">${hoseOpts}</select></div></div><label>Dosenart</label><select id="doseType"><option>1-fach Dose</option><option>2-fach Dose</option><option>3-fach Dose</option><option>Lampenauslass</option><option>Netzwerkdose</option></select><label>Geräte</label>${deviceChecks(d?.devices||[])}${groupField(d)}${blindField(d)}<button onclick="saveDoseForm(${d?`'${d.id}'`:"null"})">Dose speichern</button>${d?`<button class="danger" onclick="deleteDose('${d.id}')">Dose löschen</button>`:""}`}
-function renderCalc(){
-  let groups=sortedCalcGroups();
-  let htmlOut="", lastRoom=null;
-  groups.forEach(g=>{
-    if(!g.doses.length)return;
-    if(g.hose.room!==lastRoom){
-      lastRoom=g.hose.room;
-      const roomDoses=current().doses.filter(d=>d.room===lastRoom).length;
-      const roomHoses=current().hoses.filter(h=>h.room===lastRoom).length;
-      htmlOut+=`<div class="calcRoom ${roomColorClass(lastRoom)}"><span class="techIcon iconRoom">R</span>${esc(lastRoom)}<small>${roomHoses} Schläuche · ${roomDoses} Dosen</small></div>`;
+
+function formatTe(value) {
+  return `${formatNumber(roundTe(value), 2)} TE`;
+}
+
+function uid() {
+  return crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+}
+
+
+const SHELLY_COLOR_PRESETS = [
+  "#e53935", "#ef5350", "#ff7043", "#fb8c00", "#f9a825",
+  "#fdd835", "#c0ca33", "#7cb342", "#43a047", "#00897b",
+  "#00acc1", "#039be5", "#1e88e5", "#3949ab", "#5e35b1",
+  "#8e24aa", "#d81b60", "#6d4c41", "#546e7a", "#455a64",
+  "#ff8a80", "#ffcc80", "#fff176", "#aed581", "#80cbc4",
+  "#80deea", "#90caf9", "#9fa8da", "#ce93d8", "#f48fb1"
+];
+
+function normalizeHexColor(value, fallback = DEFAULT_SHELLY_COLOR) {
+  const color = String(value || "").trim();
+  return /^#[0-9a-f]{6}$/i.test(color) ? color.toLowerCase() : fallback;
+}
+
+function mixHexWithWhite(hex, whiteRatio = 0.5) {
+  const safe = normalizeHexColor(hex);
+  const raw = safe.slice(1);
+  const channels = [0, 2, 4].map(index => parseInt(raw.slice(index, index + 2), 16));
+  const mixed = channels.map(channel => Math.round(channel * (1 - whiteRatio) + 255 * whiteRatio));
+  return `#${mixed.map(value => value.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function contrastTextColor(hex) {
+  const safe = normalizeHexColor(hex);
+  const raw = safe.slice(1);
+  const [r, g, b] = [0, 2, 4].map(index => parseInt(raw.slice(index, index + 2), 16));
+  const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  return luminance < 0.48 ? "#ffffff" : "#102038";
+}
+
+function getShellyDevices() {
+  return [...state.devices]
+    .filter(device => device.kind === "shelly")
+    .sort((a, b) => a.row - b.row || (a.order ?? 0) - (b.order ?? 0));
+}
+
+function shellyNumber(device) {
+  if (!device || device.kind !== "shelly") return null;
+  const index = getShellyDevices().findIndex(item => item.id === device.id);
+  return index >= 0 ? index + 1 : null;
+}
+
+function shellyDisplayName(device) {
+  if (!device) return "Shelly";
+  const number = shellyNumber(device) ?? "?";
+  const detail = device.circuit || (device.label && device.label.toLowerCase() !== "shelly" ? device.label : "");
+  return `Shelly ${number}${detail ? ` · ${detail}` : ""}`;
+}
+
+function assignedShelly(device) {
+  if (!device || device.kind !== "terminal" || !device.shellyId) return null;
+  const candidate = state.devices.find(item => item.id === device.shellyId);
+  return candidate?.kind === "shelly" ? candidate : null;
+}
+
+function sanitizeShellyAssignments() {
+  const validShellyIds = new Set(getShellyDevices().map(device => device.id));
+  state.devices.forEach(device => {
+    if (device.kind === "shelly") {
+      device.assignmentColor = normalizeHexColor(device.assignmentColor);
     }
-    htmlOut+=`<div class="calcHoseTitle"><span class="techIcon iconHose">S</span><span>${esc(g.hose.name)} · FXP ${esc(g.hose.fxp)} · ${esc(g.hose.cross)} mm²</span></div>`;
-    htmlOut+=g.calc.map((w,i)=>`<div class="item"><div class="name">${i===0?"Verteiler":esc(g.doses[i-1].name)} → ${esc(g.doses[i].name)}</div><b>${eCount(w)} Einzeldrähte</b>${w.some(x=>x.includes("Netzwerk"))?" + LAN":""}<div class="muted">${suggest(w,g.hose)}</div>${w.map(wireHTML).join("")}</div>`).join("");
+    if (device.kind === "terminal" && device.shellyId && !validShellyIds.has(device.shellyId)) {
+      device.shellyId = "";
+    }
   });
-  calcList.innerHTML=htmlOut||"<div class='muted'>Noch keine Dosen.</div>";
 }
-function renderGroups(){let groups={};function add(name,d,type){if(!name)return;if(!groups[name])groups[name]={switches:[],lamps:[]};if(type==="lamp")groups[name].lamps.push(d);else groups[name].switches.push(d)}current().doses.forEach(d=>{if(has(d,"Lampe"))add(d.lightGroup||"Lichtkreis 1",d,"lamp");if(has(d,"Schalter")||has(d,"Wechselschalter")||has(d,"Kreuzschalter")||has(d,"Serienschalter"))add(d.lightGroup||"Lichtkreis 1",d,"switch");if(has(d,"Doppel-Wechselschalter")){add(d.lightGroup||"Lichtkreis 1",d,"switch");add(d.lightGroup2||"Lichtkreis 2",d,"switch")}});groupsList.innerHTML=Object.keys(groups).length?Object.entries(groups).map(([name,g])=>`<div class="item"><div class="name">💡 ${esc(name)}</div><div class="muted">Schalter: ${g.switches.map(d=>esc(d.name)+" ("+esc(d.room)+")").join(", ")||"keine"}</div><div class="muted">Leuchten: ${g.lamps.map(d=>esc(d.name)+" ("+esc(d.room)+")").join(", ")||"keine eingetragen"}</div></div>`).join(""):"<div class='muted'>Noch keine Zuordnungen vorhanden.</div>"}
-function renderKlemmen(){
-  let rows="",nr=1;
-  let p=current();
-  let calc=calcAll();
-  let blindRows=new Map();
 
-  // Reihenklemmen werden nur für Leiter erzeugt,
-  // die tatsächlich im ersten Abschnitt eines Schlauchs (Verteiler -> erste Dose) vorkommen.
-  calc.forEach(g=>{
-    if(!g.doses.length || !g.calc.length)return;
+function applyAssignmentColor(card, color) {
+  const base = normalizeHexColor(color);
+  const top = mixHexWithWhite(base, 0.68);
+  const bottom = mixHexWithWhite(base, 0.18);
+  card.classList.add("has-assignment-color");
+  card.style.setProperty("--assignment-color", base);
+  card.style.setProperty("--assignment-color-light", top);
+  card.style.setProperty("--assignment-color-dark", bottom);
+  card.style.background = `linear-gradient(${top}, ${bottom})`;
+  card.style.borderColor = base;
+  card.style.color = contrastTextColor(bottom);
+}
 
-    const firstSection=g.calc[0];
-    const firstDose=g.doses[0];
+function renderShellyColorPalette(selectedColor = DEFAULT_SHELLY_COLOR) {
+  if (!els.shellyColorPalette) return;
+  const selected = normalizeHexColor(selectedColor);
+  els.shellyColorPalette.innerHTML = SHELLY_COLOR_PRESETS.map((color, index) => {
+    const normalized = normalizeHexColor(color);
+    const selectedClass = normalized === selected ? " is-selected" : "";
+    const check = contrastTextColor(normalized);
+    return `<button type="button" class="color-swatch-button${selectedClass}" data-shelly-color="${normalized}" title="Farbe ${index + 1}: ${normalized.toUpperCase()}" aria-label="Farbe ${index + 1}: ${normalized.toUpperCase()}" style="--swatch-color:${normalized};--swatch-check:${check}"></button>`;
+  }).join("");
+}
 
-    firstSection.forEach(w=>{
-      // L, N und PE werden nicht als Reihenklemme gezählt.
-      if(w==="L Steckdose" || w==="N Steckdose" || w==="PE")return;
-      if(w.startsWith("L Licht") && !w.includes("zur Lampe"))return;
-      if(w.startsWith("N "))return;
-      if(w.includes("Netzwerkkabel"))return;
+function setShellyEditorColor(color) {
+  const normalized = normalizeHexColor(color);
+  if (els.editShellyColor) els.editShellyColor.value = normalized;
+  if (els.editShellyColorValue) els.editShellyColorValue.textContent = normalized.toUpperCase();
+  renderShellyColorPalette(normalized);
+}
 
-      // K1/K2 nur dann, wenn sie wirklich bis zum Verteiler geführt werden,
-      // also im ersten Schlauchabschnitt vorhanden sind.
-      const isCorresponding=w.includes("K1") || w.includes("K2");
-      const isLampReturn=w.includes("L zur Lampe zurück");
-      const isRolladen=/^(Braun Rollladen AUF|Schwarz Rollladen AB|L AUF Jalousie|L AB Jalousie)/.test(w);
+function populateShellyAssignmentSelect(device) {
+  if (!els.editShellyAssignment) return;
+  const shellys = getShellyDevices();
+  const options = ['<option value="">Keine Shelly-Zuordnung</option>'];
+  shellys.forEach(shelly => {
+    options.push(`<option value="${escapeHtml(shelly.id)}">${escapeHtml(shellyDisplayName(shelly))}</option>`);
+  });
+  els.editShellyAssignment.innerHTML = options.join("");
+  els.editShellyAssignment.disabled = shellys.length === 0;
+  els.editShellyAssignment.value = device?.shellyId && shellys.some(item => item.id === device.shellyId)
+    ? device.shellyId
+    : "";
+  updateTerminalShellyPreview();
+}
 
-      if(!(isCorresponding || isLampReturn || isRolladen))return;
+function updateTerminalShellyPreview() {
+  if (!els.editShellyAssignment || !els.terminalShellySwatch || !els.terminalShellyPreviewText) return;
+  const shelly = state.devices.find(item => item.id === els.editShellyAssignment.value && item.kind === "shelly");
+  if (!shelly) {
+    els.terminalShellySwatch.style.background = "#e5e7eb";
+    els.terminalShellyPreviewText.textContent = "Keine Shelly-Zuordnung";
+    return;
+  }
+  const color = normalizeHexColor(shelly.assignmentColor);
+  els.terminalShellySwatch.style.background = color;
+  els.terminalShellyPreviewText.textContent = `${shellyDisplayName(shelly)} · Farbe ${color.toUpperCase()}`;
+}
 
-      let assignment="";
-      const m=w.match(/\(([^)]+)\)/);
-      if(m)assignment=m[1];
-      else if(isRolladen)assignment="Rollladen";
-      else assignment=firstDose.room+" Licht";
+function configureAssignmentEditor(device) {
+  const isShelly = device?.kind === "shelly";
+  const isTerminal = device?.kind === "terminal";
 
-      if(isRolladen){let key=assignment+"|"+(w.includes("AUF")?"AUF":"AB");let entry=blindRows.get(key)||{assignment,locations:[],functions:[]};entry.locations.push(firstDose.room+" · "+firstDose.name);entry.functions.push(w.split(" (")[0]);blindRows.set(key,entry);return;}
-      rows+=`<tr>
-        <td>X${nr++}</td>
-        <td>${esc(assignment)}</td>
-        <td>${esc(firstDose.room)}</td>
-        <td>${esc(firstDose.name)}</td>
-        <td>${esc(w)}</td>
-      </tr>`;
+  if (els.shellyColorSection) els.shellyColorSection.hidden = !isShelly;
+  if (els.terminalShellySection) els.terminalShellySection.hidden = !isTerminal;
+
+  if (isShelly && els.editShellyColor) {
+    setShellyEditorColor(device.assignmentColor);
+  }
+
+  if (isTerminal) populateShellyAssignmentSelect(device);
+}
+
+function applyEditAssignmentFields(device) {
+  if (!device) return;
+  if (device.kind === "shelly") {
+    device.assignmentColor = normalizeHexColor(els.editShellyColor?.value);
+  } else if (device.kind === "terminal") {
+    const selected = String(els.editShellyAssignment?.value || "");
+    const exists = state.devices.some(item => item.id === selected && item.kind === "shelly");
+    device.shellyId = exists ? selected : "";
+  }
+}
+
+function getRowDevices(rowIndex) {
+  return state.devices
+    .filter(device => device.row === rowIndex)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+function usedInRow(rowIndex, excludedDeviceId = null) {
+  return getRowDevices(rowIndex)
+    .filter(device => device.id !== excludedDeviceId)
+    .reduce((sum, device) => sum + Number(device.widthTe), 0);
+}
+
+function totalUsed() {
+  return state.devices.reduce((sum, device) => sum + Number(device.widthTe), 0);
+}
+
+function findAvailableRow(startRow, widthTe, excludedDeviceId = null) {
+  for (let row = Math.max(0, Number(startRow) || 0); row < state.cabinet.rows; row += 1) {
+    const freeTe = state.cabinet.tePerRow - usedInRow(row, excludedDeviceId);
+    if (freeTe + 0.000001 >= widthTe) return row;
+  }
+  return -1;
+}
+
+function updateRowSelectors() {
+  const currentTargetRow = Number(els.targetRow.value);
+  const currentEditRow = Number(els.editRow.value);
+  const options = Array.from({ length: state.cabinet.rows }, (_, index) =>
+    `<option value="${index}">Reihe ${index + 1}</option>`
+  ).join("");
+
+  els.targetRow.innerHTML = options;
+  els.editRow.innerHTML = options;
+
+  if (Number.isInteger(currentTargetRow) && currentTargetRow < state.cabinet.rows) {
+    els.targetRow.value = String(currentTargetRow);
+  }
+  if (Number.isInteger(currentEditRow) && currentEditRow < state.cabinet.rows) {
+    els.editRow.value = String(currentEditRow);
+  }
+}
+
+function shouldUseTabletUi() {
+  const forced = new URLSearchParams(location.search).has("tablet");
+  const touchCapable = (navigator.maxTouchPoints || 0) > 1 || window.matchMedia("(pointer: coarse)").matches;
+  const tabletWidth = window.innerWidth >= 700 && window.innerWidth <= 1450;
+  return forced || (touchCapable && tabletWidth);
+}
+
+function updateTabletUiMode() {
+  const enabled = shouldUseTabletUi();
+  const changed = document.body.classList.contains("tablet-ui") !== enabled;
+  document.body.classList.toggle("tablet-ui", enabled);
+  if (!enabled) {
+    document.body.classList.remove("tablet-drawer-open", "tablet-sort-mode");
+    els.tabletBackdrop?.setAttribute("aria-hidden", "true");
+  }
+  if (changed && els.cabinet) renderCabinet();
+}
+
+function closeTabletDrawer() {
+  document.body.classList.remove("tablet-drawer-open");
+  els.tabletBackdrop?.setAttribute("aria-hidden", "true");
+  [els.tabletPlanBtn, els.tabletDeviceBtn, els.tabletCabinetBtn, els.tabletProjectBtn].forEach(button => button?.classList.remove("is-active"));
+  els.tabletPlanBtn?.classList.add("is-active");
+}
+
+function openTabletDrawer(panel) {
+  if (!document.body.classList.contains("tablet-ui")) return;
+  const titles = { cabinet: "Verteiler einstellen", device: "Gerät hinzufügen", project: "Projektdatei" };
+  if (els.sidebar) els.sidebar.dataset.tabletPanel = panel;
+  if (els.tabletDrawerTitle) els.tabletDrawerTitle.textContent = titles[panel] || "Planung";
+  document.body.classList.add("tablet-drawer-open");
+  els.tabletBackdrop?.setAttribute("aria-hidden", "false");
+  [els.tabletPlanBtn, els.tabletDeviceBtn, els.tabletCabinetBtn, els.tabletProjectBtn].forEach(button => button?.classList.remove("is-active"));
+  ({device: els.tabletDeviceBtn, cabinet: els.tabletCabinetBtn, project: els.tabletProjectBtn}[panel])?.classList.add("is-active");
+}
+
+function toggleTabletSortMode() {
+  if (!document.body.classList.contains("tablet-ui")) return;
+  closeTabletDrawer();
+  const active = document.body.classList.toggle("tablet-sort-mode");
+  if (els.tabletSortBtn) {
+    els.tabletSortBtn.textContent = active ? "✓ Verschieben" : "Verschieben";
+    els.tabletSortBtn.classList.toggle("is-active", active);
+  }
+}
+
+function tabletRailMinWidthPx() {
+  if (!document.body.classList.contains("tablet-ui")) return 0;
+  return Math.max(760, Math.round(state.cabinet.tePerRow * 64));
+}
+
+function render() {
+  sanitizeBridges();
+  sanitizeShellyAssignments();
+  updateRowSelectors();
+  renderOverview();
+  renderCabinet();
+  renderMaterialList();
+  renderTable();
+  saveToLocalStorage();
+}
+
+function renderOverview() {
+  const total = state.cabinet.rows * state.cabinet.tePerRow;
+  const used = totalUsed();
+  const free = total - used;
+
+  els.planTitle.textContent = state.cabinet.name || "Unbenannter Verteiler";
+  els.totalTe.textContent = formatTe(total);
+  els.usedTe.textContent = formatTe(used);
+  els.freeTe.textContent = formatTe(free);
+
+  const overloadedRows = Array.from({ length: state.cabinet.rows }, (_, row) => ({
+    row,
+    over: usedInRow(row) - state.cabinet.tePerRow
+  })).filter(item => item.over > 0.000001);
+
+  if (overloadedRows.length) {
+    els.warningBox.classList.remove("hidden");
+    els.warningBox.textContent = overloadedRows
+      .map(item => `Reihe ${item.row + 1} ist um ${formatTe(item.over)} überbelegt.`)
+      .join(" ");
+  } else {
+    els.warningBox.classList.add("hidden");
+    els.warningBox.textContent = "";
+  }
+}
+
+function clearDragHighlights() {
+  document.querySelectorAll(".swap-target").forEach(item => item.classList.remove("swap-target"));
+  document.querySelectorAll(".drag-over").forEach(item => item.classList.remove("drag-over"));
+}
+
+function reindexRow(rowIndex, orderedDevices = null) {
+  const devices = orderedDevices || getRowDevices(rowIndex);
+  devices.forEach((device, index) => {
+    device.row = rowIndex;
+    device.order = index;
+  });
+}
+
+function restoreExactRowOrder(rowIndex, orderedIds) {
+  const devicesInRow = state.devices.filter(device => device.row === rowIndex);
+  const byId = new Map(devicesInRow.map(device => [device.id, device]));
+  const ordered = orderedIds.map(id => byId.get(id)).filter(Boolean);
+
+  // Neue oder unerwartete Geräte werden nur vorsichtshalber hinten ergänzt.
+  devicesInRow.forEach(device => {
+    if (!ordered.some(item => item.id === device.id)) ordered.push(device);
+  });
+
+  reindexRow(rowIndex, ordered);
+}
+
+function getDeviceCardAtPoint(clientX, clientY, sourceId) {
+  const element = document.elementFromPoint(clientX, clientY);
+  const card = element?.closest?.(".device");
+  if (!card || card.dataset.id === sourceId) return null;
+  return card;
+}
+
+function getRailGridAtPoint(clientX, clientY) {
+  return document.elementFromPoint(clientX, clientY)?.closest?.(".rail-grid") || null;
+}
+
+function createDragGhost(card) {
+  const rect = card.getBoundingClientRect();
+  const ghost = card.cloneNode(true);
+  ghost.classList.remove("is-dragging", "swap-target");
+  ghost.classList.add("drag-ghost");
+  ghost.removeAttribute("draggable");
+  ghost.querySelectorAll("button").forEach(button => button.remove());
+  ghost.style.width = `${Math.max(70, rect.width)}px`;
+  document.body.appendChild(ghost);
+  return ghost;
+}
+
+function positionDragGhost(ghost, clientX, clientY) {
+  ghost.style.left = `${clientX + 14}px`;
+  ghost.style.top = `${clientY + 14}px`;
+}
+
+function beginPointerDrag(event, card, deviceId) {
+  if (event.button !== 0 || !event.isPrimary) return;
+  if (document.body.classList.contains("tablet-ui") && !document.body.classList.contains("tablet-sort-mode")) return;
+  if (event.target instanceof Element && event.target.closest("button")) return;
+
+  pointerDrag = {
+    pointerId: event.pointerId,
+    sourceId: deviceId,
+    sourceCard: card,
+    startX: event.clientX,
+    startY: event.clientY,
+    dragging: false,
+    ghost: null,
+    targetId: null,
+    targetRow: null
+  };
+
+  card.setPointerCapture?.(event.pointerId);
+}
+
+function updatePointerDrag(event) {
+  if (!pointerDrag || event.pointerId !== pointerDrag.pointerId) return;
+
+  const distance = Math.hypot(
+    event.clientX - pointerDrag.startX,
+    event.clientY - pointerDrag.startY
+  );
+
+  if (!pointerDrag.dragging && distance < 7) return;
+
+  if (!pointerDrag.dragging) {
+    pointerDrag.dragging = true;
+    pointerDrag.ghost = createDragGhost(pointerDrag.sourceCard);
+    pointerDrag.sourceCard.classList.add("is-dragging");
+    document.body.classList.add("device-drag-active");
+  }
+
+  event.preventDefault();
+  positionDragGhost(pointerDrag.ghost, event.clientX, event.clientY);
+  clearDragHighlights();
+
+  const targetCard = getDeviceCardAtPoint(event.clientX, event.clientY, pointerDrag.sourceId);
+  if (targetCard) {
+    pointerDrag.targetId = targetCard.dataset.id;
+    pointerDrag.targetRow = null;
+    targetCard.classList.add("swap-target");
+    return;
+  }
+
+  const targetGrid = getRailGridAtPoint(event.clientX, event.clientY);
+  pointerDrag.targetId = null;
+  pointerDrag.targetRow = targetGrid ? Number(targetGrid.dataset.row) : null;
+  targetGrid?.classList.add("drag-over");
+}
+
+function cleanupPointerDrag() {
+  if (!pointerDrag) return;
+  pointerDrag.ghost?.remove();
+  pointerDrag.sourceCard?.classList.remove("is-dragging");
+  document.body.classList.remove("device-drag-active");
+  clearDragHighlights();
+}
+
+function finishPointerDrag(event) {
+  if (!pointerDrag || event.pointerId !== pointerDrag.pointerId) return;
+
+  const drag = pointerDrag;
+  pointerDrag = null;
+  drag.sourceCard.releasePointerCapture?.(event.pointerId);
+
+  if (!drag.dragging) return;
+
+  event.preventDefault();
+  drag.ghost?.remove();
+  drag.sourceCard?.classList.remove("is-dragging");
+  document.body.classList.remove("device-drag-active");
+  clearDragHighlights();
+  suppressDeviceClickUntil = Date.now() + 350;
+
+  if (drag.targetId) {
+    swapDevices(drag.sourceId, drag.targetId);
+  } else if (Number.isInteger(drag.targetRow)) {
+    moveDeviceToRow(drag.sourceId, drag.targetRow);
+  }
+}
+
+function cancelPointerDrag(event) {
+  if (!pointerDrag || event.pointerId !== pointerDrag.pointerId) return;
+  cleanupPointerDrag();
+  pointerDrag = null;
+}
+
+function terminalConnectionValues(device) {
+  if (!device || device.kind !== "terminal") return ["", "", ""];
+  const values = Array.isArray(device.terminalConnections)
+    ? device.terminalConnections.slice(0, 3).map(value => String(value || ""))
+    : [];
+  while (values.length < 3) values.push("");
+  if (!values.some(value => value.trim()) && String(device.connected || "").trim()) {
+    values[0] = String(device.connected || "").trim();
+  }
+  return values;
+}
+
+function terminalConnectionsSummary(device) {
+  return terminalConnectionValues(device)
+    .map((value, index) => value.trim() ? `${index + 1}: ${value.trim()}` : "")
+    .filter(Boolean)
+    .join(" · ");
+}
+
+function syncTerminalConnected(device) {
+  if (!device || device.kind !== "terminal") return;
+  device.connected = terminalConnectionValues(device)
+    .map(value => value.trim())
+    .filter(Boolean)
+    .join(" | ");
+}
+
+function terminalConnectionsTableHtml(device) {
+  const values = terminalConnectionValues(device);
+  if (!values.some(value => value.trim())) return "–";
+  return `<div class="terminal-connections-table">${values.map((value, index) =>
+    `<span><strong>${index + 1}:</strong> ${escapeHtml(value.trim() || "–")}</span>`
+  ).join("")}</div>`;
+}
+
+function isTerminalAssigned(device) {
+  if (device.kind !== "terminal") return false;
+  return [device.circuit, device.function, device.note, ...terminalConnectionValues(device)]
+    .some(value => String(value || "").trim().length > 0);
+}
+
+function isNeutralTerminal(device) {
+  if (device.kind !== "terminal") return false;
+  const functionText = String(device.function || "")
+    .trim()
+    .toLocaleLowerCase("de-DE");
+
+  return functionText.includes("nulleiter")
+    || functionText.includes("neutralleiter")
+    || functionText.includes("n-leiter");
+}
+
+function bridgePairKey(a, b) {
+  return [String(a), String(b)].sort().join("::");
+}
+
+function sanitizeBridges() {
+  if (!Array.isArray(state.bridges)) state.bridges = [];
+
+  const devicesById = new Map(state.devices.map(device => [String(device.id), device]));
+  const seen = new Set();
+  const valid = [];
+
+  state.bridges.forEach((bridge, index) => {
+    const aId = String(bridge?.a ?? bridge?.from ?? "");
+    const bId = String(bridge?.b ?? bridge?.to ?? "");
+    const a = devicesById.get(aId);
+    const b = devicesById.get(bId);
+
+    if (!a || !b || a.id === b.id) return;
+    if (a.kind !== "terminal" || b.kind !== "terminal") return;
+    if (Number(a.row) !== Number(b.row)) return;
+
+    const key = bridgePairKey(a.id, b.id);
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    valid.push({
+      id: String(bridge?.id || `bridge-${index}-${a.id}-${b.id}`),
+      a: String(a.id),
+      b: String(b.id)
     });
   });
 
-  blindRows.forEach(e=>{rows+=`<tr><td>X${nr++}</td><td>${esc(e.assignment)}</td><td colspan="2">${esc(e.locations.join(" ↔ "))}</td><td>${esc(e.functions.join(" ↔ "))}</td></tr>`});
-  klemmenList.innerHTML=rows
-    ? `<table>
-        <tr><th>Klemme</th><th>Zuordnung</th><th>Raum</th><th>Dose</th><th>Funktion</th></tr>
-        ${rows}
-       </table>
-       <h3>Gesamt: ${nr-1} Reihenklemmen</h3>`
-    : "<div class='muted'>Keine Leiter erkannt, die tatsächlich bis zum Verteiler geführt werden.</div>";
+  state.bridges = valid;
 }
-function renderMaterial(){let counts={},fxp={},wireCross={},net=0,total=0;current().doses.forEach(d=>cleanDevices(d.devices).forEach(v=>counts[v]=(counts[v]||0)+1));calcAll().forEach(g=>{if(g.doses.length)fxp[g.hose.fxp]=(fxp[g.hose.fxp]||0)+1;g.calc.forEach(w=>{w.filter(x=>!x.includes("Netzwerk")).forEach(x=>{let q=x.includes("2,5")?"2,5":g.hose.cross;wireCross[q]=(wireCross[q]||0)+1;total++});if(w.some(x=>x.includes("Netzwerk")))net++})});materialList.innerHTML=`<h3>Geräte</h3>${Object.entries(counts).map(([k,v])=>`<div>${v} × ${esc(k)}</div>`).join("")||"Keine Geräte"}<h3>FXP</h3>${Object.entries(fxp).map(([k,v])=>`<div>${v} × FXP ${k}</div>`).join("")}<h3>Einzeldrähte</h3>${Object.entries(wireCross).map(([k,v])=>`<div>${v} × ${k} mm²</div>`).join("")}<div>Gesamt: ${total}</div>${net?`<div>${net} × Netzwerkkabel</div>`:""}`}
-function renderGuide(){let msg="Projekt benennen und Raum auswählen.";if(selected.type==="project")msg="Weiter: Raum hinzufügen oder bestehenden Raum links auswählen.";if(selected.type==="room")msg="Weiter: Schlauch hinzufügen oder auswählen.";if(selected.type==="hose")msg="Schlauch speichern oder Dose hinzufügen.";if(selected.type==="dose")msg="Dose bearbeiten und speichern.";guide.innerHTML=msg}
-function renderAll(){let p=current();migrate(p);renderTree();renderEdit();renderCalc();renderGroups();renderKlemmen();renderMaterial();renderGuide();stats.textContent=`Räume: ${p.rooms.length} · Schläuche: ${p.hoses.length} · Dosen: ${p.doses.length}`}
-ensure();renderAll();show("Edit");
-</script></body></html>
+
+function bridgesForDevice(deviceId) {
+  const id = String(deviceId);
+  return state.bridges.filter(bridge => bridge.a === id || bridge.b === id);
+}
+
+function bridgePartnerId(bridge, deviceId) {
+  return bridge.a === String(deviceId) ? bridge.b : bridge.a;
+}
+
+function terminalNumber(device) {
+  if (!device || device.kind !== "terminal") return null;
+  const terminals = [...state.devices]
+    .filter(item => item.kind === "terminal")
+    .sort((a, b) => a.row - b.row || (a.order ?? 0) - (b.order ?? 0));
+  const terminalIndex = terminals.findIndex(item => item.id === device.id);
+  return terminalIndex >= 0 ? terminalIndex + 1 : null;
+}
+
+function terminalDisplayName(device) {
+  if (!device) return "Unbekannte Klemme";
+  const number = terminalNumber(device);
+  const details = [device.circuit, device.function]
+    .map(value => String(value || "").trim())
+    .filter(Boolean)
+    .slice(0, 2);
+  return `Klemme ${number ?? "?"}${details.length ? ` · ${details.join(" · ")}` : ""}`;
+}
+
+function renderBridgeEditor(device) {
+  if (!els.bridgeSection || !els.bridgeTarget || !els.addBridgeBtn || !els.bridgeList) return;
+
+  if (!device || device.kind !== "terminal") {
+    els.bridgeSection.hidden = true;
+    els.bridgeTarget.innerHTML = "";
+    els.bridgeList.innerHTML = "";
+    return;
+  }
+
+  els.bridgeSection.hidden = false;
+  const currentBridges = bridgesForDevice(device.id);
+  const alreadyLinked = new Set(currentBridges.map(bridge => bridgePartnerId(bridge, device.id)));
+  const candidates = getRowDevices(device.row)
+    .filter(item => item.kind === "terminal" && item.id !== device.id && !alreadyLinked.has(item.id));
+
+  if (candidates.length) {
+    els.bridgeTarget.innerHTML = candidates.map(candidate =>
+      `<option value="${escapeHtml(candidate.id)}">${escapeHtml(terminalDisplayName(candidate))}</option>`
+    ).join("");
+    els.bridgeTarget.disabled = false;
+    els.addBridgeBtn.disabled = false;
+  } else {
+    els.bridgeTarget.innerHTML = `<option value="">Keine weitere freie Klemme in dieser Reihe</option>`;
+    els.bridgeTarget.disabled = true;
+    els.addBridgeBtn.disabled = true;
+  }
+
+  if (!currentBridges.length) {
+    els.bridgeList.innerHTML = `<div class="bridge-list-empty">Noch keine Brücke an dieser Klemme.</div>`;
+    return;
+  }
+
+  els.bridgeList.innerHTML = currentBridges.map(bridge => {
+    const partner = state.devices.find(item => item.id === bridgePartnerId(bridge, device.id));
+    return `
+      <div class="bridge-list-item">
+        <span>${escapeHtml(terminalDisplayName(partner))}</span>
+        <button type="button" data-remove-bridge="${escapeHtml(bridge.id)}">Brücke entfernen</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function addBridgeFromEditor() {
+  const source = state.devices.find(item => item.id === els.editId.value);
+  const target = state.devices.find(item => item.id === els.bridgeTarget.value);
+  if (!source || !target) return;
+
+  if (source.kind !== "terminal" || target.kind !== "terminal") {
+    alert("Brücken können nur zwischen Klemmen gesetzt werden.");
+    return;
+  }
+  if (source.row !== target.row) {
+    alert("Eine Brücke kann nur zwischen Klemmen derselben Reihe gesetzt werden.");
+    return;
+  }
+
+  const key = bridgePairKey(source.id, target.id);
+  if (state.bridges.some(bridge => bridgePairKey(bridge.a, bridge.b) === key)) return;
+
+  state.bridges.push({ id: uid(), a: source.id, b: target.id });
+  render();
+  renderBridgeEditor(source);
+}
+
+function removeBridgeById(bridgeId) {
+  const currentDevice = state.devices.find(item => item.id === els.editId.value);
+  state.bridges = state.bridges.filter(bridge => bridge.id !== String(bridgeId));
+  render();
+  renderBridgeEditor(currentDevice);
+}
+
+function renderCabinet() {
+  els.cabinet.innerHTML = "";
+
+  for (let rowIndex = 0; rowIndex < state.cabinet.rows; rowIndex += 1) {
+    const devices = getRowDevices(rowIndex);
+    const used = usedInRow(rowIndex);
+    const free = state.cabinet.tePerRow - used;
+    const capacityUnits = Math.max(1, Math.round(state.cabinet.tePerRow * GRID_UNITS_PER_TE));
+
+    const row = document.createElement("section");
+    row.className = "rail-row";
+
+    const label = document.createElement("div");
+    label.className = "row-label";
+    label.innerHTML = `<strong>Reihe ${rowIndex + 1}</strong><span>${formatTe(state.cabinet.tePerRow)}</span>`;
+
+    const grid = document.createElement("div");
+    grid.className = "rail-grid";
+    grid.dataset.row = String(rowIndex);
+    grid.style.gridTemplateColumns = `repeat(${capacityUnits}, minmax(0, 1fr))`;
+    const tabletMinWidth = tabletRailMinWidthPx();
+    grid.style.minWidth = tabletMinWidth ? `${tabletMinWidth}px` : "";
+    grid.style.backgroundSize = `calc(100% / ${state.cabinet.tePerRow}) 100%, 100% 100%`;
+
+    // Das Verschieben verwendet bewusst Pointer Events statt des nativen
+    // Browser-Drag-and-drop. So lässt sich auch Kachel 5 zuverlässig direkt
+    // mit Kachel 1 tauschen – unabhängig von Abstand, Text oder Schaltflächen.
+
+    if (!devices.length) {
+      const empty = document.createElement("span");
+      empty.className = "empty-rail";
+      empty.textContent = "Geräte hier ablegen";
+      grid.appendChild(empty);
+    }
+
+    const devicePositions = new Map();
+    let positionUnits = 0;
+
+    devices.forEach(device => {
+      const spanUnits = Math.max(1, Math.round(device.widthTe * GRID_UNITS_PER_TE));
+      devicePositions.set(device.id, {
+        start: positionUnits,
+        span: spanUnits,
+        center: positionUnits + spanUnits / 2
+      });
+      positionUnits += spanUnits;
+
+      const card = document.createElement("article");
+      const isNarrow = device.widthTe < 0.75;
+      const hasBridge = bridgesForDevice(device.id).length > 0;
+      const terminalStateClass = device.kind === "terminal"
+        ? (isNeutralTerminal(device)
+          ? " is-neutral"
+          : (isTerminalAssigned(device) ? " is-assigned" : " is-free"))
+        : "";
+      card.className = `device${isNarrow ? " is-narrow" : ""}${terminalStateClass}${hasBridge ? " has-bridge" : ""}`;
+      card.dataset.id = device.id;
+      card.dataset.kind = device.kind;
+      card.draggable = false;
+      card.style.gridColumn = `span ${spanUnits}`;
+
+      const linkedShelly = assignedShelly(device);
+      if (device.kind === "shelly") {
+        applyAssignmentColor(card, device.assignmentColor);
+      } else if (linkedShelly) {
+        applyAssignmentColor(card, linkedShelly.assignmentColor);
+        card.dataset.assignedShelly = linkedShelly.id;
+      }
+
+      const bridgeTitles = bridgesForDevice(device.id).map((bridge, index) => {
+        const partner = state.devices.find(item => item.id === bridgePartnerId(bridge, device.id));
+        const number = state.bridges.findIndex(item => item.id === bridge.id) + 1;
+        return `Brücke B${number}: ${terminalDisplayName(partner)}`;
+      });
+
+      card.title = [
+        device.label,
+        `Breite: ${formatTe(device.widthTe)}`,
+        device.circuit && `Stromkreis: ${device.circuit}`,
+        device.function && `Funktion: ${device.function}`,
+        device.kind === "terminal"
+          ? (terminalConnectionsSummary(device) && `Anschlüsse: ${terminalConnectionsSummary(device)}`)
+          : (device.connected && `Angeschlossen: ${device.connected}`),
+        device.note && `Notiz: ${device.note}`,
+        linkedShelly && `Zuordnung: ${shellyDisplayName(linkedShelly)}`,
+        device.kind === "shelly" && `Zuordnungsfarbe: ${normalizeHexColor(device.assignmentColor).toUpperCase()}`,
+        ...bridgeTitles
+      ].filter(Boolean).join("\n");
+
+      const tileTitle = device.kind === "terminal"
+        ? String(terminalNumber(device) ?? "?")
+        : (device.kind === "shelly"
+          ? `Shelly ${shellyNumber(device) ?? "?"}`
+          : (isNarrow ? "K" : device.label));
+      const tileMeta = device.kind === "shelly"
+        ? (device.circuit || (device.label.toLowerCase() !== "shelly" ? device.label : formatTe(device.widthTe)))
+        : (device.circuit || formatTe(device.widthTe));
+
+      card.innerHTML = `
+        <strong class="device-title">${escapeHtml(tileTitle)}</strong>
+        <span class="device-meta">${escapeHtml(tileMeta)}</span>
+        <div class="device-actions">
+          <button type="button" data-action="edit">Bearbeiten</button>
+          <button type="button" data-action="delete">Löschen</button>
+        </div>
+      `;
+
+      card.addEventListener("pointerdown", event => beginPointerDrag(event, card, device.id));
+      card.addEventListener("pointermove", updatePointerDrag);
+      card.addEventListener("pointerup", finishPointerDrag);
+      card.addEventListener("pointercancel", cancelPointerDrag);
+
+      if (isNarrow) {
+        card.addEventListener("click", () => {
+          if (Date.now() < suppressDeviceClickUntil) return;
+          openEdit(device.id);
+        });
+      }
+
+      card.querySelector('[data-action="edit"]').addEventListener("click", event => {
+        event.stopPropagation();
+        openEdit(device.id);
+      });
+      card.querySelector('[data-action="delete"]').addEventListener("click", event => {
+        event.stopPropagation();
+        deleteDevice(device.id);
+      });
+
+      grid.appendChild(card);
+    });
+
+    // Orange Brückenlinie zwischen den Mittelpunkten der beiden Klemmen.
+    state.bridges
+      .filter(bridge => devicePositions.has(bridge.a) && devicePositions.has(bridge.b))
+      .forEach(bridge => {
+        const a = devicePositions.get(bridge.a);
+        const b = devicePositions.get(bridge.b);
+        const leftUnits = Math.min(a.center, b.center);
+        const rightUnits = Math.max(a.center, b.center);
+        const leftPercent = (leftUnits / capacityUnits) * 100;
+        const widthPercent = Math.max(((rightUnits - leftUnits) / capacityUnits) * 100, 0.35);
+        const aDevice = state.devices.find(item => item.id === bridge.a);
+        const bDevice = state.devices.find(item => item.id === bridge.b);
+
+        const line = document.createElement("div");
+        line.className = "terminal-bridge";
+        line.style.left = `${leftPercent}%`;
+        line.style.width = `${widthPercent}%`;
+        line.setAttribute("aria-hidden", "true");
+        line.title = `${terminalDisplayName(aDevice)} ↔ ${terminalDisplayName(bDevice)}`;
+        grid.appendChild(line);
+      });
+
+    const status = document.createElement("div");
+    status.className = "row-status";
+    status.innerHTML = `
+      <strong>${formatTe(used)} belegt</strong>
+      <span>${free >= -0.000001 ? `${formatTe(Math.max(0, free))} frei` : `${formatTe(Math.abs(free))} zu viel`}</span>
+    `;
+
+    row.append(label, grid, status);
+    els.cabinet.appendChild(row);
+  }
+}
+
+const BREAKER_MATERIAL_LABELS = new Map([
+  ["c13-1n", "Automat C13 1+N"],
+  ["c16-1n", "Automat C16 1+N"],
+  ["c13", "Automat C13"],
+  ["c16", "Automat C16"],
+  ["c16-3p", "Automat C16 3-polig"]
+]);
+
+
+function inferBreakerMaterialKey(device) {
+  const templateId = String(device.templateId || "").trim().toLowerCase();
+  if (BREAKER_MATERIAL_LABELS.has(templateId)) return templateId;
+
+  const text = `${templateId} ${device.label || ""}`
+    .toLocaleLowerCase("de-DE")
+    .replace(/\s+/g, " ");
+
+  if (/c16.*(3\s*-?\s*pol|dreipol|3p)/.test(text)) return "c16-3p";
+  if (/c13.*(1\s*\+\s*n|1n)/.test(text)) return "c13-1n";
+  if (/c16.*(1\s*\+\s*n|1n)/.test(text)) return "c16-1n";
+  if (/c13/.test(text)) return "c13";
+  if (/c16/.test(text)) return "c16";
+  return null;
+}
+
+function materialLabelForOtherDevice(device) {
+  const templateId = String(device.templateId || "").trim().toLowerCase();
+  const kind = String(device.kind || "").trim().toLowerCase();
+  const labels = {
+    fi: "FI / RCD",
+    shelly: "Shelly",
+    main: "Hauptschalter",
+    surge: "Überspannungsschutz",
+    contactor: "Schütz",
+    reserve: "Reserve"
+  };
+
+  return labels[templateId]
+    || labels[kind]
+    || String(device.label || "Eigenes Gerät").trim()
+    || "Eigenes Gerät";
+}
+
+function materialItemHtml({ label, count, detail = "", dotClass = "other" }) {
+  return `
+    <li class="material-item">
+      <span class="material-dot ${dotClass}" aria-hidden="true"></span>
+      <span class="material-item-text">
+        <strong title="${escapeHtml(label)}">${escapeHtml(label)}</strong>
+        ${detail ? `<small>${escapeHtml(detail)}</small>` : ""}
+      </span>
+      <span class="material-count">${count}</span>
+    </li>
+  `;
+}
+
+function materialGroupHtml(title, entries) {
+  const total = entries.reduce((sum, entry) => sum + entry.count, 0);
+  return `
+    <section class="material-group">
+      <div class="material-group-heading">
+        <h3>${escapeHtml(title)}</h3>
+        <strong aria-label="${total} Stück">${total}</strong>
+      </div>
+      ${entries.length
+        ? `<ul class="material-items">${entries.map(materialItemHtml).join("")}</ul>`
+        : `<div class="material-empty">Noch keine Einträge</div>`}
+    </section>
+  `;
+}
+
+function renderMaterialList() {
+  if (!els.materialListContent || !els.materialTotal) return;
+
+  const terminals = state.devices.filter(device => device.kind === "terminal");
+  const neutralTerminals = terminals.filter(isNeutralTerminal);
+  const standardTerminals = terminals.filter(device => !isNeutralTerminal(device));
+  const assignedStandardTerminals = standardTerminals.filter(isTerminalAssigned).length;
+  const freeStandardTerminals = standardTerminals.length - assignedStandardTerminals;
+
+  const terminalEntries = [
+    {
+      label: "Standardklemmen",
+      count: standardTerminals.length,
+      detail: `${freeStandardTerminals} frei · ${assignedStandardTerminals} belegt`,
+      dotClass: "standard-terminal"
+    },
+    {
+      label: "N-Klemmen (blau)",
+      count: neutralTerminals.length,
+      detail: "Aufgabe/Funktion: Nulleiter",
+      dotClass: "neutral-terminal"
+    }
+  ];
+
+  const breakerCounts = new Map();
+  const unknownBreakers = new Map();
+  state.devices
+    .filter(device => device.kind === "ls")
+    .forEach(device => {
+      const key = inferBreakerMaterialKey(device);
+      if (key) {
+        breakerCounts.set(key, (breakerCounts.get(key) || 0) + 1);
+      } else {
+        const label = String(device.label || "Automat").trim() || "Automat";
+        unknownBreakers.set(label, (unknownBreakers.get(label) || 0) + 1);
+      }
+    });
+
+  const breakerEntries = [...BREAKER_MATERIAL_LABELS.entries()]
+    .filter(([key]) => (breakerCounts.get(key) || 0) > 0)
+    .map(([key, label]) => ({
+      label,
+      count: breakerCounts.get(key),
+      dotClass: "breaker"
+    }));
+
+  [...unknownBreakers.entries()]
+    .sort(([a], [b]) => a.localeCompare(b, "de"))
+    .forEach(([label, count]) => {
+      breakerEntries.push({ label, count, dotClass: "breaker" });
+    });
+
+  const otherCounts = new Map();
+  state.devices
+    .filter(device => device.kind !== "terminal" && device.kind !== "ls")
+    .forEach(device => {
+      const label = materialLabelForOtherDevice(device);
+      otherCounts.set(label, (otherCounts.get(label) || 0) + 1);
+    });
+
+  const otherEntries = [...otherCounts.entries()]
+    .sort(([a], [b]) => a.localeCompare(b, "de"))
+    .map(([label, count]) => ({ label, count, dotClass: "other" }));
+
+  const groups = [
+    materialGroupHtml("Klemmen", terminalEntries),
+    materialGroupHtml("Automaten", breakerEntries),
+    materialGroupHtml("Weitere Geräte", otherEntries)
+  ];
+
+  if (state.bridges.length) {
+    groups.push(materialGroupHtml("Brücken", [{
+      label: "Klemmenbrücken",
+      count: state.bridges.length,
+      detail: "elektrische Verbindungen zwischen Klemmen",
+      dotClass: "bridge"
+    }]));
+  }
+
+  els.materialTotal.textContent = String(state.devices.length);
+  els.materialListContent.innerHTML = groups.join("");
+}
+
+function renderTable() {
+  const term = els.searchInput.value.trim().toLowerCase();
+  const rows = [...state.devices]
+    .sort((a, b) => a.row - b.row || (a.order ?? 0) - (b.order ?? 0))
+    .filter(device => {
+      if (!term) return true;
+      return [
+        device.label,
+        device.circuit,
+        device.function,
+        device.kind === "terminal" ? terminalConnectionsSummary(device) : device.connected,
+        device.note,
+        assignedShelly(device) ? shellyDisplayName(assignedShelly(device)) : "",
+        formatTe(device.widthTe),
+        `reihe ${device.row + 1}`
+      ].join(" ").toLowerCase().includes(term);
+    });
+
+  els.deviceTableBody.innerHTML = "";
+
+  if (!rows.length) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="7"><div class="empty-state"><strong>Keine passenden Geräte.</strong><span>Geräte hinzufügen oder Suche ändern.</span></div></td>`;
+    els.deviceTableBody.appendChild(tr);
+    return;
+  }
+
+  rows.forEach(device => {
+    const tr = document.createElement("tr");
+    const linkedShelly = assignedShelly(device);
+    const deviceDisplayName = device.kind === "terminal"
+      ? `Klemme ${terminalNumber(device) ?? "?"} · ${device.label}`
+      : (device.kind === "shelly"
+        ? shellyDisplayName(device)
+        : device.label);
+    const assignmentLine = linkedShelly
+      ? `<br><small>↳ ${escapeHtml(shellyDisplayName(linkedShelly))}</small>`
+      : "";
+    tr.innerHTML = `
+      <td>${device.row + 1}</td>
+      <td>${escapeHtml(device.circuit || "–")}</td>
+      <td><strong>${escapeHtml(deviceDisplayName)}</strong>${assignmentLine}${device.note ? `<br><small>${escapeHtml(device.note)}</small>` : ""}</td>
+      <td>${formatTe(device.widthTe)}</td>
+      <td>${escapeHtml(device.function || "–")}</td>
+      <td>${device.kind === "terminal" ? terminalConnectionsTableHtml(device) : escapeHtml(device.connected || "–")}</td>
+      <td><button type="button" class="table-action" data-edit="${device.id}">Bearbeiten</button></td>
+    `;
+    tr.querySelector("[data-edit]").addEventListener("click", () => openEdit(device.id));
+    els.deviceTableBody.appendChild(tr);
+  });
+}
+
+function addDevice() {
+  const widthTe = roundTe(els.deviceWidth.value);
+  const requestedRow = Number(els.targetRow.value);
+
+  if (!els.deviceLabel.value.trim()) {
+    alert("Bitte eine Gerätebezeichnung eingeben.");
+    return;
+  }
+
+  if (!Number.isFinite(widthTe) || widthTe < 0.01) {
+    alert("Bitte eine gültige Gerätebreite in TE eingeben.");
+    return;
+  }
+
+  if (widthTe > state.cabinet.tePerRow) {
+    alert(`Das Gerät benötigt ${formatTe(widthTe)}, eine Reihe hat aber nur ${formatTe(state.cabinet.tePerRow)}.`);
+    return;
+  }
+
+  const row = findAvailableRow(requestedRow, widthTe);
+  if (row === -1) {
+    alert(`Ab Reihe ${requestedRow + 1} ist nicht mehr genug Platz für ${formatTe(widthTe)}. Bitte Platz schaffen oder den Verteiler vergrößern.`);
+    return;
+  }
+
+  const option = els.deviceType.selectedOptions[0];
+  const rowDevices = getRowDevices(row);
+  state.devices.push({
+    id: uid(),
+    templateId: els.deviceType.value,
+    kind: option.dataset.kind || els.deviceType.value,
+    label: els.deviceLabel.value.trim(),
+    widthTe,
+    row,
+    order: rowDevices.length,
+    circuit: els.circuitNumber.value.trim(),
+    function: els.deviceFunction.value.trim(),
+    connected: els.connectedLoad.value.trim(),
+    terminalConnections: els.deviceType.selectedOptions[0]?.dataset.kind === "terminal"
+      ? [els.connectedLoad.value.trim(), "", ""]
+      : [],
+    note: els.deviceNote.value.trim(),
+    assignmentColor: (option.dataset.kind || els.deviceType.value) === "shelly" ? DEFAULT_SHELLY_COLOR : "",
+    shellyId: ""
+  });
+
+  els.targetRow.value = String(row);
+  els.circuitNumber.value = "";
+  els.deviceFunction.value = "";
+  els.connectedLoad.value = "";
+  els.deviceNote.value = "";
+
+  const originalText = els.addDeviceBtn.textContent;
+  els.addDeviceBtn.textContent = row === requestedRow
+    ? `In Reihe ${row + 1} eingeplant`
+    : `Automatisch in Reihe ${row + 1} eingeplant`;
+  setTimeout(() => {
+    els.addDeviceBtn.textContent = originalText;
+  }, 1800);
+
+  render();
+}
+
+function moveDeviceToRow(id, targetRow) {
+  const device = state.devices.find(item => item.id === id);
+  if (!device) return;
+
+  if (device.row === targetRow) return;
+
+  const originalRow = device.row;
+  const row = findAvailableRow(targetRow, device.widthTe, device.id);
+  if (row === -1) {
+    alert(`Ab Reihe ${targetRow + 1} ist nicht genug Platz für ${formatTe(device.widthTe)}. Das Gerät bleibt an seiner bisherigen Position.`);
+    return;
+  }
+
+  const oldRowDevices = getRowDevices(originalRow).filter(item => item.id !== device.id);
+  const newRowDevices = getRowDevices(row).filter(item => item.id !== device.id);
+  newRowDevices.push(device);
+
+  reindexRow(originalRow, oldRowDevices);
+  reindexRow(row, newRowDevices);
+  render();
+}
+
+function swapDevices(draggedId, targetId) {
+  if (!draggedId || !targetId || draggedId === targetId) return;
+
+  const dragged = state.devices.find(item => item.id === draggedId);
+  const target = state.devices.find(item => item.id === targetId);
+  if (!dragged || !target) return;
+
+  const draggedRow = dragged.row;
+  const targetRow = target.row;
+  const draggedRowDevices = getRowDevices(draggedRow);
+  const targetRowDevices = draggedRow === targetRow
+    ? draggedRowDevices
+    : getRowDevices(targetRow);
+  const draggedIndex = draggedRowDevices.findIndex(item => item.id === draggedId);
+  const targetIndex = targetRowDevices.findIndex(item => item.id === targetId);
+
+  if (draggedIndex < 0 || targetIndex < 0) return;
+
+  if (draggedRow === targetRow) {
+    const ordered = [...draggedRowDevices];
+    [ordered[draggedIndex], ordered[targetIndex]] = [ordered[targetIndex], ordered[draggedIndex]];
+    reindexRow(draggedRow, ordered);
+    render();
+    return;
+  }
+
+  const newUsedDraggedRow = usedInRow(draggedRow, dragged.id) + Number(target.widthTe);
+  const newUsedTargetRow = usedInRow(targetRow, target.id) + Number(dragged.widthTe);
+
+  if (newUsedDraggedRow > state.cabinet.tePerRow + 0.000001 || newUsedTargetRow > state.cabinet.tePerRow + 0.000001) {
+    const details = [];
+    if (newUsedDraggedRow > state.cabinet.tePerRow) {
+      details.push(`Reihe ${draggedRow + 1} um ${formatTe(newUsedDraggedRow - state.cabinet.tePerRow)}`);
+    }
+    if (newUsedTargetRow > state.cabinet.tePerRow) {
+      details.push(`Reihe ${targetRow + 1} um ${formatTe(newUsedTargetRow - state.cabinet.tePerRow)}`);
+    }
+    alert(`Die Kacheln können nicht getauscht werden. Danach wäre ${details.join(" und ")} überbelegt.`);
+    return;
+  }
+
+  const newDraggedRowDevices = [...draggedRowDevices];
+  const newTargetRowDevices = [...targetRowDevices];
+  newDraggedRowDevices[draggedIndex] = target;
+  newTargetRowDevices[targetIndex] = dragged;
+
+  reindexRow(draggedRow, newDraggedRowDevices);
+  reindexRow(targetRow, newTargetRowDevices);
+  render();
+}
+
+function normalizeOrders() {
+  for (let row = 0; row < state.cabinet.rows; row += 1) {
+    getRowDevices(row).forEach((device, index) => {
+      device.order = index;
+    });
+  }
+}
+
+function deleteDevice(id, closeEditDialog = false) {
+  const device = state.devices.find(item => item.id === id);
+  if (!device) return false;
+  if (!confirm(`„${device.label}“ wirklich löschen?`)) return false;
+
+  state.devices = state.devices.filter(item => item.id !== id);
+  if (device.kind === "shelly") {
+    state.devices.forEach(item => {
+      if (item.kind === "terminal" && item.shellyId === id) item.shellyId = "";
+    });
+  }
+  normalizeOrders();
+
+  if (closeEditDialog && els.editDialog.open) {
+    editPlacementSnapshot = null;
+    els.editDialog.close("deleted");
+  }
+
+  render();
+  return true;
+}
+
+function deleteEditedDevice() {
+  const id = els.editId.value;
+  if (!id) return;
+  deleteDevice(id, true);
+}
+
+function capturePlacementSnapshot() {
+  return state.devices.map(device => ({
+    id: device.id,
+    row: Number(device.row),
+    order: Number(device.order ?? 0)
+  }));
+}
+
+function restorePlacementSnapshot(snapshot) {
+  if (!Array.isArray(snapshot)) return false;
+
+  const byId = new Map(snapshot.map(item => [item.id, item]));
+  let changed = false;
+
+  state.devices.forEach(device => {
+    const saved = byId.get(device.id);
+    if (!saved) return;
+
+    if (Number(device.row) !== saved.row || Number(device.order ?? 0) !== saved.order) {
+      device.row = saved.row;
+      device.order = saved.order;
+      changed = true;
+    }
+  });
+
+  return changed;
+}
+
+function closeEditWithoutSaving(event) {
+  event?.preventDefault?.();
+  event?.stopPropagation?.();
+
+  const placementChanged = restorePlacementSnapshot(editPlacementSnapshot);
+  editPlacementSnapshot = null;
+
+  if (els.editDialog.open) {
+    els.editDialog.close("cancel");
+  }
+
+  // Normalerweise ist kein Rendern nötig. Falls irgendein Browserereignis die
+  // Platzierung doch verändert hat, wird exakt die zuvor sichtbare Reihenfolge
+  // wiederhergestellt.
+  if (placementChanged) render();
+}
+
+function openEdit(id) {
+  const device = state.devices.find(item => item.id === id);
+  if (!device) return;
+
+  editPlacementSnapshot = capturePlacementSnapshot();
+
+  if (device.kind === "terminal") {
+    const number = terminalNumber(device) ?? "?";
+    if (els.editDialogTitle) els.editDialogTitle.textContent = `Klemme ${number} bearbeiten`;
+    if (els.editDevicePosition) {
+      els.editDevicePosition.hidden = false;
+      els.editDevicePosition.innerHTML = `Klemme <strong>${number}</strong> · Reihe <strong>${device.row + 1}</strong>`;
+    }
+  } else if (device.kind === "shelly") {
+    const number = shellyNumber(device) ?? "?";
+    if (els.editDialogTitle) els.editDialogTitle.textContent = `Shelly ${number} bearbeiten`;
+    if (els.editDevicePosition) {
+      els.editDevicePosition.hidden = false;
+      els.editDevicePosition.innerHTML = `Reihe <strong>${device.row + 1}</strong> · Shelly <strong>${number}</strong>`;
+    }
+  } else {
+    if (els.editDialogTitle) els.editDialogTitle.textContent = "Gerät bearbeiten";
+    if (els.editDevicePosition) {
+      els.editDevicePosition.hidden = true;
+      els.editDevicePosition.textContent = "";
+    }
+  }
+
+  els.editId.value = device.id;
+  els.editLabel.value = device.label;
+  els.editWidth.value = roundTe(device.widthTe);
+  els.editRow.value = device.row;
+  els.editCircuit.value = device.circuit || "";
+  els.editFunction.value = device.function || "";
+
+  const isTerminal = device.kind === "terminal";
+  if (els.genericConnectedSection) els.genericConnectedSection.hidden = isTerminal;
+  if (els.terminalConnectionsSection) els.terminalConnectionsSection.hidden = !isTerminal;
+  if (isTerminal) {
+    const connections = terminalConnectionValues(device);
+    els.editTerminalConnection1.value = connections[0];
+    els.editTerminalConnection2.value = connections[1];
+    els.editTerminalConnection3.value = connections[2];
+    els.editConnected.value = "";
+  } else {
+    els.editConnected.value = device.connected || "";
+    els.editTerminalConnection1.value = "";
+    els.editTerminalConnection2.value = "";
+    els.editTerminalConnection3.value = "";
+  }
+
+  els.editNote.value = device.note || "";
+  configureAssignmentEditor(device);
+  renderBridgeEditor(device);
+
+  els.editDialog.showModal();
+}
+
+function saveEdit(event) {
+  event.preventDefault();
+
+  // Nur der ausdrücklich angeklickte Speichern-Button darf Änderungen
+  // übernehmen. X, Abbrechen und Escape laufen über einen eigenen Handler.
+  if (event.submitter && event.submitter !== els.saveEditBtn) {
+    closeEditWithoutSaving(event);
+    return;
+  }
+
+  const device = state.devices.find(item => item.id === els.editId.value);
+  if (!device) return;
+
+  const widthTe = roundTe(els.editWidth.value);
+  if (!els.editLabel.value.trim() || !Number.isFinite(widthTe) || widthTe < 0.01) {
+    alert("Bitte Bezeichnung und gültige Breite in TE eingeben.");
+    return;
+  }
+
+  const originalRow = Number(device.row);
+  const originalRowOrder = getRowDevices(originalRow).map(item => item.id);
+  const requestedRow = Number(els.editRow.value);
+
+  if (widthTe > state.cabinet.tePerRow) {
+    alert(`Das Gerät benötigt ${formatTe(widthTe)}, eine Reihe hat aber nur ${formatTe(state.cabinet.tePerRow)}.`);
+    return;
+  }
+
+  // Bei gleicher Reihe wird ausschließlich geprüft, ob die neue Breite passt.
+  // Die Position wird dabei niemals neu berechnet oder normalisiert.
+  if (requestedRow === originalRow) {
+    const usedWithoutDevice = usedInRow(originalRow, device.id);
+    if (usedWithoutDevice + widthTe > state.cabinet.tePerRow + 0.000001) {
+      alert(`In Reihe ${originalRow + 1} ist nicht genug Platz für ${formatTe(widthTe)}.`);
+      return;
+    }
+
+    device.label = els.editLabel.value.trim();
+    device.widthTe = widthTe;
+    device.circuit = els.editCircuit.value.trim();
+    device.function = els.editFunction.value.trim();
+    if (device.kind === "terminal") {
+      device.terminalConnections = [
+        els.editTerminalConnection1.value.trim(),
+        els.editTerminalConnection2.value.trim(),
+        els.editTerminalConnection3.value.trim()
+      ];
+      syncTerminalConnected(device);
+    } else {
+      device.connected = els.editConnected.value.trim();
+    }
+    device.note = els.editNote.value.trim();
+    applyEditAssignmentFields(device);
+    device.row = originalRow;
+    restoreExactRowOrder(originalRow, originalRowOrder);
+
+    editPlacementSnapshot = null;
+    els.editDialog.close("saved");
+    render();
+    return;
+  }
+
+  const row = findAvailableRow(requestedRow, widthTe, device.id);
+  if (row === -1) {
+    alert(`Ab Reihe ${requestedRow + 1} ist nicht genug Platz für ${formatTe(widthTe)}.`);
+    return;
+  }
+
+  const oldRowDevices = getRowDevices(originalRow).filter(item => item.id !== device.id);
+  const newRowDevices = getRowDevices(row).filter(item => item.id !== device.id);
+
+  device.label = els.editLabel.value.trim();
+  device.widthTe = widthTe;
+  device.circuit = els.editCircuit.value.trim();
+  device.function = els.editFunction.value.trim();
+  if (device.kind === "terminal") {
+    device.terminalConnections = [
+      els.editTerminalConnection1.value.trim(),
+      els.editTerminalConnection2.value.trim(),
+      els.editTerminalConnection3.value.trim()
+    ];
+    syncTerminalConnected(device);
+  } else {
+    device.connected = els.editConnected.value.trim();
+  }
+  device.note = els.editNote.value.trim();
+  applyEditAssignmentFields(device);
+  newRowDevices.push(device);
+
+  reindexRow(originalRow, oldRowDevices);
+  reindexRow(row, newRowDevices);
+  editPlacementSnapshot = null;
+  els.editDialog.close("saved");
+  render();
+}
+
+function applyCabinet() {
+  const rows = Math.max(1, Math.min(20, Number(els.rowCount.value)));
+  const tePerRow = normalizeCabinetTe(els.tePerRow.value);
+
+  if (!Number.isFinite(rows) || !Number.isFinite(tePerRow) || tePerRow < 1) {
+    alert("Bitte gültige Werte für Reihen und TE je Reihe eingeben.");
+    return;
+  }
+
+  const affected = state.devices.filter(device => device.row >= rows);
+  if (affected.length) {
+    const proceed = confirm(
+      `${affected.length} Gerät(e) liegen in Reihen, die entfernt würden. Diese Geräte werden ab der letzten verbleibenden Reihe neu eingeplant.`
+    );
+    if (!proceed) return;
+  }
+
+  state.cabinet = {
+    name: els.cabinetName.value.trim() || "Unbenannter Verteiler",
+    rows,
+    tePerRow
+  };
+
+  affected.forEach(device => {
+    const targetRow = findAvailableRow(Math.max(0, rows - 1), device.widthTe, device.id);
+    device.row = targetRow >= 0 ? targetRow : rows - 1;
+  });
+
+  normalizeOrders();
+  render();
+}
+
+function applyPreset() {
+  const value = els.cabinetPreset.value;
+  if (value === "custom") return;
+
+  const [rows, te] = value.split("x").map(Number);
+  els.rowCount.value = rows;
+  els.tePerRow.value = te;
+}
+
+function syncDeviceTemplate() {
+  const option = els.deviceType.selectedOptions[0];
+  els.deviceLabel.value = option.dataset.label || "";
+  els.deviceWidth.value = option.dataset.width || "1";
+
+  if (els.deviceType.value === "custom") {
+    els.deviceLabel.select();
+  }
+}
+
+function saveToLocalStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    // Manche eingebetteten Vorschauen sperren localStorage. Der Planer soll
+    // trotzdem vollständig bedienbar bleiben.
+    console.warn("Plan konnte in dieser Vorschau nicht lokal gespeichert werden.", error);
+  }
+}
+
+function isPhoenixPt25Twin(device) {
+  const templateId = String(device.templateId || "").toLowerCase();
+  const label = String(device.label || "").toLowerCase();
+  return templateId === "phoenix-pt25-twin"
+    || (label.includes("phoenix") && label.includes("pt 2,5") && label.includes("twin"));
+}
+
+function normalizeImportedDevice(device, index) {
+  const templateId = String(device.templateId || "");
+  let kind = String(device.kind || "custom");
+  const label = String(device.label || "Gerät");
+
+  let widthTe;
+  if (Number.isFinite(Number(device.widthTe))) {
+    widthTe = roundTe(device.widthTe);
+  } else if (Number.isFinite(Number(device.widthMm))) {
+    widthTe = roundTe(Number(device.widthMm) / MM_PER_TE);
+  } else {
+    widthTe = roundTe(Number(device.width) || 1);
+  }
+
+  // Alte fehlerhafte Phoenix-Einträge werden zuverlässig auf 0,28 TE gesetzt,
+  // unabhängig davon, ob zuvor 5 TE oder 5 mm gespeichert waren.
+  if (isPhoenixPt25Twin({ templateId, kind, label })) {
+    widthTe = PHOENIX_PT25_TWIN_TE;
+    kind = "terminal";
+  }
+
+  return {
+    id: String(device.id || uid()),
+    templateId,
+    kind,
+    label,
+    widthTe: Math.max(0.01, widthTe),
+    row: Math.max(0, Math.min(state.cabinet.rows - 1, Number(device.row) || 0)),
+    order: Number(device.order ?? index),
+    circuit: String(device.circuit || ""),
+    function: String(device.function || ""),
+    connected: String(device.connected || ""),
+    terminalConnections: kind === "terminal"
+      ? (() => {
+          const values = Array.isArray(device.terminalConnections)
+            ? device.terminalConnections.slice(0, 3).map(value => String(value || ""))
+            : [];
+          while (values.length < 3) values.push("");
+          if (!values.some(value => value.trim()) && String(device.connected || "").trim()) {
+            values[0] = String(device.connected || "").trim();
+          }
+          return values;
+        })()
+      : [],
+    note: String(device.note || ""),
+    assignmentColor: kind === "shelly"
+      ? normalizeHexColor(device.assignmentColor || device.groupColor || device.color || DEFAULT_SHELLY_COLOR)
+      : "",
+    shellyId: kind === "terminal"
+      ? String(device.shellyId || device.assignedShellyId || "")
+      : ""
+  };
+}
+
+function loadFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+      || LEGACY_STORAGE_KEYS.map(key => localStorage.getItem(key)).find(Boolean);
+    if (!raw) return;
+
+    const data = JSON.parse(raw);
+    if (!data?.cabinet || !Array.isArray(data?.devices)) return;
+
+    state.cabinet = {
+      name: String(data.cabinet.name || "Unterverteilung"),
+      rows: Math.max(1, Number(data.cabinet.rows) || 5),
+      tePerRow: normalizeCabinetTe(data.cabinet.tePerRow || 12)
+    };
+
+    state.devices = data.devices.map(normalizeImportedDevice);
+    state.devices.forEach(syncTerminalConnected);
+    state.bridges = Array.isArray(data.bridges)
+      ? data.bridges.map((bridge, index) => ({
+          id: String(bridge?.id || `bridge-import-${index}`),
+          a: String(bridge?.a ?? bridge?.from ?? ""),
+          b: String(bridge?.b ?? bridge?.to ?? "")
+        }))
+      : [];
+    normalizeOrders();
+    sanitizeBridges();
+
+    els.rowCount.value = state.cabinet.rows;
+    els.tePerRow.value = state.cabinet.tePerRow;
+    els.cabinetName.value = state.cabinet.name;
+  } catch (error) {
+    console.warn("Gespeicherter Plan konnte nicht geladen werden.", error);
+  }
+}
+
+function exportJson() {
+  const payload = JSON.stringify({
+    app: "Schaltschrank-Planer",
+    version: APP_VERSION,
+    measurement: "TE",
+    exportedAt: new Date().toISOString(),
+    ...state
+  }, null, 2);
+
+  const blob = new Blob([payload], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const safeName = state.cabinet.name
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]+/gi, "-")
+    .replace(/^-|-$/g, "") || "verteiler";
+
+  link.href = url;
+  link.download = `${safeName}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+async function importJson(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data.cabinet || !Array.isArray(data.devices)) {
+      throw new Error("Ungültiges Dateiformat");
+    }
+
+    state.cabinet = {
+      name: String(data.cabinet.name || "Importierter Verteiler"),
+      rows: Math.max(1, Number(data.cabinet.rows) || 1),
+      tePerRow: normalizeCabinetTe(data.cabinet.tePerRow || 12)
+    };
+
+    state.devices = data.devices.map(normalizeImportedDevice);
+    state.devices.forEach(syncTerminalConnected);
+    state.bridges = Array.isArray(data.bridges)
+      ? data.bridges.map((bridge, index) => ({
+          id: String(bridge?.id || `bridge-import-${index}`),
+          a: String(bridge?.a ?? bridge?.from ?? ""),
+          b: String(bridge?.b ?? bridge?.to ?? "")
+        }))
+      : [];
+    normalizeOrders();
+    sanitizeBridges();
+
+    els.rowCount.value = state.cabinet.rows;
+    els.tePerRow.value = state.cabinet.tePerRow;
+    els.cabinetName.value = state.cabinet.name;
+    els.cabinetPreset.value = "custom";
+    render();
+  } catch (error) {
+    alert("Die JSON-Datei konnte nicht importiert werden.");
+    console.error(error);
+  } finally {
+    els.importInput.value = "";
+  }
+}
+
+function clearPlan() {
+  if (!confirm("Alle eingeplanten Geräte löschen?")) return;
+  state.devices = [];
+  state.bridges = [];
+  render();
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[char]));
+}
+
+els.cabinetPreset.addEventListener("change", applyPreset);
+els.applyCabinetBtn.addEventListener("click", applyCabinet);
+els.deviceType.addEventListener("change", syncDeviceTemplate);
+els.addDeviceBtn.addEventListener("click", addDevice);
+els.searchInput.addEventListener("input", renderTable);
+els.saveBtn.addEventListener("click", () => {
+  saveToLocalStorage();
+  const oldText = els.saveBtn.textContent;
+  els.saveBtn.textContent = "Gespeichert";
+  setTimeout(() => {
+    els.saveBtn.textContent = oldText;
+  }, 1200);
+});
+els.printBtn.addEventListener("click", () => {
+  const originalTitle = document.title;
+  const printName = state.cabinet.name?.trim() || "Verteiler";
+  document.title = `${printName} - Schaltschrankplan`;
+
+  const restoreTitle = () => {
+    document.title = originalTitle;
+  };
+
+  window.addEventListener("afterprint", restoreTitle, { once: true });
+  window.print();
+  setTimeout(restoreTitle, 2000);
+});
+els.exportBtn.addEventListener("click", exportJson);
+els.importInput.addEventListener("change", event => {
+  const file = event.target.files?.[0];
+  if (file) importJson(file);
+});
+els.clearBtn.addEventListener("click", clearPlan);
+els.editForm.addEventListener("submit", saveEdit);
+els.editShellyColor?.addEventListener("input", () => {
+  setShellyEditorColor(els.editShellyColor.value);
+});
+els.shellyColorPalette?.addEventListener("click", event => {
+  const button = event.target.closest("[data-shelly-color]");
+  if (!button) return;
+  setShellyEditorColor(button.dataset.shellyColor);
+});
+els.editShellyAssignment?.addEventListener("change", updateTerminalShellyPreview);
+els.addBridgeBtn?.addEventListener("click", addBridgeFromEditor);
+els.bridgeList?.addEventListener("click", event => {
+  const button = event.target.closest("[data-remove-bridge]");
+  if (!button) return;
+  removeBridgeById(button.dataset.removeBridge);
+});
+els.deleteEditBtn?.addEventListener("click", deleteEditedDevice);
+els.closeEditBtn?.addEventListener("click", closeEditWithoutSaving);
+els.cancelEditBtn?.addEventListener("click", closeEditWithoutSaving);
+els.editDialog.addEventListener("cancel", event => {
+  // Escape entspricht Abbrechen und darf niemals speichern oder sortieren.
+  closeEditWithoutSaving(event);
+});
+els.editDialog.addEventListener("close", () => {
+  if (els.editDialog.returnValue !== "saved" && els.editDialog.returnValue !== "deleted") {
+    restorePlacementSnapshot(editPlacementSnapshot);
+  }
+  editPlacementSnapshot = null;
+});
+
+els.tabletPlanBtn?.addEventListener("click", closeTabletDrawer);
+els.tabletDeviceBtn?.addEventListener("click", () => openTabletDrawer("device"));
+els.tabletCabinetBtn?.addEventListener("click", () => openTabletDrawer("cabinet"));
+els.tabletProjectBtn?.addEventListener("click", () => openTabletDrawer("project"));
+els.tabletSortBtn?.addEventListener("click", toggleTabletSortMode);
+els.tabletDrawerClose?.addEventListener("click", closeTabletDrawer);
+els.tabletBackdrop?.addEventListener("click", closeTabletDrawer);
+window.addEventListener("resize", () => {
+  clearTimeout(window.__tabletUiResizeTimer);
+  window.__tabletUiResizeTimer = setTimeout(updateTabletUiMode, 120);
+});
+window.addEventListener("orientationchange", () => setTimeout(updateTabletUiMode, 180));
+
+updateTabletUiMode();
+syncDeviceTemplate();
+if (els.appVersion) {
+  els.appVersion.textContent = `Version ${APP_VERSION}`;
+}
+
+loadFromLocalStorage();
+render();
+
+  </script>
+</body>
+</html>
